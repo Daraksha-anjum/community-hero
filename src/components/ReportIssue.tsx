@@ -7,7 +7,7 @@ interface ReportIssueProps {
   currentUserId: string;
   selectedCommunity: string;
   communities: string[];
-  onSubmitReport: (reportData: Partial<IssueReport>) => void;
+  onSubmitReport: (reportData: Partial<IssueReport>) => Promise<void> | void;
   onCancel: () => void;
 }
 
@@ -429,7 +429,7 @@ export default function ReportIssue({
         duplicateOf: ignoredDuplicateReportId || undefined,
         ...aiReport
       };
-      onSubmitReport(fullReportData);
+      await onSubmitReport(fullReportData);
     } catch (err) {
       console.error("Publishing report failed:", err);
     } finally {

@@ -261,7 +261,7 @@ export default function App() {
         console.log(`[fetchReports] Firestore snapshot fired with ${snapshot.size} reports for "${selectedCommunity}".`);
         setIsReportsLoading(false);
         if (snapshot.empty) {
-          // If Firestore is empty (or lagging), fallback to REST API is already running
+          setReports([]);
           return;
         }
 
