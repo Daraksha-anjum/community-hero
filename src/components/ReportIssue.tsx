@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Camera, Upload, Sparkles, AlertTriangle, ShieldAlert, CheckCircle, ArrowRight, ArrowLeft, Video, AlertCircle, Info, ShieldCheck, ThumbsUp, Loader2, Eye, EyeOff, MapPin, Calendar, Clock, Activity } from "lucide-react";
 import { IssueReport } from "../types";
-import dangerousPotholeImg from "../assets/images/dangerous_pothole_1782306016436.jpg";
+
 
 interface ReportIssueProps {
   currentUserId: string;
@@ -11,37 +11,7 @@ interface ReportIssueProps {
   onCancel: () => void;
 }
 
-// Pre-set visual samples for rapid testing
-const SAMPLES = [
-  {
-    id: "sample_pothole",
-    title: "Dangerous Pothole",
-    category: "Road Damage",
-    image: dangerousPotholeImg,
-    description: "Deep pothole in the center of the lane."
-  },
-  {
-    id: "sample_garbage",
-    title: "Overflowing Garbage Bin",
-    category: "Waste Management",
-    image: "https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&q=80&w=300",
-    description: "Indiscriminate waste dumping."
-  },
-  {
-    id: "sample_leakage",
-    title: "Broken Water Pipe",
-    category: "Water Leakage",
-    image: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&q=80&w=300",
-    description: "Fresh water gushing out onto the curb."
-  },
-  {
-    id: "sample_streetlight",
-    title: "Damaged Street Light",
-    category: "Streetlight Failure",
-    image: "https://images.unsplash.com/photo-1542840843-3349799cdb6e?auto=format&fit=crop&q=80&w=300",
-    description: "Streetlight pole hanging dangerously."
-  }
-];
+
 
 export default function ReportIssue({
   currentUserId,
@@ -137,12 +107,7 @@ export default function ReportIssue({
     }
   };
 
-  const handleSelectSample = (sample: typeof SAMPLES[0]) => {
-    setImage(sample.image);
-    setTitle(sample.title);
-    setCategoryHint(sample.category);
-    setDescription(sample.description);
-  };
+
 
   const handleJoinDuplicate = async () => {
     if (!duplicateInfo?.originalReport) return;
@@ -898,27 +863,7 @@ export default function ReportIssue({
                 </div>
               )}
 
-              {/* Sample Images Section */}
-              {!image && (
-                <div className="mt-2">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-2">Or, choose a visual failure sample to test AI model:</span>
-                  <div className="grid grid-cols-2 gap-2">
-                    {SAMPLES.map((s) => (
-                      <button
-                        key={s.id}
-                        onClick={() => handleSelectSample(s)}
-                        className="flex gap-2 items-center bg-white p-1.5 rounded-lg border border-slate-200/60 hover:border-emerald-500 hover:bg-emerald-50/10 text-left transition-all group active:scale-98"
-                      >
-                        <img src={s.image} alt={s.title} className="w-10 h-10 rounded-md object-cover" />
-                        <div>
-                          <span className="text-[10px] font-bold text-slate-700 block line-clamp-1 group-hover:text-emerald-700">{s.title}</span>
-                          <span className="text-[9px] text-slate-400 block">{s.category}</span>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
+
             </div>
           </div>
 

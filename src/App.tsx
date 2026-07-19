@@ -25,6 +25,8 @@ import CommunitiesScreen from "./components/CommunitiesScreen";
 import ProfileScreen from "./components/ProfileScreen";
 import AuthScreen from "./components/AuthScreen";
 import CommunityDiscussionSheet from "./components/CommunityDiscussionSheet";
+import NotificationCenter, { CampusNotification } from "./components/NotificationCenter";
+import PilotFeedbackModal from "./components/PilotFeedbackModal";
 import { IssueReport, UserProfile, Comment, TimelineUpdate } from "./types";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth, db } from "./lib/firebase";
@@ -69,6 +71,12 @@ export default function App() {
   // Data State
   const [reports, setReports] = useState<IssueReport[]>([]);
   const [profile, setProfile] = useState<UserProfile | null>(null);
+  
+  // Notifications & Feedback States
+  const [notifications, setNotifications] = useState<CampusNotification[]>([]);
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [feedbackReportId, setFeedbackReportId] = useState<string | null>(null);
+
   const [communities, setCommunities] = useState<string[]>([
     "MRECW"
   ]);
@@ -83,6 +91,9 @@ export default function App() {
     setInitialLoading(true);
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
+        const creationTime = firebaseUser.metadata.creationTime;
+        const isNewUser = creationTime ? (new Date().getTime() - new Date(creationTime).getTime() < 15000) : false;
+        
         try {
           const profileDoc = await getDoc(doc(db, "users", firebaseUser.uid));
           if (profileDoc.exists()) {
@@ -121,6 +132,10 @@ export default function App() {
             localStorage.setItem("jansetu_user_id", firebaseUser.uid);
             setSessionReady(true);
           } else {
+            if (isNewUser) {
+              console.log("[Auth] New user registration in progress. Yielding to AuthScreen write flow.");
+              return;
+            }
             // Check if we can load from API first
             try {
               const apiRes = await fetch(`/api/profile/${firebaseUser.uid}`);
@@ -273,6 +288,33 @@ export default function App() {
     });
     return () => unsubscribe();
   }, []);
+
+  // Load real-time notifications for Campus Admin
+  useEffect(() => {
+    if (!currentUser || !isCoordinatorMode) {
+      setNotifications([]);
+      return;
+    }
+    
+    const q = query(
+      collection(db, "notifications"),
+      where("campus", "==", "MRECW")
+    );
+    
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const list = snapshot.docs.map(docSnap => ({
+        id: docSnap.id,
+        ...docSnap.data()
+      })) as CampusNotification[];
+      // Sort newest first
+      list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      setNotifications(list);
+    }, (err) => {
+      console.warn("Failed to listen to notifications:", err);
+    });
+    
+    return () => unsubscribe();
+  }, [currentUser?.id, isCoordinatorMode]);
 
   // Fetch reports from Express API fallback
   const fetchReportsFromAPI = async (communityName: string) => {
@@ -494,6 +536,27 @@ export default function App() {
             if (verificationCount >= 3 && status === 'Reported') {
               status = 'Verified';
             }
+            
+            // Real-time support notification
+            try {
+              const notifId = `notif_${Date.now()}`;
+              await setDoc(doc(db, "notifications", notifId), {
+                id: notifId,
+                type: "NEW_SUPPORT",
+                title: "Report Supported",
+                message: `${currentUser.name} supported the report: "${reportData.title}"`,
+                studentName: currentUser.name,
+                category: reportData.category || "defect",
+                campusZone: reportData.campusZone || "Campus",
+                reportId: reportId,
+                createdBy: currentUser.id,
+                campus: "MRECW",
+                isRead: false,
+                createdAt: new Date().toISOString()
+              });
+            } catch (err) {
+              console.warn("Failed to generate support notification:", err);
+            }
           }
         } else if (type === 'resolve') {
           if (!resolvedBy.includes(currentUser.id)) {
@@ -547,6 +610,32 @@ export default function App() {
         createdAt: new Date().toISOString()
       };
       await addDoc(commentsCol, newComment);
+
+      // Real-time comment notification
+      try {
+        const reportRef = doc(db, "reports", reportId);
+        const reportSnap = await getDoc(reportRef);
+        if (reportSnap.exists()) {
+          const reportData = reportSnap.data() as IssueReport;
+          const notifId = `notif_${Date.now()}`;
+          await setDoc(doc(db, "notifications", notifId), {
+            id: notifId,
+            type: "DISCUSSION_ACTIVITY",
+            title: "New Discussion Activity",
+            message: `${currentUser.name} commented on the report: "${reportData.title}"`,
+            studentName: currentUser.name,
+            category: reportData.category || "defect",
+            campusZone: reportData.campusZone || "Campus",
+            reportId: reportId,
+            createdBy: currentUser.id,
+            campus: "MRECW",
+            isRead: false,
+            createdAt: new Date().toISOString()
+          });
+        }
+      } catch (err) {
+        console.warn("Failed to generate comment notification:", err);
+      }
       
       // Update user statistics & reputation
       const userRef = doc(db, "users", currentUser.id);
@@ -631,18 +720,19 @@ export default function App() {
         const notifId = `notif_${Date.now()}`;
         const cleanCategory = cleanReport.category || "Issue";
         const cleanZone = cleanReport.campusZone || "";
-        const notifMessage = cleanReport.community === "MRECW"
-          ? `New ${cleanCategory} report submitted in ${cleanZone || "campus"}.`
-          : `New ${cleanCategory} report submitted in ${cleanReport.community} neighborhood.`;
+        const notifMessage = `${currentUser.name} reported a ${cleanCategory} issue in ${cleanZone || "Campus Area"}`;
 
         await setDoc(doc(db, "notifications", notifId), {
           id: notifId,
           type: "NEW_REPORT",
           title: `New ${cleanCategory} reported`,
           message: notifMessage,
+          studentName: currentUser.name,
+          category: cleanCategory,
+          campusZone: cleanZone || "Campus Area",
           reportId: reportId,
           createdBy: currentUser.id,
-          campus: cleanReport.community || "CIVIC",
+          campus: "MRECW",
           isRead: false,
           createdAt: new Date().toISOString()
         });
@@ -686,6 +776,9 @@ export default function App() {
       // Trigger background insights refresh
       triggerInsightsRefresh(reportData.community || selectedCommunity);
       
+      if (currentUser?.role === "Student") {
+        setFeedbackReportId(reportId);
+      }
       setActiveTab("feed");
     } catch (e) {
       console.error("Report posting failed", e);
@@ -859,16 +952,31 @@ export default function App() {
 
           <div className="flex items-center gap-2">
             {/* Campus Info Badge */}
-            <div id="header-campus-badge" className="flex items-center gap-1 bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-0.5 text-[9px] font-bold text-slate-700 select-none">
+            <div id="header-campus-badge" className="flex items-center gap-1 bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-0.5 text-[9px] font-bold text-slate-700 select-none font-display">
               <span>📍 MRECW</span>
             </div>
+
+            {/* Notification Bell (Coordinator only) */}
+            {isCoordinatorMode && (
+              <button
+                id="header-notif-btn"
+                onClick={() => setIsNotifOpen(true)}
+                title="Notifications"
+                className="p-1 text-slate-400 hover:text-primary transition-colors bg-slate-50 hover:bg-primary/5 border border-slate-200 rounded-lg relative cursor-pointer"
+              >
+                <Bell className="w-3.5 h-3.5" />
+                {notifications.filter(n => !n.isRead).length > 0 && (
+                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-rose-500 rounded-full"></span>
+                )}
+              </button>
+            )}
 
             {/* Logout button */}
             <button
               id="header-logout-btn"
               onClick={handleLogout}
               title="Log Out"
-              className="p-1 text-slate-400 hover:text-rose-600 transition-colors bg-slate-50 hover:bg-rose-50 border border-slate-200 rounded-lg"
+              className="p-1 text-slate-400 hover:text-rose-600 transition-colors bg-slate-50 hover:bg-rose-50 border border-slate-200 rounded-lg cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
             </button>
@@ -915,6 +1023,7 @@ export default function App() {
                 selectedCommunity={selectedCommunity}
                 reports={reports}
                 isCoordinator={isCoordinatorMode}
+                profile={profile}
               />
             )}
 
@@ -960,6 +1069,29 @@ export default function App() {
         {/* Bottom Tabbed Navigation */}
         <Navigation activeTab={activeTab} setActiveTab={setActiveTab} selectedCommunity={selectedCommunity} />
 
+        {/* Notification Center Overlay */}
+        <NotificationCenter
+          isOpen={isNotifOpen}
+          onClose={() => setIsNotifOpen(false)}
+          notifications={notifications}
+          onViewReport={(reportId) => {
+            handleJumpToIssue(reportId);
+            setTimeout(() => {
+              const el = document.getElementById(`report-card-${reportId}`);
+              if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 300);
+          }}
+        />
+
+        {/* Usability Feedback Modal */}
+        {feedbackReportId && currentUser && (
+          <PilotFeedbackModal
+            reportId={feedbackReportId}
+            uid={currentUser.id}
+            role={currentUser.role || "Student"}
+            onClose={() => setFeedbackReportId(null)}
+          />
+        )}
       </div>
 
       {/* RIGHT SIDEBAR: AI Analysis Intelligence & Coordinator (Desktop/Tablet view only) */}

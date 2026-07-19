@@ -28,9 +28,12 @@ export interface UserProfile {
 
 export interface CampusNotification {
   id: string;
-  type: 'NEW_REPORT' | 'ANNOUNCEMENT' | 'SYSTEM';
+  type: 'NEW_REPORT' | 'NEW_SUPPORT' | 'DISCUSSION_ACTIVITY' | 'SYSTEM';
   title: string;
   message: string;
+  studentName?: string;
+  category?: string;
+  campusZone?: string;
   reportId?: string;
   createdBy: string;
   campus: string;

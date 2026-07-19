@@ -3,18 +3,21 @@ import {
   Users, CheckCircle, AlertCircle, Sparkles, Megaphone, TrendingUp, Calendar, Info, 
   RefreshCw, Plus, Edit2, Trash2, ShieldAlert, Heart, MapPin, ShieldCheck, Activity, 
   Flame, ArrowUpRight, ArrowDownRight, Shield, Zap, Clock, Building2, FileText, 
-  CheckSquare, Square, Copy, ExternalLink, ChevronDown, ChevronUp, Lock, Award
+  CheckSquare, Square, Copy, ExternalLink, ChevronDown, ChevronUp, Lock, Award, Pin, Star
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { CommunityInfo, CommunityAIInsights, IssueReport, PredictedInsight, CoordinatorInsights } from "../types";
+import { db } from "../lib/firebase";
+import { collection, query, where, onSnapshot, addDoc, updateDoc, deleteDoc, doc } from "firebase/firestore";
+import { CommunityInfo, CommunityAIInsights, IssueReport, PredictedInsight, CoordinatorInsights, UserProfile } from "../types";
 
 interface CommunitiesScreenProps {
   selectedCommunity: string;
   reports: IssueReport[];
   isCoordinator: boolean;
+  profile: UserProfile | null;
 }
 
-export default function CommunitiesScreen({ selectedCommunity, reports, isCoordinator }: CommunitiesScreenProps) {
+export default function CommunitiesScreen({ selectedCommunity, reports, isCoordinator, profile }: CommunitiesScreenProps) {
   const [communityMeta, setCommunityMeta] = useState<CommunityInfo | null>(null);
   const [insights, setInsights] = useState<CommunityAIInsights | null>(null);
   const [loadingInsights, setLoadingInsights] = useState(false);
@@ -33,8 +36,53 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
   const [refreshingActions, setRefreshingActions] = useState(false);
   const [selectedWeeklyReportIdx, setSelectedWeeklyReportIdx] = useState<number>(0);
 
+  // Firestore real-time data states
+  const [announcements, setAnnouncements] = useState<any[]>([]);
+  const [feedbacks, setFeedbacks] = useState<any[]>([]);
+  const [dbNotifications, setDbNotifications] = useState<any[]>([]);
+
+  useEffect(() => {
+    // 1. Announcements subscription
+    const annQ = query(collection(db, "announcements"));
+    const unsubAnn = onSnapshot(annQ, (snapshot) => {
+      const list = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
+      list.sort((a: any, b: any) => {
+        const aPinned = a.isPinned ? 1 : 0;
+        const bPinned = b.isPinned ? 1 : 0;
+        if (aPinned !== bPinned) return bPinned - aPinned;
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      });
+      setAnnouncements(list);
+    });
+
+    // 2. Feedback subscription
+    const feedQ = query(collection(db, "feedback"), where("campus", "==", "MRECW"));
+    const unsubFeed = onSnapshot(feedQ, (snapshot) => {
+      const list = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
+      setFeedbacks(list);
+    });
+
+    // 3. Notifications subscription
+    const notifQ = query(collection(db, "notifications"), where("campus", "==", "MRECW"));
+    const unsubNotif = onSnapshot(notifQ, (snapshot) => {
+      const list = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
+      list.sort((a: any, b: any) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+      setDbNotifications(list);
+    });
+
+    return () => {
+      unsubAnn();
+      unsubFeed();
+      unsubNotif();
+    };
+  }, []);
+
   // Quick Dashboard state
-  const [selectedModuleId, setSelectedModuleId] = useState<string>("insights");
+  const [selectedModuleId, setSelectedModuleId] = useState<string>(isCoordinator ? "admin_dashboard" : "insights");
+
+  useEffect(() => {
+    setSelectedModuleId(isCoordinator ? "admin_dashboard" : "insights");
+  }, [isCoordinator]);
 
   // Accordion state (Used for Bulletin and Other modules)
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
@@ -62,8 +110,12 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
   const isCampus = selectedCommunity === "MRECW";
 
   const dashboardTabs = [
+    ...(isCoordinator ? [
+      { id: "admin_dashboard", title: "Admin Dashboard", subtitle: "Live admin console", icon: Shield, color: "text-rose-600 bg-rose-50 border-rose-100" }
+    ] : []),
     { id: "insights", title: "AI Insights", subtitle: isCampus ? "Campus health summary" : "Civic health summary", icon: Sparkles, color: "text-emerald-600 bg-emerald-50 border-emerald-100" },
     { id: "trends", title: "Predictive Trends", subtitle: "Incident volume forecast", icon: TrendingUp, color: "text-blue-600 bg-blue-50 border-blue-100" },
+    { id: "campus_analytics", title: "Campus Analytics", subtitle: "Live issue trends", icon: Activity, color: "text-blue-600 bg-blue-50 border-blue-100" },
     { id: "infrastructure", title: "Infrastructure Health", subtitle: "Utility threat indices", icon: Building2, color: "text-purple-600 bg-purple-50 border-purple-100" },
     { id: "safety", title: "Safety Index", subtitle: "Seasonal threat hazards", icon: ShieldCheck, color: "text-indigo-600 bg-indigo-50 border-indigo-100" },
     { id: "growth", title: "Growth Areas", subtitle: "Bottlenecks & key faults", icon: Flame, color: "text-rose-600 bg-rose-50 border-rose-100" },
@@ -201,30 +253,33 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
 
     setSubmittingBulletin(true);
     try {
-      const url = editingBulletin 
-        ? `/api/communities/${encodeURIComponent(selectedCommunity)}/bulletins/${editingBulletin.id}`
-        : `/api/communities/${encodeURIComponent(selectedCommunity)}/announcements`;
-      const method = editingBulletin ? "PUT" : "POST";
-      const payload = editingBulletin
-        ? { title: bulletinTitle, content: bulletinContent, priority: bulletinPriority }
-        : { title: bulletinTitle, text: bulletinContent, content: bulletinContent, priority: bulletinPriority };
-
-      const res = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-
-      if (res.ok) {
-        setShowForm(false);
-        setEditingBulletin(null);
-        setBulletinTitle("");
-        setBulletinContent("");
-        setBulletinPriority("Normal");
-        fetchCommunityMeta();
+      if (editingBulletin) {
+        await updateDoc(doc(db, "announcements", editingBulletin.id), {
+          title: bulletinTitle.trim(),
+          message: bulletinContent.trim(),
+          content: bulletinContent.trim(),
+          text: bulletinContent.trim(),
+          priority: bulletinPriority
+        });
+      } else {
+        await addDoc(collection(db, "announcements"), {
+          title: bulletinTitle.trim(),
+          message: bulletinContent.trim(),
+          content: bulletinContent.trim(),
+          text: bulletinContent.trim(),
+          priority: bulletinPriority,
+          createdBy: profile?.name || "Campus Admin",
+          createdAt: new Date().toISOString(),
+          isPinned: false
+        });
       }
+      setShowForm(false);
+      setEditingBulletin(null);
+      setBulletinTitle("");
+      setBulletinContent("");
+      setBulletinPriority("Normal");
     } catch (e) {
-      console.error("Failed to save bulletin", e);
+      console.error("Failed to save announcement", e);
     } finally {
       setSubmittingBulletin(false);
     }
@@ -233,14 +288,19 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
   const handleDeleteBulletin = async (bulletinId: string) => {
     if (!confirm("Are you sure you want to delete this bulletin?")) return;
     try {
-      const res = await fetch(`/api/communities/${encodeURIComponent(selectedCommunity)}/bulletins/${bulletinId}`, {
-        method: "DELETE"
-      });
-      if (res.ok) {
-        fetchCommunityMeta();
-      }
+      await deleteDoc(doc(db, "announcements", bulletinId));
     } catch (e) {
-      console.error("Failed to delete bulletin", e);
+      console.error("Failed to delete announcement", e);
+    }
+  };
+
+  const handleTogglePin = async (ann: any) => {
+    try {
+      await updateDoc(doc(db, "announcements", ann.id), {
+        isPinned: !ann.isPinned
+      });
+    } catch (e) {
+      console.error("Failed to toggle pin status:", e);
     }
   };
 
@@ -433,6 +493,256 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
   // Helper to render modules content
   const renderModuleContent = (id: string) => {
     switch (id) {
+      case "admin_dashboard": {
+        const pendingCount = reports.filter(r => r.status === "Reported" || r.status === "Verified" || r.status === "In Progress").length;
+        const totalCount = reports.length;
+        const resolvedCount = reports.filter(r => r.status === "Resolved").length;
+        
+        const totalRating = feedbacks.reduce((acc, f) => acc + f.rating, 0);
+        const avgRating = feedbacks.length > 0 ? (totalRating / feedbacks.length).toFixed(1) : "0.0";
+        const feedCount = feedbacks.length;
+        
+        // Star distribution
+        const distribution = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+        feedbacks.forEach(f => {
+          if (f.rating in distribution) {
+            distribution[f.rating as 5|4|3|2|1]++;
+          }
+        });
+        
+        const commentsList = feedbacks
+          .filter(f => f.comment && f.comment.trim() !== "")
+          .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+          .slice(0, 3);
+          
+        return (
+          <div className="flex flex-col gap-5 text-slate-800 animate-fade-in">
+            {/* Dashboard KPIs */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-slate-50 border border-slate-150 p-3 rounded-xl flex flex-col justify-between shadow-3xs">
+                <span className="text-slate-400 text-[8.5px] font-bold uppercase tracking-wider block">Total Reports</span>
+                <span className="text-xl font-black text-slate-800 font-mono mt-1">{totalCount}</span>
+              </div>
+              <div className="bg-rose-50/50 border border-rose-100 p-3 rounded-xl flex flex-col justify-between shadow-3xs">
+                <span className="text-rose-500 text-[8.5px] font-bold uppercase tracking-wider block">Pending Action</span>
+                <span className="text-xl font-black text-rose-600 font-mono mt-1">{pendingCount}</span>
+              </div>
+              <div className="bg-emerald-50/50 border border-emerald-100 p-3 rounded-xl flex flex-col justify-between shadow-3xs">
+                <span className="text-emerald-600 text-[8.5px] font-bold uppercase tracking-wider block">Resolved Reports</span>
+                <span className="text-xl font-black text-emerald-700 font-mono mt-1">{resolvedCount}</span>
+              </div>
+              <div className="bg-slate-50 border border-slate-150 p-3 rounded-xl flex flex-col justify-between shadow-3xs">
+                <span className="text-slate-400 text-[8.5px] font-bold uppercase tracking-wider block">Feedback Responses</span>
+                <span className="text-xl font-black text-slate-800 font-mono mt-1">{feedCount}</span>
+              </div>
+            </div>
+
+            {/* Pilot Usability Feedback Summary Card */}
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-3xs flex flex-col gap-3">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                <div className="flex items-center gap-1.5 text-slate-700">
+                  <Star className="w-4 h-4 text-amber-500 fill-amber-500 animate-pulse" />
+                  <span className="text-xs font-black tracking-tight font-display">Pilot Usability Feedback</span>
+                </div>
+                <span className="text-[9px] uppercase tracking-wider font-bold bg-amber-50 text-amber-700 px-2 py-0.5 rounded border border-amber-100 font-mono">Live Stats</span>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 items-center justify-between py-1">
+                <div className="text-center shrink-0 flex flex-col items-center">
+                  <span className="text-3xl font-black text-slate-800 font-mono leading-none">{avgRating}</span>
+                  <div className="flex gap-0.5 mt-1.5 animate-pulse">
+                    {[1, 2, 3, 4, 5].map(star => (
+                      <Star key={star} className={`w-3.5 h-3.5 ${star <= Math.round(Number(avgRating)) ? "text-amber-500 fill-amber-500" : "text-slate-200"}`} />
+                    ))}
+                  </div>
+                  <span className="text-[9px] text-slate-400 font-medium mt-1">out of {feedCount} reviews</span>
+                </div>
+
+                {/* Rating Distribution Bars */}
+                <div className="flex-1 w-full space-y-1.5">
+                  {[5, 4, 3, 2, 1].map((stars) => {
+                    const count = distribution[stars as 5|4|3|2|1] || 0;
+                    const pct = feedCount > 0 ? (count / feedCount) * 100 : 0;
+                    return (
+                      <div key={stars} className="flex items-center gap-2 text-[9px] font-semibold text-slate-500">
+                        <span className="w-8 text-right shrink-0">{stars} ★</span>
+                        <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                          <div className="h-full bg-amber-400 rounded-full" style={{ width: `${pct}%` }}></div>
+                        </div>
+                        <span className="w-5 text-left shrink-0 font-mono">{count}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Feedback Comments */}
+              <div className="mt-1 flex flex-col gap-2">
+                <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Recent Comments</span>
+                {commentsList.length === 0 ? (
+                  <p className="text-[10px] text-slate-400 italic text-center py-2">No written comments received yet.</p>
+                ) : (
+                  commentsList.map((comm: any, idx) => (
+                    <div key={idx} className="bg-slate-50 border border-slate-100 rounded-xl p-2.5 flex flex-col gap-1">
+                      <div className="flex justify-between items-center text-[9px]">
+                        <span className="font-extrabold text-slate-500">{comm.role || "Student"} reviewer</span>
+                        <div className="flex gap-0.5">
+                          {Array.from({ length: comm.rating }).map((_, i) => (
+                            <Star key={i} className="w-2.5 h-2.5 text-amber-500 fill-amber-500" />
+                          ))}
+                        </div>
+                      </div>
+                      <p className="text-[10px] text-slate-600 leading-relaxed italic font-medium">"{comm.comment}"</p>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+
+            {/* Recent Activity Feed */}
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-3xs flex flex-col gap-3">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                <span className="text-xs font-black tracking-tight font-display text-slate-700">Recent Activity Log</span>
+                <span className="text-[9px] font-bold text-slate-400 font-mono">Real-time updates</span>
+              </div>
+              <div className="flex flex-col gap-2">
+                {dbNotifications.slice(0, 5).map((n: any) => {
+                  const message = n.studentName 
+                    ? `${n.studentName} ${n.type === "NEW_REPORT" ? "reported a" : n.type === "NEW_SUPPORT" ? "supported a" : "commented on a"} ${n.category || "defect"} issue in ${n.campusZone || "Campus"}`
+                    : n.message;
+                  return (
+                    <div key={n.id} className="text-[10px] leading-relaxed py-1.5 border-b border-slate-50 last:border-0 flex justify-between items-start gap-3">
+                      <span className="text-slate-600">
+                        {message}
+                      </span>
+                      <span className="text-[8.5px] text-slate-400 shrink-0 font-mono font-medium">
+                        {n.createdAt ? new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "Just now"}
+                      </span>
+                    </div>
+                  );
+                })}
+                {dbNotifications.length === 0 && (
+                  <p className="text-[10px] text-slate-405 italic text-center py-2">No activity logs recorded today.</p>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      }
+      case "campus_analytics": {
+        // Category Distribution
+        const catMap: Record<string, number> = {};
+        reports.forEach(r => {
+          const cat = r.category || "Other Defects";
+          catMap[cat] = (catMap[cat] || 0) + 1;
+        });
+        const categoriesData = Object.entries(catMap)
+          .map(([name, count]) => ({ name, count }))
+          .sort((a: any, b: any) => b.count - a.count);
+
+        // Zone Distribution
+        const zoneMap: Record<string, number> = {};
+        reports.forEach(r => {
+          const zone = r.campusZone || "General Area";
+          zoneMap[zone] = (zoneMap[zone] || 0) + 1;
+        });
+        const zonesData = Object.entries(zoneMap)
+          .map(([name, count]) => ({ name, count }))
+          .sort((a: any, b: any) => b.count - a.count);
+
+        // 7-Day Trend Chart
+        const maxReports = reports.length || 1;
+        const trendData = Array.from({ length: 7 }).map((_, i) => {
+          const d = new Date();
+          d.setDate(d.getDate() - (6 - i));
+          const dateStr = d.toDateString();
+          const count = reports.filter(r => {
+            const rDate = new Date(r.createdAt || "");
+            return rDate.toDateString() === dateStr;
+          }).length;
+          return {
+            label: d.toLocaleDateString('en-US', { weekday: 'short' }),
+            count
+          };
+        });
+        const maxDayCount = Math.max(...trendData.map(t => t.count), 1);
+
+        return (
+          <div className="flex flex-col gap-5 text-slate-805 animate-fade-in">
+            {/* Category Progress Bars */}
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-3xs flex flex-col gap-3">
+              <span className="text-xs font-black tracking-tight font-display text-slate-700">Logs by Category</span>
+              <div className="space-y-2.5">
+                {categoriesData.length === 0 ? (
+                  <p className="text-[10px] text-slate-400 italic text-center py-2">No category data compiled.</p>
+                ) : (
+                  categoriesData.map(cat => {
+                    const pct = (cat.count / maxReports) * 100;
+                    return (
+                      <div key={cat.name} className="flex flex-col gap-1 text-[10px] font-semibold">
+                        <div className="flex justify-between items-center text-slate-600">
+                          <span>{cat.name}</span>
+                          <span className="font-mono font-bold text-slate-800">{cat.count}</span>
+                        </div>
+                        <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                          <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${pct}%` }}></div>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+
+            {/* Zone Progress Bars */}
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-3xs flex flex-col gap-3">
+              <span className="text-xs font-black tracking-tight font-display text-slate-700">Logs by Campus Zone</span>
+              <div className="space-y-2.5">
+                {zonesData.length === 0 ? (
+                  <p className="text-[10px] text-slate-400 italic text-center py-2">No campus zone data compiled.</p>
+                ) : (
+                  zonesData.map(zone => {
+                    const pct = (zone.count / maxReports) * 100;
+                    return (
+                      <div key={zone.name} className="flex flex-col gap-1 text-[10px] font-semibold">
+                        <div className="flex justify-between items-center text-slate-650">
+                          <span>{zone.name}</span>
+                          <span className="font-mono font-bold text-slate-800">{zone.count}</span>
+                        </div>
+                        <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+                          <div className="h-full bg-teal-500 rounded-full transition-all" style={{ width: `${pct}%` }}></div>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </div>
+
+            {/* Weekly Trend Bar Chart */}
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-3xs flex flex-col gap-3">
+              <span className="text-xs font-black tracking-tight font-display text-slate-700">7-Day Weekly Reporting Trend</span>
+              <div className="flex items-end justify-between h-24 pt-4 px-2">
+                {trendData.map((day, idx) => {
+                  const pctHeight = (day.count / maxDayCount) * 80; // keep some ceiling gap
+                  return (
+                    <div key={idx} className="flex flex-col items-center gap-1.5 flex-1">
+                      <div className="w-full flex justify-center h-16 items-end">
+                        <div 
+                          className="w-5 bg-gradient-to-t from-primary/80 to-primary rounded-t-sm transition-all duration-500" 
+                          style={{ height: `${pctHeight || 4}%` }} 
+                        />
+                      </div>
+                      <span className="text-[9px] font-black text-slate-550 font-mono tracking-tight">{day.label}</span>
+                      <span className="text-[8px] font-extrabold text-slate-400 font-mono leading-none">{day.count}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        );
+      }
       case "insights":
         if (loadingInsights) {
           return (
@@ -1230,26 +1540,26 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
           </div>
         </div>
 
-        {/* 1. COORDINATOR BULLETIN - Kept at the top, expanded by default */}
+        {/* 1. MRECW ADMIN BULLETIN - Kept at the top, expanded by default */}
         <AccordionItem 
           id="bulletins" 
-          title="Coordinator Bulletin" 
-          summary="Official notifications, active alerts, and ward guidelines"
+          title="MRECW Admin Bulletin" 
+          summary="Official campus announcements, active alerts, and administrative guidelines"
           icon={Megaphone}
-          badge={communityMeta && communityMeta.announcements.length > 0 ? `${communityMeta.announcements.length} Active` : undefined}
+          badge={announcements.length > 0 ? `${announcements.length} Active` : undefined}
           badgeColor="bg-amber-50 text-amber-800 border-amber-100"
         >
           <div id="coordinator-announcements" className="flex flex-col gap-4 mt-3">
             {isCoordinator && (
               <div className="flex justify-between items-center">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Coordinator Controls</span>
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider font-display">Campus Admin Controls</span>
                 <button
                   id="create-bulletin-btn"
                   onClick={handleOpenCreate}
                   className="text-[10px] font-extrabold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 py-1.5 px-3 rounded-xl flex items-center gap-1 cursor-pointer transition-all border border-emerald-100"
                 >
                   <Plus className="w-3 h-3" />
-                  <span>CREATE BULLETIN</span>
+                  <span>CREATE ANNOUNCEMENT</span>
                 </button>
               </div>
             )}
@@ -1259,7 +1569,7 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
               <form onSubmit={handleSaveBulletin} className="bg-slate-50 border border-slate-200 p-4 rounded-xl flex flex-col gap-3 shadow-2xs">
                 <div className="flex justify-between items-center">
                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                    {editingBulletin ? "Edit Bulletin" : "New Community Bulletin"}
+                    {editingBulletin ? "Edit Announcement" : "New Admin Announcement"}
                   </span>
                   <button
                     type="button"
@@ -1271,11 +1581,11 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
                 </div>
 
                 <div className="flex flex-col gap-1">
-                  <label className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Bulletin Title</label>
+                  <label className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Announcement Title</label>
                   <input
                     type="text"
                     required
-                    placeholder="e.g., Scheduled Ward Power Grid Maintenance"
+                    placeholder="e.g. Scheduled Power Grid Maintenance"
                     value={bulletinTitle}
                     onChange={(e) => setBulletinTitle(e.target.value)}
                     className="bg-white text-xs border border-slate-250 rounded-lg p-2.5 focus:ring-1 focus:ring-slate-400 focus:outline-hidden"
@@ -1288,11 +1598,11 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
                     <select
                       value={bulletinPriority}
                       onChange={(e) => setBulletinPriority(e.target.value)}
-                      className="bg-white text-xs border border-slate-250 rounded-lg p-2.5 focus:ring-1 focus:ring-slate-400 focus:outline-hidden"
+                      className="bg-white text-xs border border-slate-250 rounded-lg p-2.5 focus:ring-1 focus:ring-slate-400 focus:outline-hidden font-semibold"
                     >
-                      <option value="Normal">📢 Normal</option>
-                      <option value="Important">⚠️ Important</option>
-                      <option value="Urgent">🚨 Urgent</option>
+                      <option value="Normal">📢 Normal (Grey)</option>
+                      <option value="Important">⚠️ Important (Blue)</option>
+                      <option value="Urgent">🚨 Urgent (Red)</option>
                     </select>
                   </div>
                   <div className="flex flex-col gap-1">
@@ -1300,7 +1610,7 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
                     <input
                       type="text"
                       disabled
-                      value={selectedCommunity}
+                      value="MRECW Campus"
                       className="bg-slate-100 text-xs border border-slate-200 rounded-lg p-2.5 text-slate-400"
                     />
                   </div>
@@ -1323,75 +1633,88 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
                   disabled={submittingBulletin}
                   className="w-full py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs rounded-lg transition-colors cursor-pointer"
                 >
-                  {submittingBulletin ? "Saving..." : editingBulletin ? "Update Bulletin" : "Publish Bulletin"}
+                  {submittingBulletin ? "Saving..." : editingBulletin ? "Update Announcement" : "Publish Announcement"}
                 </button>
               </form>
             )}
 
-            {communityMeta && communityMeta.announcements.length === 0 ? (
+            {announcements.length === 0 ? (
               <p className="text-xs text-slate-400 italic text-center py-4">No announcement bulletins posted yet.</p>
             ) : (
-              communityMeta && (
-                <div className="flex flex-col gap-3">
-                  {communityMeta.announcements.map((ann: any) => {
-                    const priority = ann.priority || "Normal";
-                    let borderStyle = "border-l-slate-400";
-                    let bgStyle = "bg-slate-50/50";
-                    let badgeStyles = "bg-slate-100 text-slate-600";
-                    let badgeText = "Normal";
+              <div className="flex flex-col gap-3">
+                {announcements.map((ann: any) => {
+                  const priority = ann.priority || "Normal";
+                  let borderStyle = "border-l-slate-400";
+                  let bgStyle = "bg-slate-50/50";
+                  let badgeStyles = "bg-slate-100 text-slate-600 border-slate-200";
+                  let badgeText = "Normal";
 
-                    if (priority === "Urgent") {
-                      borderStyle = "border-l-rose-500 border-l-4";
-                      bgStyle = "bg-rose-50/30";
-                      badgeStyles = "bg-rose-100 text-rose-700 font-extrabold animate-pulse";
-                      badgeText = "🚨 Urgent";
-                    } else if (priority === "Important") {
-                      borderStyle = "border-l-amber-500 border-l-4";
-                      bgStyle = "bg-amber-50/30";
-                      badgeStyles = "bg-amber-100 text-amber-700 font-bold";
-                      badgeText = "⚠️ Important";
-                    }
+                  if (priority === "Urgent") {
+                    borderStyle = "border-l-rose-500 border-l-4";
+                    bgStyle = "bg-rose-50/30";
+                    badgeStyles = "bg-rose-50 text-rose-700 border-rose-100 font-extrabold animate-pulse";
+                    badgeText = "🚨 Urgent";
+                  } else if (priority === "Important") {
+                    borderStyle = "border-l-blue-500 border-l-4";
+                    bgStyle = "bg-blue-50/30";
+                    badgeStyles = "bg-blue-50 text-blue-700 border-blue-150 font-bold";
+                    badgeText = "⚠️ Important";
+                  }
 
-                    return (
-                      <div key={ann.id} className={`p-4 rounded-r-xl border border-y-slate-100 border-r-slate-100 flex flex-col gap-1.5 transition-all ${borderStyle} ${bgStyle}`}>
-                        <div className="flex justify-between items-start gap-2">
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-xs font-bold text-slate-800 leading-snug">{ann.title}</span>
-                              <span className={`text-[8px] uppercase tracking-wider px-1.5 py-0.5 rounded-md font-mono ${badgeStyles}`}>
-                                {badgeText}
+                  return (
+                    <div key={ann.id} className={`p-4 rounded-r-xl border border-y-slate-100 border-r-slate-100 flex flex-col gap-1.5 transition-all ${borderStyle} ${bgStyle}`}>
+                      <div className="flex justify-between items-start gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            {ann.isPinned && (
+                              <span className="text-[8px] bg-amber-100 text-amber-800 border border-amber-200 font-extrabold tracking-wider px-1.5 py-0.5 rounded-md flex items-center gap-0.5 font-mono">
+                                📌 PINNED
                               </span>
-                            </div>
-                            <span className="text-[9px] text-slate-400 flex items-center gap-0.5 mt-1 font-mono">
-                              <Calendar className="w-2.5 h-2.5" /> {ann.date}
+                            )}
+                            <span className="text-xs font-bold text-slate-800 leading-snug">{ann.title}</span>
+                            <span className={`text-[8px] uppercase tracking-wider px-1.5 py-0.5 rounded-md font-mono border ${badgeStyles}`}>
+                              {badgeText}
                             </span>
                           </div>
-                          
-                          {isCoordinator && (
-                            <div className="flex items-center gap-1 shrink-0">
-                              <button
-                                type="button"
-                                onClick={() => handleOpenEdit(ann)}
-                                className="p-1 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 rounded-md transition-colors cursor-pointer"
-                              >
-                                <Edit2 className="w-3 h-3" />
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => handleDeleteBulletin(ann.id)}
-                                className="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors cursor-pointer"
-                              >
-                                <Trash2 className="w-3 h-3" />
-                              </button>
-                            </div>
-                          )}
+                          <span className="text-[9px] text-slate-400 flex items-center gap-0.5 mt-1 font-mono">
+                            <Calendar className="w-2.5 h-2.5" /> {ann.createdAt ? new Date(ann.createdAt).toLocaleDateString() : ann.date}
+                          </span>
                         </div>
-                        <p className="text-xs text-slate-600 leading-relaxed font-sans">{ann.text || ann.content}</p>
+                        
+                        {isCoordinator && (
+                          <div className="flex items-center gap-1 shrink-0">
+                            <button
+                              type="button"
+                              onClick={() => handleTogglePin(ann)}
+                              className={`p-1 rounded-md transition-colors cursor-pointer ${
+                                ann.isPinned ? "text-amber-500 hover:bg-slate-150" : "text-slate-400 hover:text-amber-500 hover:bg-amber-50"
+                              }`}
+                              title={ann.isPinned ? "Unpin Announcement" : "Pin Announcement"}
+                            >
+                              <Pin className="w-3 h-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleOpenEdit(ann)}
+                              className="p-1 text-slate-400 hover:text-emerald-600 hover:bg-slate-100 rounded-md transition-colors cursor-pointer"
+                            >
+                              <Edit2 className="w-3 h-3" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteBulletin(ann.id)}
+                              className="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors cursor-pointer"
+                            >
+                              <Trash2 className="w-3 h-3" />
+                            </button>
+                          </div>
+                        )}
                       </div>
-                    );
-                  })}
-                </div>
-              )
+                      <p className="text-xs text-slate-605 leading-relaxed font-sans">{ann.text || ann.content || ann.message}</p>
+                    </div>
+                  );
+                })}
+              </div>
             )}
           </div>
         </AccordionItem>
