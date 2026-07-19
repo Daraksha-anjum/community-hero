@@ -104,6 +104,7 @@ export interface IssueReport {
   riskLevel?: string;
   consequencesIfIgnored?: string;
   justification?: string;
+  likedBy?: string[];
 }
 
 export interface CommunityInfo {

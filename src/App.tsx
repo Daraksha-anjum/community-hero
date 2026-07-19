@@ -765,6 +765,34 @@ export default function App() {
     }
   };
 
+  // Handler: Toggle Like on report
+  const handleToggleLike = async (reportId: string) => {
+    if (!currentUser?.id) return;
+    try {
+      const reportRef = doc(db, "reports", reportId);
+      const reportSnap = await getDoc(reportRef);
+      if (reportSnap.exists()) {
+        const reportData = reportSnap.data();
+        let likedBy: string[] = reportData.likedBy || [];
+        
+        if (likedBy.includes(currentUser.id)) {
+          // Remove like
+          likedBy = likedBy.filter(uid => uid !== currentUser.id);
+        } else {
+          // Add like
+          likedBy = [...likedBy, currentUser.id];
+        }
+
+        await updateDoc(reportRef, {
+          likedBy,
+          updatedAt: new Date().toISOString()
+        });
+      }
+    } catch (e) {
+      console.error("Failed to toggle like:", e);
+    }
+  };
+
   // Handler: Add comment to discussion
   const handleComment = async (reportId: string, text: string) => {
     if (!currentUser?.id) return;
@@ -873,6 +901,7 @@ export default function App() {
         verificationCount: 0,
         confirmedBy: [],
         resolvedBy: [],
+        likedBy: [],
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
@@ -1216,6 +1245,7 @@ export default function App() {
                   isLoading={isReportsLoading}
                   onSelectReport={handleSelectIssue}
                   onDeleteReport={handleDeleteReport}
+                  onToggleLike={handleToggleLike}
                 />
               )}
 

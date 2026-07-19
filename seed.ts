@@ -508,7 +508,8 @@ async function runSeeding() {
         consequencesIfIgnored: "Imminent bodily harm, spread of pathogens, structural decay, or secondary accidents.",
         justification: "Cross-correlated citizen photographic uploads with localized GIS mapping datasets to confirm severe defect categorization.",
         comments: [] as any[],
-        updates: [] as any[]
+        updates: [] as any[],
+        likedBy: []
       };
 
       reportObj.comments = generateCommentsForReport(reportId, citizens, coord, status);
