@@ -4,14 +4,15 @@ import { Home, Map, Camera, Users, User } from "lucide-react";
 interface NavigationProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
+  selectedCommunity?: string;
 }
 
-export default function Navigation({ activeTab, setActiveTab }: NavigationProps) {
+export default function Navigation({ activeTab, setActiveTab, selectedCommunity }: NavigationProps) {
   const tabs = [
     { id: "feed", label: "Feed", icon: Home },
     { id: "map", label: "Map", icon: Map },
     { id: "report", label: "Report", icon: Camera, isCenter: true },
-    { id: "community", label: "Community", icon: Users },
+    { id: "community", label: "Campus", icon: Users },
     { id: "profile", label: "Profile", icon: User },
   ];
 

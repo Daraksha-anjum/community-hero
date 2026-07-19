@@ -1342,7 +1342,7 @@ app.post("/api/reports", async (req, res) => {
 
 // Dynamic AI vision/metadata analysis using Gemini BEFORE posting!
 app.post("/api/reports/analyze-temp", async (req, res) => {
-  const { imageBase64, description, categoryHint } = req.body;
+  const { imageBase64, description, categoryHint, community, campusZone, specificLocationDetails } = req.body;
 
   if (!imageBase64) {
     return res.status(400).json({ error: "Missing image/video for vision analysis." });
@@ -1393,37 +1393,81 @@ app.post("/api/reports/analyze-temp", async (req, res) => {
     };
 
     const isVideo = mimeType.startsWith("video/");
+    const isCampus = community === "MRECW";
 
-    const promptText = `
-      You are the JanSetu AI Civic Vision & Video Analysis Agent.
-      Analyze this civic issue ${isVideo ? "video clip" : "photograph"} and provide structured intelligence.
-      User description if any: "${description || "None provided"}".
-      Suggested Category Hint: "${categoryHint || "None provided"}".
+    let promptText = "";
+    if (isCampus) {
+      promptText = `
+        You are the JanSetu AI Campus Vision & Video Analysis Agent.
+        Analyze this campus infrastructure/maintenance issue ${isVideo ? "video clip" : "photograph"} and provide structured intelligence.
+        Campus Name: "Malla Reddy Engineering College for Women (MRECW)"
+        Selected Campus Zone: "${campusZone || "Unknown Zone"}"
+        Specific Location Details: "${specificLocationDetails || "None provided"}"
+        User issue description: "${description || "None provided"}"
+        Suggested Category Hint: "${categoryHint || "None provided"}"
 
-      Evaluate and categorize into exactly one of these:
-      - "Road Damage"
-      - "Water Leakage"
-      - "Waste Management"
-      - "Streetlight Failure"
-      - "Drainage Issue"
-      - "Public Safety Concern"
+        Evaluate and categorize into exactly one of these campus-specific categories:
+        - "Washroom & Hygiene"
+        - "Water Supply & Leakage"
+        - "Electricity & Lighting"
+        - "Wi-Fi & Internet"
+        - "Classroom Maintenance"
+        - "Hostel Issues"
+        - "Canteen & Food Quality"
+        - "Transport & Parking"
+        - "Library Facilities"
+        - "Safety & Security"
+        - "Cleanliness & Housekeeping"
+        - "Other"
 
-      Determine:
-      - category (must be exactly one of the six categories above)
-      - severity ("Critical" | "High" | "Medium" | "Low")
-      - priority ("Critical" | "High" | "Medium" | "Low")
-      - summary (brief 1-sentence descriptive summary of the defect shown)
-      - confidence (integer score 0-100 indicating visual assessment accuracy)
-      - safetyRisks (1-sentence description of the direct public danger)
-      - responsibleAuthority (full name of the municipal department or wing responsible for fixing this)
-      - recommendedActions (exact technical steps to resolve the issue as an array of 3 actionable items)
-      - estimatedTimeline (reasonable repair time e.g., "1-2 Days", "3-5 Days")
-      - riskLevel ("Critical" | "High" | "Medium" | "Low" describing public danger index)
-      - consequencesIfIgnored (1-sentence describing consequences if untreated)
-      - justification (1-sentence explaining why this category/severity was chosen)
+        Determine:
+        - category (must be exactly one of the twelve campus categories listed above)
+        - severity ("Critical" | "High" | "Medium" | "Low")
+        - priority ("Critical" | "High" | "Medium" | "Low")
+        - summary (brief 1-sentence descriptive summary of the maintenance defect shown)
+        - confidence (integer score 0-100 indicating visual assessment accuracy)
+        - safetyRisks (1-sentence description of the direct public danger/risk to students or staff on campus)
+        - responsibleAuthority (Must be exactly one of these college departments/wings: 'Maintenance Cell', 'Electrical Department', 'IT Support', 'Hostel Administration', 'Housekeeping Team', 'Security Office', 'Transport Office', or 'College Administration')
+        - recommendedActions (exact technical steps to resolve the issue as an array of 3 actionable items)
+        - estimatedTimeline (reasonable repair time e.g., "1 Day", "1-2 Days", "3-5 Days")
+        - riskLevel ("Critical" | "High" | "Medium" | "Low")
+        - consequencesIfIgnored (1-sentence describing consequences to academic activities or campus safety if ignored)
+        - justification (1-sentence explaining why this category/severity was chosen)
 
-      You must return the response in strict JSON matching the schema format.
-    `;
+        You must return the response in strict JSON matching the schema format.
+      `;
+    } else {
+      promptText = `
+        You are the JanSetu AI Civic Vision & Video Analysis Agent.
+        Analyze this civic issue ${isVideo ? "video clip" : "photograph"} and provide structured intelligence.
+        User description if any: "${description || "None provided"}".
+        Suggested Category Hint: "${categoryHint || "None provided"}".
+
+        Evaluate and categorize into exactly one of these civic categories:
+        - "Road Damage"
+        - "Water Leakage"
+        - "Waste Management"
+        - "Streetlight Failure"
+        - "Drainage Issue"
+        - "Public Safety Concern"
+
+        Determine:
+        - category (must be exactly one of the six civic categories above)
+        - severity ("Critical" | "High" | "Medium" | "Low")
+        - priority ("Critical" | "High" | "Medium" | "Low")
+        - summary (brief 1-sentence descriptive summary of the defect shown)
+        - confidence (integer score 0-100 indicating visual assessment accuracy)
+        - safetyRisks (1-sentence description of the direct public danger)
+        - responsibleAuthority (full name of the municipal department or wing responsible for fixing this)
+        - recommendedActions (exact technical steps to resolve the issue as an array of 3 actionable items)
+        - estimatedTimeline (reasonable repair time e.g., "1-2 Days", "3-5 Days")
+        - riskLevel ("Critical" | "High" | "Medium" | "Low" describing public danger index)
+        - consequencesIfIgnored (1-sentence describing consequences if untreated)
+        - justification (1-sentence explaining why this category/severity was chosen)
+
+        You must return the response in strict JSON matching the schema format.
+      `;
+    }
 
     const response = await activeAi.models.generateContent({
       model: "gemini-3.5-flash",
@@ -1435,7 +1479,7 @@ app.post("/api/reports/analyze-temp", async (req, res) => {
           properties: {
             category: { 
               type: Type.STRING, 
-              description: "Must be exactly one of: 'Road Damage', 'Water Leakage', 'Waste Management', 'Streetlight Failure', 'Drainage Issue', 'Public Safety Concern'." 
+              description: "Must be exactly one of the allowed categories depending on environment (campus vs civic)." 
             },
             severity: { type: Type.STRING, description: "One of: 'Critical', 'High', 'Medium', 'Low'." },
             priority: { type: Type.STRING, description: "One of: 'Critical', 'High', 'Medium', 'Low'." },
@@ -1521,9 +1565,8 @@ app.post("/api/upload", async (req, res) => {
   }
 });
 
-// Dynamic Duplicate Issue Detection Agent (Agent 5)
 app.post("/api/reports/check-duplicate", async (req, res) => {
-  const { community, categoryHint, description, locationName, locationCoords, image } = req.body;
+  const { community, categoryHint, description, locationName, locationCoords, image, campusZone, specificLocationDetails } = req.body;
 
   const db = getFirestoreDb();
   let activeReports: any[] = [];
@@ -1611,27 +1654,54 @@ app.post("/api/reports/check-duplicate", async (req, res) => {
         }
       }
 
-      const promptText = `
-        You are the JanSetu Duplicate Issue Detection Agent (Agent 5).
-        A citizen is reporting a new civic issue in the community: "${community}".
-        New Report Details:
-        - Category: "${categoryHint || "None provided"}"
-        - Location Street: "${locationName || "None provided"}"
-        - Citizen Description: "${description || "None provided"}"
-        - Coordinates: Lat ${locationCoords?.lat || "Unknown"}, Lng ${locationCoords?.lng || "Unknown"}
+      const isCampus = community === "MRECW";
+      let promptText = "";
+      if (isCampus) {
+        promptText = `
+          You are the JanSetu Duplicate Issue Detection Agent (Agent 5) adapted for campus environments.
+          A student or staff member is reporting a new maintenance/infrastructure issue on the MRECW campus.
+          New Report Details:
+          - Category: "${categoryHint || "None provided"}"
+          - Campus Zone: "${campusZone || "Unknown"}"
+          - Specific Location: "${specificLocationDetails || "None provided"}"
+          - Citizen Description: "${description || "None provided"}"
+          - Coordinates: Lat ${locationCoords?.lat || "Unknown"}, Lng ${locationCoords?.lng || "Unknown"}
 
-        Here is the catalog of existing active reports currently tracked in the neighborhood:
-        ${existingSummary}
+          Here is the catalog of existing active reports currently tracked on campus:
+          ${existingSummary}
 
-        Determine if the new report represents the EXACT same physical hazard already logged (e.g., the same pothole, the same water leak, or the same garbage dump on the same block).
-        Use both the descriptions, categories, coordinates, and calculated distances in meters, and visually compare the uploaded image (if provided) to match the descriptions of the existing issues.
-        Be conservative; do not declare a duplicate unless there is a very high likelihood they refer to the same defect in the same immediate vicinity (typically within 150 meters, unless it's a massive regional issue).
+          Determine if the new report represents the EXACT same campus maintenance issue already logged (e.g., the same broken fan in the same hostel room, the same leaking pipe in the same canteen section).
+          Use both the descriptions, categories, coordinates, and calculated distances in meters, and visually compare the uploaded image (if provided) to match the descriptions of the existing issues.
+          Be conservative; do not declare a duplicate unless there is a very high likelihood they refer to the same defect in the same immediate vicinity or zone.
 
-        Return a JSON response containing:
-        - duplicateDetected: (boolean, true if there is a match)
-        - duplicateReportId: (string ID of matched duplicate, or null if unique)
-        - matchJustification: (1-sentence detailing why this is a duplicate or unique)
-      `;
+          Return a JSON response containing:
+          - duplicateDetected: (boolean, true if there is a match)
+          - duplicateReportId: (string ID of matched duplicate, or null if unique)
+          - matchJustification: (1-sentence detailing why this is a duplicate or unique)
+        `;
+      } else {
+        promptText = `
+          You are the JanSetu Duplicate Issue Detection Agent (Agent 5).
+          A citizen is reporting a new civic issue in the community: "${community}".
+          New Report Details:
+          - Category: "${categoryHint || "None provided"}"
+          - Location Street: "${locationName || "None provided"}"
+          - Citizen Description: "${description || "None provided"}"
+          - Coordinates: Lat ${locationCoords?.lat || "Unknown"}, Lng ${locationCoords?.lng || "Unknown"}
+
+          Here is the catalog of existing active reports currently tracked in the neighborhood:
+          ${existingSummary}
+
+          Determine if the new report represents the EXACT same physical hazard already logged (e.g., the same pothole, the same water leak, or the same garbage dump on the same block).
+          Use both the descriptions, categories, coordinates, and calculated distances in meters, and visually compare the uploaded image (if provided) to match the descriptions of the existing issues.
+          Be conservative; do not declare a duplicate unless there is a very high likelihood they refer to the same defect in the same immediate vicinity (typically within 150 meters, unless it's a massive regional issue).
+
+          Return a JSON response containing:
+          - duplicateDetected: (boolean, true if there is a match)
+          - duplicateReportId: (string ID of matched duplicate, or null if unique)
+          - matchJustification: (1-sentence detailing why this is a duplicate or unique)
+        `;
+      }
       contents.push({ text: promptText });
 
       console.log("Invoking Gemini for Duplicate Issue Detection...");
@@ -1680,6 +1750,12 @@ app.post("/api/reports/check-duplicate", async (req, res) => {
   const matched = activeReports.find((r: any) => {
     const sameCategory = r.category.toLowerCase().includes((categoryHint || "").toLowerCase()) ||
                          (categoryHint || "").toLowerCase().includes(r.category.toLowerCase());
+    
+    if (community === "MRECW") {
+      const sameZone = r.campusZone && campusZone && r.campusZone.toLowerCase() === campusZone.toLowerCase();
+      return sameCategory && sameZone;
+    }
+
     const locationOverlap = locationName && r.locationName && (
       locationName.toLowerCase().includes(r.locationName.toLowerCase()) || 
       r.locationName.toLowerCase().includes(locationName.toLowerCase()) ||

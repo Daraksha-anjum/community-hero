@@ -11,6 +11,38 @@ export interface SeedMessage {
 }
 
 export const DISCUSSION_SEEDS: Record<string, SeedMessage[]> = {
+  "MRECW": [
+    {
+      id: "mrecw_msg_1",
+      message: "Has anyone else noticed that the water dispenser in Einstein Block 3rd floor has been leaking since yesterday?",
+      sender: "Sneha Reddy",
+      role: "Citizen",
+      community: "MRECW",
+      timestamp: new Date(Date.now() - 48 * 3600 * 1000).toISOString(),
+      likes: 6,
+      isPinned: false
+    },
+    {
+      id: "mrecw_msg_2",
+      message: "Yes! There's a small pool forming nearby, it could be a slip hazard.",
+      sender: "Ananya Rao",
+      role: "Citizen",
+      community: "MRECW",
+      timestamp: new Date(Date.now() - 46 * 3600 * 1000).toISOString(),
+      likes: 4,
+      isPinned: false
+    },
+    {
+      id: "mrecw_msg_3",
+      message: "📢 OFFICIAL ANNOUNCEMENT: Maintenance Cell has been notified and the plumber is scheduled to repair it today. Please use the dispenser on the 2nd floor in the meantime.",
+      sender: "MRECW Campus Admin",
+      role: "Coordinator",
+      community: "MRECW",
+      timestamp: new Date(Date.now() - 42 * 3600 * 1000).toISOString(),
+      likes: 15,
+      isPinned: true
+    }
+  ],
   "Old Bowenpally": [
     {
       id: "obp_msg_1",

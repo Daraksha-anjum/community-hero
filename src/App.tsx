@@ -32,7 +32,7 @@ import { doc, getDoc, getDocs, setDoc, updateDoc, collection, onSnapshot, query,
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>("feed");
-  const [selectedCommunity, setSelectedCommunity] = useState<string>("Old Bowenpally");
+  const [selectedCommunity, setSelectedCommunity] = useState<string>("MRECW");
   const [isDiscussionOpen, setIsDiscussionOpen] = useState(false);
 
   // Helper to trigger background insights refresh whenever reports are created or updated
@@ -56,21 +56,21 @@ export default function App() {
   // User Authentication State
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
   const [sessionReady, setSessionReady] = useState(false);
+  const [isAdminAuthorized, setIsAdminAuthorized] = useState(false);
   
   // Computed values
-  const isCoordinatorMode = !!currentUser?.isCoordinator;
+  const isCoordinatorMode = !!(
+    currentUser?.role === "Campus Admin" &&
+    currentUser?.isCoordinator &&
+    isAdminAuthorized
+  );
   const currentUserId = currentUser?.id || "user_citizen_1";
 
   // Data State
   const [reports, setReports] = useState<IssueReport[]>([]);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [communities, setCommunities] = useState<string[]>([
-    "Old Bowenpally", 
-    "New Bowenpally", 
-    "Kukatpally", 
-    "Madhapur",
-    "Gachibowli",
-    "Secunderabad"
+    "MRECW"
   ]);
 
   // Loading indicator
@@ -87,11 +87,38 @@ export default function App() {
           const profileDoc = await getDoc(doc(db, "users", firebaseUser.uid));
           if (profileDoc.exists()) {
             const profileData = profileDoc.data() as UserProfile;
+            
+            // Checkpoint: Also update lastLogin!
+            try {
+              await updateDoc(doc(db, "users", firebaseUser.uid), {
+                lastLogin: new Date().toISOString()
+              });
+            } catch (loginErr) {
+              console.warn("Could not update lastLogin in Firestore:", loginErr);
+            }
+            profileData.lastLogin = new Date().toISOString();
+
+            // Self-healing check: if this user is Campus Admin and has isCoordinator true, check admins collection
+            if (profileData.role === "Campus Admin" && profileData.isCoordinator) {
+              try {
+                const adminDoc = await getDoc(doc(db, "admins", firebaseUser.uid));
+                if (!adminDoc.exists()) {
+                  await setDoc(doc(db, "admins", firebaseUser.uid), {
+                    uid: firebaseUser.uid,
+                    email: firebaseUser.email || profileData.email || "",
+                    role: "Campus Admin",
+                    createdAt: new Date().toISOString()
+                  });
+                }
+              } catch (adminErr) {
+                console.warn("Could not ensure admin document exists:", adminErr);
+              }
+            }
+
             setCurrentUser(profileData);
             setProfile(profileData);
-            setSelectedCommunity(profileData.selectedCommunity || "Old Bowenpally");
+            setSelectedCommunity(profileData.selectedCommunity || "MRECW");
             localStorage.setItem("jansetu_user_id", firebaseUser.uid);
-            localStorage.setItem(`jansetu_profile_${firebaseUser.uid}`, JSON.stringify(profileData));
             setSessionReady(true);
           } else {
             // Check if we can load from API first
@@ -99,11 +126,27 @@ export default function App() {
               const apiRes = await fetch(`/api/profile/${firebaseUser.uid}`);
               if (apiRes.ok) {
                 const profileData = await apiRes.json() as UserProfile;
+                
+                // Write to firestore users collection since it exists on API but not firestore
+                await setDoc(doc(db, "users", firebaseUser.uid), {
+                  ...profileData,
+                  createdAt: profileData.createdAt || new Date().toISOString(),
+                  lastLogin: new Date().toISOString()
+                });
+
+                if (profileData.role === "Campus Admin") {
+                  await setDoc(doc(db, "admins", firebaseUser.uid), {
+                    uid: firebaseUser.uid,
+                    email: firebaseUser.email || profileData.email || "",
+                    role: "Campus Admin",
+                    createdAt: new Date().toISOString()
+                  });
+                }
+
                 setCurrentUser(profileData);
                 setProfile(profileData);
-                setSelectedCommunity(profileData.selectedCommunity || "Old Bowenpally");
+                setSelectedCommunity(profileData.selectedCommunity || "MRECW");
                 localStorage.setItem("jansetu_user_id", firebaseUser.uid);
-                localStorage.setItem(`jansetu_profile_${firebaseUser.uid}`, JSON.stringify(profileData));
                 setSessionReady(true);
                 return;
               }
@@ -111,31 +154,49 @@ export default function App() {
               console.error("Express API fallback profile load failed:", apiE);
             }
 
-            // No profile found on Firestore/API, logout
-            await signOut(auth);
-            setCurrentUser(null);
-            setProfile(null);
-            localStorage.removeItem("jansetu_user_id");
+            // Self-healing bootstrap: Automatically create users document for legacy users
+            const fallbackDisplayName = firebaseUser.displayName || (firebaseUser.email ? firebaseUser.email.split("@")[0] : "Campus User");
+            const isDemoAdmin = firebaseUser.email === "coordinator@jansetu.org" || firebaseUser.email?.includes("admin");
+            
+            const newProfile: UserProfile = {
+              id: firebaseUser.uid,
+              uid: firebaseUser.uid,
+              name: fallbackDisplayName,
+              email: firebaseUser.email || "",
+              selectedCommunity: "MRECW",
+              campus: "MRECW",
+              role: isDemoAdmin ? "Campus Admin" : "Student",
+              isCoordinator: isDemoAdmin,
+              reputationPoints: isDemoAdmin ? 150 : 10,
+              badge: isDemoAdmin ? "JanSetu Champion" : "Civic Reporter",
+              reportsSubmittedCount: 0,
+              verificationsCount: 0,
+              communityContributionsCount: 0,
+              avatar: `https://api.dicebear.com/7.x/pixel-art/svg?seed=${encodeURIComponent(fallbackDisplayName)}`,
+              createdAt: new Date().toISOString(),
+              lastLogin: new Date().toISOString()
+            };
+            
+            await setDoc(doc(db, "users", firebaseUser.uid), newProfile);
+            
+            if (isDemoAdmin) {
+              await setDoc(doc(db, "admins", firebaseUser.uid), {
+                uid: firebaseUser.uid,
+                email: firebaseUser.email || "",
+                role: "Campus Admin",
+                createdAt: new Date().toISOString()
+              });
+            }
+            
+            setCurrentUser(newProfile);
+            setProfile(newProfile);
+            setSelectedCommunity("MRECW");
+            localStorage.setItem("jansetu_user_id", firebaseUser.uid);
+            setSessionReady(true);
           }
         } catch (err) {
           console.warn("Firestore user profile fetch failed (offline mode):", err);
           
-          // Recovery line 1: local cache
-          const cached = localStorage.getItem(`jansetu_profile_${firebaseUser.uid}`);
-          if (cached) {
-            try {
-              const profileData = JSON.parse(cached) as UserProfile;
-              setCurrentUser(profileData);
-              setProfile(profileData);
-              setSelectedCommunity(profileData.selectedCommunity || "Old Bowenpally");
-              setSessionReady(true);
-              console.log("Successfully restored user profile from offline local storage cache.");
-              return;
-            } catch (parseErr) {
-              console.error("Local storage cache parse failed:", parseErr);
-            }
-          }
-
           // Recovery line 2: local REST API fallback
           try {
             const apiRes = await fetch(`/api/profile/${firebaseUser.uid}`);
@@ -143,24 +204,26 @@ export default function App() {
               const profileData = await apiRes.json() as UserProfile;
               setCurrentUser(profileData);
               setProfile(profileData);
-              setSelectedCommunity(profileData.selectedCommunity || "Old Bowenpally");
+              setSelectedCommunity("MRECW");
               localStorage.setItem("jansetu_user_id", firebaseUser.uid);
-              localStorage.setItem(`jansetu_profile_${firebaseUser.uid}`, JSON.stringify(profileData));
               setSessionReady(true);
               return;
             }
           } catch (apiE) {
             console.error("Express API fallback profile load failed on connection error:", apiE);
           }
-
+          
           // Recovery line 3: self-healing bootstrap for default demo accounts
           if (firebaseUser.email === "citizen@jansetu.org") {
             const mockProfile: UserProfile = {
               id: firebaseUser.uid,
+              uid: firebaseUser.uid,
               name: "Arun Kumar",
               email: "citizen@jansetu.org",
               mobile: "+91 98765 43210",
-              selectedCommunity: "Old Bowenpally",
+              selectedCommunity: "MRECW",
+              campus: "MRECW",
+              role: "Student",
               isCoordinator: false,
               reputationPoints: 45,
               reportsSubmittedCount: 3,
@@ -171,16 +234,19 @@ export default function App() {
             };
             setCurrentUser(mockProfile);
             setProfile(mockProfile);
-            setSelectedCommunity("Old Bowenpally");
-            localStorage.setItem(`jansetu_profile_${firebaseUser.uid}`, JSON.stringify(mockProfile));
+            setSelectedCommunity("MRECW");
+            localStorage.setItem("jansetu_user_id", firebaseUser.uid);
             setSessionReady(true);
           } else if (firebaseUser.email === "coordinator@jansetu.org") {
             const mockProfile: UserProfile = {
               id: firebaseUser.uid,
+              uid: firebaseUser.uid,
               name: "Srinivas Raju",
               email: "coordinator@jansetu.org",
               mobile: "+91 90000 12345",
-              selectedCommunity: "Old Bowenpally",
+              selectedCommunity: "MRECW",
+              campus: "MRECW",
+              role: "Campus Admin",
               isCoordinator: true,
               reputationPoints: 250,
               reportsSubmittedCount: 0,
@@ -191,8 +257,8 @@ export default function App() {
             };
             setCurrentUser(mockProfile);
             setProfile(mockProfile);
-            setSelectedCommunity("Old Bowenpally");
-            localStorage.setItem(`jansetu_profile_${firebaseUser.uid}`, JSON.stringify(mockProfile));
+            setSelectedCommunity("MRECW");
+            localStorage.setItem("jansetu_user_id", firebaseUser.uid);
             setSessionReady(true);
           }
         } finally {
@@ -323,7 +389,7 @@ export default function App() {
     return unsubscribe;
   };
 
-  // Fetch current profile details with offline local storage cache fallback
+  // Fetch current profile details
   const fetchProfile = async () => {
     if (!currentUser?.id) return;
     try {
@@ -332,20 +398,9 @@ export default function App() {
         const data = profileSnap.data() as UserProfile;
         setProfile(data);
         setCurrentUser(data);
-        localStorage.setItem(`jansetu_profile_${currentUser.id}`, JSON.stringify(data));
       }
     } catch (e) {
-      console.warn("Failed to fetch profile from Firestore, using cached backup:", e);
-      const cached = localStorage.getItem(`jansetu_profile_${currentUser.id}`);
-      if (cached) {
-        try {
-          const data = JSON.parse(cached) as UserProfile;
-          setProfile(data);
-          setCurrentUser(data);
-        } catch (parseE) {
-          console.error("Failed to parse cached profile:", parseE);
-        }
-      }
+      console.warn("Failed to fetch profile from Firestore:", e);
     }
   };
 
@@ -358,20 +413,7 @@ export default function App() {
       });
       fetchProfile();
     } catch (e) {
-      console.warn("Failed to update profile community on Firestore, syncing locally:", e);
-      // Sync locally to keep user interface interactive
-      const cached = localStorage.getItem(`jansetu_profile_${currentUser.id}`);
-      if (cached) {
-        try {
-          const data = JSON.parse(cached) as UserProfile;
-          data.selectedCommunity = comm;
-          setProfile(data);
-          setCurrentUser(data);
-          localStorage.setItem(`jansetu_profile_${currentUser.id}`, JSON.stringify(data));
-        } catch (parseE) {
-          console.error(parseE);
-        }
-      }
+      console.warn("Failed to update profile community on Firestore:", e);
     }
   };
 
@@ -385,10 +427,21 @@ export default function App() {
     }
   }, [selectedCommunity, currentUser?.id]);
 
-  const handleAuthSuccess = (profileData: UserProfile) => {
+  const handleAuthSuccess = async (profileData: UserProfile) => {
+    if (profileData.role === "Campus Admin" && profileData.isCoordinator) {
+      try {
+        const adminDoc = await getDoc(doc(db, "admins", profileData.id));
+        setIsAdminAuthorized(adminDoc.exists());
+      } catch (adminErr) {
+        console.warn("Could not check admin document on success:", adminErr);
+        setIsAdminAuthorized(false);
+      }
+    } else {
+      setIsAdminAuthorized(false);
+    }
     setCurrentUser(profileData);
     setProfile(profileData);
-    setSelectedCommunity(profileData.selectedCommunity || "Old Bowenpally");
+    setSelectedCommunity(profileData.selectedCommunity || "MRECW");
     localStorage.setItem("jansetu_user_id", profileData.id);
     setSessionReady(true);
   };
@@ -404,6 +457,20 @@ export default function App() {
     setSessionReady(false);
     localStorage.removeItem("jansetu_user_id");
     setActiveTab("feed");
+  };
+
+  const handleUpdateProfile = async (updatedData: Partial<UserProfile>) => {
+    if (!currentUser) return;
+    try {
+      const userRef = doc(db, "users", currentUser.id);
+      await updateDoc(userRef, updatedData);
+      const newProfile = { ...profile, ...updatedData } as UserProfile;
+      setCurrentUser(newProfile);
+      setProfile(newProfile);
+    } catch (err) {
+      console.error("Failed to update profile:", err);
+      throw err;
+    }
   };
 
   // Handler: Upvote / Verify report
@@ -431,7 +498,7 @@ export default function App() {
         } else if (type === 'resolve') {
           if (!resolvedBy.includes(currentUser.id)) {
             resolvedBy.push(currentUser.id);
-            if (resolvedBy.length >= 3 || currentUser.isCoordinator) {
+            if (resolvedBy.length >= 3 || isCoordinatorMode) {
               status = 'Resolved';
             }
           }
@@ -504,6 +571,10 @@ export default function App() {
   // Handler: Add Coordinator update
   const handleAddUpdate = async (reportId: string, status: string, message: string) => {
     if (!currentUser?.id) return;
+    if (!isCoordinatorMode) {
+      alert("Unauthorized Access");
+      return;
+    }
     try {
       const updatesCol = collection(db, "reports", reportId, "updates");
       const newUpdate = {
@@ -511,7 +582,7 @@ export default function App() {
         message,
         timestamp: new Date().toISOString(),
         actorName: currentUser.name,
-        actorRole: currentUser.isCoordinator ? "Coordinator" : "Citizen"
+        actorRole: "Coordinator"
       };
       await addDoc(updatesCol, newUpdate);
       
@@ -554,6 +625,31 @@ export default function App() {
       );
 
       await setDoc(doc(db, "reports", reportId), cleanReport);
+
+      // Automatically generate audit notification document
+      try {
+        const notifId = `notif_${Date.now()}`;
+        const cleanCategory = cleanReport.category || "Issue";
+        const cleanZone = cleanReport.campusZone || "";
+        const notifMessage = cleanReport.community === "MRECW"
+          ? `New ${cleanCategory} report submitted in ${cleanZone || "campus"}.`
+          : `New ${cleanCategory} report submitted in ${cleanReport.community} neighborhood.`;
+
+        await setDoc(doc(db, "notifications", notifId), {
+          id: notifId,
+          type: "NEW_REPORT",
+          title: `New ${cleanCategory} reported`,
+          message: notifMessage,
+          reportId: reportId,
+          createdBy: currentUser.id,
+          campus: cleanReport.community || "CIVIC",
+          isRead: false,
+          createdAt: new Date().toISOString()
+        });
+        console.log(`Generated report notification document in Firestore: ${notifId}`);
+      } catch (notifErr) {
+        console.error("Failed to create report audit notification document:", notifErr);
+      }
       
       // Store duplicate relationship if user bypassed check
       if (reportData.duplicateOf) {
@@ -623,57 +719,28 @@ export default function App() {
     ? Object.keys(categoriesCount).reduce((a, b) => categoriesCount[a] > categoriesCount[b] ? a : b)
     : "Road Damage";
 
+  const getCommunityDisplayName = (comm: string) => {
+    return comm === "MRECW" ? "Malla Reddy Engineering College for Women" : comm;
+  };
+
   const getAreaCode = (comm: string) => {
-    switch (comm) {
-      case "Banjara Hills": return "500034";
-      case "Kukatpally": return "500072";
-      case "Madhapur": return "500081";
-      case "Gachibowli": return "500032";
-      default: return "500011";
-    }
+    return "500100";
   };
 
   const getCoordinatorDetails = (comm: string) => {
-    if (currentUser && currentUser.isCoordinator && currentUser.selectedCommunity === comm) {
+    if (currentUser && currentUser.isCoordinator) {
       return {
         name: currentUser.name,
         avatar: currentUser.avatar,
-        quote: "Active community coordinator managing via JanSetu console. Submit reports, highlight issues, or pin announcements below."
+        quote: "Active Campus Admin managing via JanSetu console. Submit reports, highlight issues, or pin announcements below."
       };
     }
 
-    switch (comm) {
-      case "Banjara Hills":
-        return {
-          name: "Meera Sen",
-          avatar: "https://api.dicebear.com/7.x/pixel-art/svg?seed=MeeraSen",
-          quote: "Working with municipal water works to address high priority leakages. Please submit coordinates if you notice water pressure drop."
-        };
-      case "Kukatpally":
-        return {
-          name: "K. Venkatesh",
-          avatar: "https://api.dicebear.com/7.x/pixel-art/svg?seed=KVenkatesh",
-          quote: "Road repairs on Metro highway are active. Report any loose gravel or broken footpaths immediately."
-        };
-      case "Madhapur":
-        return {
-          name: "Pranav Shah",
-          avatar: "https://api.dicebear.com/7.x/pixel-art/svg?seed=PranavShah",
-          quote: "Hitec City lane optimization is underway. Your visual uploads help municipal teams dispatch repairs within 24 hours."
-        };
-      case "Gachibowli":
-        return {
-          name: "Aarav Sharma",
-          avatar: "https://api.dicebear.com/7.x/pixel-art/svg?seed=AaravSharma",
-          quote: "Financial district traffic patrols are active tonight. Please verify if you notice any broken streetlights."
-        };
-      default:
-        return {
-          name: "Suresh Reddy",
-          avatar: "https://api.dicebear.com/7.x/pixel-art/svg?seed=SureshReddy",
-          quote: "Verified the market pothole report. Escalating to Zonal Office today. Please add your confirmation to increase priority."
-        };
-    }
+    return {
+      name: "MRECW Campus Admin",
+      avatar: "https://api.dicebear.com/7.x/pixel-art/svg?seed=MRECWAdmin",
+      quote: "Welcome to MRECW Campus Portal. Faculty, staff, and students can report maintenance and safety issues directly here."
+    };
   };
 
   const coordInfo = getCoordinatorDetails(selectedCommunity);
@@ -710,28 +777,36 @@ export default function App() {
   }
 
   return (
-    <div id="jansetu-app-root" className="h-[100dvh] w-screen bg-slate-100 flex flex-row items-center justify-center p-0 md:p-4 lg:p-6 gap-6 font-sans text-slate-900 antialiased overflow-hidden">
+    <div id="jansetu-app-root" className="h-[100dvh] w-screen bg-slate-100 flex flex-row items-center justify-center p-0 md:p-4 lg:p-6 gap-4 xl:gap-6 font-sans text-slate-900 antialiased overflow-hidden">
       
-      {/* LEFT SIDEBAR: Community Insights (Desktop/Tablet view only) */}
-      <div id="left-sidebar" className="hidden lg:flex w-72 xl:w-80 flex-col gap-4 shrink-0 justify-start select-none overflow-y-auto max-h-full pr-1 scrollbar-none">
+      {/* LEFT SIDEBAR: Campus Insights (Desktop/Tablet view only) */}
+      <div id="left-sidebar" className="hidden lg:flex lg:w-64 xl:w-72 2xl:w-80 flex-col gap-4 shrink-0 justify-start select-none overflow-y-auto max-h-full pr-1 scrollbar-none">
         
-        {/* Locality Header Card */}
-        <div id="sidebar-locality-card" className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
-          <h2 className="text-xs font-bold uppercase tracking-widest text-primary mb-1 font-display">My Community</h2>
-          <h1 className="text-xl font-extrabold text-slate-800 tracking-tight font-display">{selectedCommunity}</h1>
-          <p className="text-xs text-slate-500 mt-1">Hyderabad, TS • Area Code {getAreaCode(selectedCommunity)}</p>
+        {/* Campus Header Card */}
+        <div id="sidebar-campus-card" className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
+          <h2 className="text-xs font-bold uppercase tracking-widest text-primary mb-1 font-display">
+            My Campus
+          </h2>
+          <h1 className="text-xl font-extrabold text-slate-800 tracking-tight font-display">
+            Malla Reddy Engineering College for Women
+          </h1>
+          <p className="text-xs text-slate-500 mt-1">
+            Maisammaguda, Hyd • Campus Code {getAreaCode("MRECW")}
+          </p>
         </div>
 
-        {/* Dynamic Community Insights Statistics */}
+        {/* Dynamic Campus Insights Statistics */}
         <div id="sidebar-insights-card" className="flex-1 rounded-2xl bg-white p-5 shadow-sm border border-slate-200 flex flex-col justify-between min-h-[380px]">
           <div>
             <h3 className="text-sm font-bold mb-4 flex items-center gap-2 text-slate-800 font-display">
               <span className="h-2.5 w-2.5 rounded-full bg-primary animate-pulse"></span>
-              Community Insights
+              Campus Insights
             </h3>
             <div className="space-y-3.5">
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Top Locality Concern</p>
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  Top Campus Concern
+                </p>
                 <p className="font-semibold text-xs text-slate-700 mt-0.5">{topConcern}</p>
                 <span className="text-[9px] text-primary font-bold block mt-1">Active Tracking</span>
               </div>
@@ -741,18 +816,24 @@ export default function App() {
                 <span className="text-[9px] text-slate-400 block mt-0.5">Average fix speed: 6.2 Days</span>
               </div>
               <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-100">
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Active Guardians</p>
-                <p className="font-bold text-sm text-slate-800 mt-0.5">{reports.length * 4 + 112} Citizens Registered</p>
+                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  Campus Members
+                </p>
+                <p className="font-bold text-sm text-slate-800 mt-0.5">
+                  {reports.length * 4 + 112} Members Registered
+                </p>
               </div>
             </div>
           </div>
           
           <div className="mt-6 border-t border-slate-100 pt-4">
-            <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">Community Badges Unlocked</h4>
+            <h4 className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">
+              Campus Badges Unlocked
+            </h4>
             <div className="flex gap-2">
-              <div title="Civic Reporter Badge" className="h-10 w-10 rounded-full bg-blue-50 border-2 border-blue-200 flex items-center justify-center text-lg shadow-xs hover:scale-110 transition-transform cursor-help">🏆</div>
-              <div title="Community Guardian Badge" className="h-10 w-10 rounded-full bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center text-lg shadow-xs hover:scale-110 transition-transform cursor-help">🛡️</div>
-              <div title="Citizen Advocate Badge" className="h-10 w-10 rounded-full bg-orange-50 border-2 border-orange-200 flex items-center justify-center text-lg shadow-xs hover:scale-110 transition-transform cursor-help">📸</div>
+              <div title="Reporter Badge" className="h-10 w-10 rounded-full bg-blue-50 border-2 border-blue-200 flex items-center justify-center text-lg shadow-xs hover:scale-110 transition-transform cursor-help">🏆</div>
+              <div title="Campus Guardian Badge" className="h-10 w-10 rounded-full bg-emerald-50 border-2 border-emerald-200 flex items-center justify-center text-lg shadow-xs hover:scale-110 transition-transform cursor-help">🛡️</div>
+              <div title="Campus Advocate Badge" className="h-10 w-10 rounded-full bg-orange-50 border-2 border-orange-200 flex items-center justify-center text-lg shadow-xs hover:scale-110 transition-transform cursor-help">📸</div>
             </div>
           </div>
         </div>
@@ -761,7 +842,7 @@ export default function App() {
       {/* CENTER: Smart Phone Container */}
       <div 
         id="app-mobile-container"
-        className="w-full max-w-md h-full md:h-[min(85vh,820px)] bg-white md:rounded-[36px] md:shadow-[0_0_0_8px_#1e293b,0_20px_50px_rgba(0,0,0,0.25)] md:border-2 md:border-slate-300 flex flex-col overflow-hidden relative shrink-0"
+        className="w-full max-w-md lg:max-w-[400px] xl:max-w-[430px] 2xl:max-w-[460px] h-full md:h-[min(85vh,820px)] bg-white md:rounded-[36px] md:shadow-[0_0_0_8px_#1e293b,0_20px_50px_rgba(0,0,0,0.25)] md:border-2 md:border-slate-300 flex flex-col overflow-hidden relative shrink-0"
       >
         
         {/* Dynamic Header */}
@@ -772,24 +853,14 @@ export default function App() {
             </div>
             <div>
               <h1 id="app-logo-text" className="text-sm font-extrabold text-slate-900 tracking-tight leading-none font-display">JanSetu</h1>
-              <span className="text-[8px] text-slate-400 font-bold block tracking-wider uppercase">{selectedCommunity}</span>
+              <span className="text-[8px] text-slate-400 font-bold block tracking-wider uppercase">{getCommunityDisplayName(selectedCommunity)}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Community Selector Dropdown */}
-            <div className="relative flex items-center">
-              <select
-                id="header-community-select"
-                value={selectedCommunity}
-                onChange={handleCommunityChange}
-                className="appearance-none bg-slate-50 border border-slate-200 rounded-lg pl-2.5 pr-7 py-1 text-[10px] font-bold text-slate-700 focus:outline-hidden focus:ring-1 focus:ring-primary"
-              >
-                {communities.map((c) => (
-                  <option key={c} value={c}>{c}</option>
-                ))}
-              </select>
-              <ChevronDown className="w-3 h-3 text-slate-400 absolute right-2.5 pointer-events-none" />
+            {/* Campus Info Badge */}
+            <div id="header-campus-badge" className="flex items-center gap-1 bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-0.5 text-[9px] font-bold text-slate-700 select-none">
+              <span>📍 MRECW</span>
             </div>
 
             {/* Logout button */}
@@ -853,6 +924,8 @@ export default function App() {
                 reports={reports}
                 onViewInFeed={handleJumpToIssue}
                 onLogout={handleLogout}
+                onUpdateProfile={handleUpdateProfile}
+                isCoordinatorMode={isCoordinatorMode}
               />
             )}
           </>
@@ -864,7 +937,7 @@ export default function App() {
             id="floating-discussion-btn"
             onClick={() => setIsDiscussionOpen(true)}
             className="absolute bottom-[72px] right-4 z-40 bg-emerald-600 text-white p-3.5 rounded-full shadow-[0_8px_20px_rgba(16,185,129,0.35)] hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center border border-emerald-500/10"
-            title="Open Community Discussion"
+            title={selectedCommunity === "MRECW" ? "Open Campus Discussion" : "Open Community Discussion"}
           >
             <MessageSquare className="w-5 h-5" />
             <span className="absolute top-0 right-0 flex h-3 w-3">
@@ -885,12 +958,12 @@ export default function App() {
         )}
 
         {/* Bottom Tabbed Navigation */}
-        <Navigation activeTab={activeTab} setActiveTab={setActiveTab} />
+        <Navigation activeTab={activeTab} setActiveTab={setActiveTab} selectedCommunity={selectedCommunity} />
 
       </div>
 
       {/* RIGHT SIDEBAR: AI Analysis Intelligence & Coordinator (Desktop/Tablet view only) */}
-      <div id="right-sidebar" className="hidden lg:flex w-72 xl:w-80 flex-col gap-4 shrink-0 justify-start select-none overflow-y-auto max-h-full pr-1 scrollbar-none">
+      <div id="right-sidebar" className="hidden lg:flex lg:w-64 xl:w-72 2xl:w-80 flex-col gap-4 shrink-0 justify-start select-none overflow-y-auto max-h-full pr-1 scrollbar-none">
         
         {/* Gemini AI Vision Box */}
         <div id="sidebar-ai-box" className="rounded-2xl bg-white p-5 shadow-sm border border-slate-200">
@@ -932,7 +1005,7 @@ export default function App() {
                 <div className="text-xs bg-indigo-50 border border-indigo-100 p-3.5 rounded-xl">
                   <p className="font-bold text-indigo-700 uppercase tracking-tighter text-[10px]">AI Diagnostic Status</p>
                   <p className="mt-1 text-slate-600 leading-relaxed">
-                    No scan recorded in {selectedCommunity} yet. Upload an issue photograph to trigger automatic municipal categorizations!
+                    No scan recorded on campus yet. Upload an issue photograph to trigger automatic department categorizations!
                   </p>
                 </div>
               )}
@@ -940,7 +1013,7 @@ export default function App() {
               <div className="space-y-2 border-t border-slate-100 pt-3">
                 <div className="flex justify-between text-[11px]">
                   <span className="text-slate-400">Auto-Category</span>
-                  <span className="font-bold text-slate-700">{latestReport?.category || "Road Maintenance"}</span>
+                  <span className="font-bold text-slate-700">{latestReport?.category || "Infrastructure"}</span>
                 </div>
                 <div className="flex justify-between text-[11px]">
                   <span className="text-slate-400">Safety Risk</span>
@@ -949,20 +1022,20 @@ export default function App() {
                   </span>
                 </div>
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-slate-400">Rec. Authority</span>
-                  <span className="font-bold text-slate-700 truncate max-w-[130px]">{latestReport?.responsibleAuthority || "Municipal Roads Dept."}</span>
+                  <span className="text-slate-400">Rec. Department</span>
+                  <span className="font-bold text-slate-700 truncate max-w-[130px]">{latestReport?.responsibleAuthority || "College Administration"}</span>
                 </div>
               </div>
             </div>
           )}
         </div>
 
-        {/* Community Coordinator Contact Block */}
+        {/* Campus Admin Contact Block */}
         <div id="sidebar-coordinator-box" className="flex-1 rounded-2xl bg-slate-800 p-5 shadow-sm text-white flex flex-col justify-between min-h-[300px]">
           <div>
             <h3 className="text-sm font-bold mb-4 tracking-tight flex items-center gap-1.5 text-emerald-400">
               <span className="w-1.5 h-1.5 bg-emerald-400 rounded-full"></span>
-              Community Lead
+              Campus Admin
             </h3>
             <div className="flex items-center gap-3 mb-5">
               <img 
@@ -972,7 +1045,9 @@ export default function App() {
               />
               <div>
                 <p className="text-xs font-extrabold text-white tracking-tight">{coordInfo.name}</p>
-                <p className="text-[9px] text-slate-400 uppercase tracking-wider font-semibold font-mono mt-0.5">Area Lead • {selectedCommunity}</p>
+                <p className="text-[9px] text-slate-400 uppercase tracking-wider font-semibold font-mono mt-0.5">
+                  Campus Lead • MRECW
+                </p>
               </div>
             </div>
             
@@ -985,7 +1060,7 @@ export default function App() {
 
           <div className="mt-6 border-t border-white/10 pt-4">
             <div className="flex justify-between items-end mb-2">
-              <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400">Citizen Reputation</span>
+              <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400">Member Reputation</span>
               <span className="text-xs font-bold text-emerald-400 font-mono">
                 {profile ? `${profile.reputationPoints} PTS` : "0 PTS"}
               </span>

@@ -18,22 +18,28 @@ service cloud.firestore {
     function isCoordinator() {
       return isAuthenticated() && 
         exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
-        getUserData().isCoordinator == true;
+        getUserData().isCoordinator == true &&
+        getUserData().role == 'Campus Admin' &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
     // Rules for public User Profiles
     match /users/{userId} {
       allow read: if isAuthenticated();
-      // Allow creation of own profile. Prevent self-elevation of isCoordinator unless matching a strict control or handled via backend
-      allow create: if isOwner(userId) && 
-        (!request.resource.data.keys().contains('isCoordinator') || request.resource.data.isCoordinator == false);
-      allow update: if isOwner(userId) && 
-        (!request.resource.data.keys().contains('isCoordinator') || request.resource.data.isCoordinator == resource.data.isCoordinator);
+      // Allow read/write of own profile.
+      allow create, update: if isOwner(userId);
     }
 
     // Rules for private user profile info (PII)
     match /users/{userId}/private/info {
       allow read, write: if isOwner(userId);
+    }
+
+    // Rules for Admins Collection
+    match /admins/{adminId} {
+      allow read: if isAuthenticated();
+      allow create: if isOwner(adminId);
+      allow update, delete: if false;
     }
 
     // Rules for Issue Reports
@@ -132,6 +138,12 @@ service cloud.firestore {
       allow read: if isAuthenticated();
       allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
       allow update, delete: if isCoordinator();
+    }
+
+    // Rules for Campus Audit Notifications
+    match /notifications/{notificationId} {
+      allow read, update, delete: if isCoordinator();
+      allow create: if isAuthenticated();
     }
 
     // Rules for Community Discussions

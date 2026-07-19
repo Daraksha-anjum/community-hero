@@ -69,74 +69,19 @@ export default function MapView({ reports, selectedCommunity, onViewInFeed }: Ma
   // Unique landmarks based on community
   const getCommunityDetails = (community: string) => {
     switch (community) {
-      case "Old Bowenpally":
+      case "MRECW":
+      default:
         return {
           landmarks: [
-            { name: "Old Bowenpally Market", x: "20%", y: "30%", color: "text-amber-600 bg-amber-50" },
-            { name: "Police Station", x: "80%", y: "20%", color: "text-blue-600 bg-blue-50" },
-            { name: "Main Ground", x: "65%", y: "75%", color: "text-emerald-600 bg-emerald-50" },
-            { name: "Sree Rama Mandiram", x: "30%", y: "60%", color: "text-orange-600 bg-orange-50" }
+            { name: "Einstein Block", x: "25%", y: "25%", color: "text-indigo-600 bg-indigo-50" },
+            { name: "Hostel Block", x: "75%", y: "25%", color: "text-amber-600 bg-amber-50" },
+            { name: "Library / Admin Block", x: "50%", y: "60%", color: "text-emerald-600 bg-emerald-50" },
+            { name: "Sports Ground", x: "20%", y: "75%", color: "text-blue-600 bg-blue-50" }
           ],
           streets: [
-            { path: "M 0 45 L 100 45", name: "Market Main Road" },
-            { path: "M 35 0 L 35 100", name: "Mandir Cross Lane" },
-            { path: "M 75 0 L 75 100", name: "Station Road" }
-          ]
-        };
-      case "Banjara Hills":
-        return {
-          landmarks: [
-            { name: "KBR National Park", x: "25%", y: "35%", color: "text-emerald-700 bg-emerald-50" },
-            { name: "Road No. 12 Circle", x: "75%", y: "65%", color: "text-slate-600 bg-slate-100" },
-            { name: "GVK One Mall", x: "15%", y: "75%", color: "text-purple-600 bg-purple-50" },
-            { name: "Apollo Hospital", x: "85%", y: "25%", color: "text-rose-600 bg-rose-50" }
-          ],
-          streets: [
-            { path: "M 0 30 C 30 30, 60 70, 100 70", name: "Road No. 12" },
-            { path: "M 50 0 C 50 40, 20 80, 20 100", name: "Park Circular Lane" },
-            { path: "M 80 0 L 80 100", name: "Road No. 2" }
-          ]
-        };
-      case "Kukatpally":
-        return {
-          landmarks: [
-            { name: "Kukatpally Metro Stn", x: "40%", y: "25%", color: "text-sky-600 bg-sky-50" },
-            { name: "IDPL Colony Ground", x: "70%", y: "45%", color: "text-emerald-600 bg-emerald-50" },
-            { name: "Forum Sujana Mall", x: "20%", y: "75%", color: "text-pink-600 bg-pink-50" },
-            { name: "JNTU Junction", x: "80%", y: "80%", color: "text-indigo-600 bg-indigo-50" }
-          ],
-          streets: [
-            { path: "M 0 25 L 100 25", name: "Metro Corridor Hwy" },
-            { path: "M 30 0 L 30 100", name: "JNTU Road" },
-            { path: "M 0 70 L 100 70", name: "IDPL Link Street" }
-          ]
-        };
-      case "Gachibowli":
-        return {
-          landmarks: [
-            { name: "Financial District", x: "30%", y: "40%", color: "text-amber-700 bg-amber-50" },
-            { name: "DLF Cyber City", x: "75%", y: "30%", color: "text-slate-700 bg-slate-50" },
-            { name: "IIIT Junction", x: "50%", y: "75%", color: "text-indigo-600 bg-indigo-50" },
-            { name: "Gachibowli Stadium", x: "15%", y: "80%", color: "text-emerald-600 bg-emerald-50" }
-          ],
-          streets: [
-            { path: "M 0 35 L 100 35", name: "Gachibowli Main Rd" },
-            { path: "M 50 0 L 50 100", name: "IIIT Outer Ring Road" },
-            { path: "M 0 70 L 100 70", name: "DLF Corporate Lane" }
-          ]
-        };
-      default: // Madhapur
-        return {
-          landmarks: [
-            { name: "Cyber Towers Circle", x: "50%", y: "50%", color: "text-cyan-600 bg-cyan-50" },
-            { name: "IMAGE Hospital", x: "20%", y: "25%", color: "text-rose-600 bg-rose-50" },
-            { name: "NIFT Campus", x: "80%", y: "30%", color: "text-indigo-600 bg-indigo-50" },
-            { name: "Inorbit Mall Road", x: "35%", y: "85%", color: "text-pink-600 bg-pink-50" }
-          ],
-          streets: [
-            { path: "M 0 50 L 100 50", name: "Hitec City Road" },
-            { path: "M 50 0 L 50 100", name: "Madhapur Main Lane" },
-            { path: "M 0 15 L 100 85", name: "NIFT Flyover Road" }
+            { path: "M 0 50 L 100 50", name: "Campus Central Path" },
+            { path: "M 50 0 L 50 100", name: "Library Avenue" },
+            { path: "M 0 15 L 100 85", name: "Einstein Crossing" }
           ]
         };
     }
@@ -371,7 +316,7 @@ export default function MapView({ reports, selectedCommunity, onViewInFeed }: Ma
       {!selectedReport && mapReports.length > 0 && (
         <div id="map-interaction-hint" className="absolute bottom-18 left-1/2 -translate-x-1/2 bg-slate-900/80 backdrop-blur-xs text-white text-[9px] font-semibold px-4 py-1.5 rounded-full flex items-center gap-1 shadow-md pointer-events-none z-10">
           <Info className="w-3 h-3 text-emerald-400" />
-          <span>Tap pins on the map to inspect neighborhood issues</span>
+          <span>Tap pins on the map to inspect campus issues</span>
         </div>
       )}
 

@@ -59,17 +59,19 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
     }));
   };
 
+  const isCampus = selectedCommunity === "MRECW";
+
   const dashboardTabs = [
-    { id: "insights", title: "AI Insights", subtitle: "Civic health summary", icon: Sparkles, color: "text-emerald-600 bg-emerald-50 border-emerald-100" },
+    { id: "insights", title: "AI Insights", subtitle: isCampus ? "Campus health summary" : "Civic health summary", icon: Sparkles, color: "text-emerald-600 bg-emerald-50 border-emerald-100" },
     { id: "trends", title: "Predictive Trends", subtitle: "Incident volume forecast", icon: TrendingUp, color: "text-blue-600 bg-blue-50 border-blue-100" },
     { id: "infrastructure", title: "Infrastructure Health", subtitle: "Utility threat indices", icon: Building2, color: "text-purple-600 bg-purple-50 border-purple-100" },
     { id: "safety", title: "Safety Index", subtitle: "Seasonal threat hazards", icon: ShieldCheck, color: "text-indigo-600 bg-indigo-50 border-indigo-100" },
     { id: "growth", title: "Growth Areas", subtitle: "Bottlenecks & key faults", icon: Flame, color: "text-rose-600 bg-rose-50 border-rose-100" },
-    { id: "priorities", title: "Priorities", subtitle: "Civic focal targets", icon: CheckCircle, color: "text-cyan-600 bg-cyan-50 border-cyan-100" },
+    { id: "priorities", title: "Priorities", subtitle: isCampus ? "Campus focal targets" : "Civic focal targets", icon: CheckCircle, color: "text-cyan-600 bg-cyan-50 border-cyan-100" },
     { id: "preventive", title: "Preventive Actions", subtitle: "Early warning workflows", icon: ShieldAlert, color: "text-red-600 bg-red-50 border-red-100" },
     { id: "weekly", title: "Weekly Report", subtitle: "Progressive formal memos", icon: FileText, color: "text-amber-600 bg-amber-50 border-amber-100" },
     { id: "forecasts", title: "AI Forecasts", subtitle: "7-day hotspot predictions", icon: Calendar, color: "text-pink-600 bg-pink-50 border-pink-100" },
-    { id: "assistant", title: "Coordinator AI", subtitle: "Task roadmaps & escalations", icon: Users, color: "text-teal-600 bg-teal-50 border-teal-100" },
+    { id: "assistant", title: isCampus ? "Campus Admin AI" : "Coordinator AI", subtitle: "Task roadmaps & escalations", icon: Users, color: "text-teal-600 bg-teal-50 border-teal-100" },
     { id: "metrics", title: "Impact Metrics", subtitle: "Resolution rate metrics", icon: Activity, color: "text-orange-600 bg-orange-50 border-orange-100" },
   ];
 
@@ -449,12 +451,12 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
                 </p>
                 <div className="bg-emerald-50/50 text-emerald-800 p-3 rounded-xl border border-emerald-100 text-[10px] italic flex items-start gap-2 leading-relaxed">
                   <Info className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span>This narrative represents a dynamic AI-orchestrated analysis of active logs and discussion forums in {selectedCommunity}.</span>
+                  <span>This narrative represents a dynamic AI-orchestrated analysis of active logs and discussions on campus.</span>
                 </div>
               </div>
             ) : (
               <div className="text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                <p className="text-slate-400 italic text-xs">Locality not audited yet. Start Civic Audit above to generate.</p>
+                <p className="text-slate-400 italic text-xs">Campus not audited yet. Start Campus Audit above to generate.</p>
               </div>
             )}
           </div>
@@ -548,7 +550,7 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-100 flex items-start gap-2.5">
                   <Activity className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
                   <div>
-                    <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Recurring Locality Challenges:</span>
+                    <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Recurring Campus Challenges:</span>
                     <span className="text-slate-700 font-medium block mt-0.5 leading-relaxed">{insights.recurringProblems || "None recorded."}</span>
                   </div>
                 </div>
@@ -691,7 +693,7 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
               </div>
             ) : (
               <div className="text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">
-                <p className="text-slate-400 italic text-xs">Audit required to populate neighborhood priority tasks.</p>
+                <p className="text-slate-400 italic text-xs">Audit required to populate campus priority tasks.</p>
               </div>
             )}
           </div>
@@ -712,7 +714,7 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
                 <span className="text-[9px] font-bold text-slate-400 uppercase tracking-wider block">Preventive Maintenance Tasks</span>
                 {prediction.preventiveActions.map((action, idx) => {
                   const status = actionStatuses[action] || "Pending";
-                  const authority = prediction.recommendedAuthorities[idx] || "Municipal Administration";
+                  const authority = prediction.recommendedAuthorities[idx] || "College Administration";
                   return (
                     <div key={idx} className="bg-slate-50 p-3 rounded-xl border border-slate-100 flex flex-col gap-2 sm:flex-row sm:items-center justify-between shadow-2xs">
                       <div className="flex items-start gap-2.5">
@@ -1069,7 +1071,7 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
                     <span className="text-[9px] font-bold uppercase tracking-wider">AI Bulletin Compiler</span>
                   </div>
                   <p className="text-[10px] text-slate-300 leading-relaxed">
-                    Instantly compose a cohesive neighborhood safety memo summarizing recent incident logs, maintenance items, and active hazards.
+                    Instantly compose a cohesive campus safety memo summarizing recent incident logs, maintenance items, and active hazards.
                   </p>
                   <button
                     onClick={handleGenerateAIBulletin}
@@ -1154,20 +1156,20 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
           <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
           <div className="absolute bottom-0 left-0 w-32 h-32 bg-teal-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
-          {/* Community Info */}
+          {/* Campus Info */}
           <div className="flex flex-col gap-2 min-w-0 z-10">
             <div className="flex items-center gap-2">
               <span className="text-[9px] uppercase tracking-wider bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-md font-extrabold border border-emerald-500/10">
-                Locality Analytics
+                Campus Analytics
               </span>
             </div>
-            <h2 className="text-xl md:text-2xl font-black tracking-tight text-white">{selectedCommunity} Neighborhood</h2>
+            <h2 className="text-lg md:text-xl font-black tracking-tight text-white">MRECW Campus</h2>
             {communityMeta && (
               <p className="text-xs text-slate-400 flex items-center gap-1.5 font-medium">
                 <Users className="w-3.5 h-3.5 text-emerald-500" />
-                <span>{communityMeta.memberCount} Citizens Active</span>
+                <span>{communityMeta.memberCount} Members Active</span>
                 <span className="text-slate-700">•</span>
-                <span className="text-slate-300">Led by {communityMeta.coordinatorName}</span>
+                <span className="text-slate-300">Managed by {communityMeta.coordinatorName}</span>
               </p>
             )}
             
@@ -1178,7 +1180,7 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
                 className="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-[11px] font-bold py-1.5 px-3.5 rounded-xl shadow-sm transition-all flex items-center gap-1.5 cursor-pointer disabled:cursor-not-allowed"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${loadingInsights ? 'animate-spin' : ''}`} />
-                <span>{loadingInsights ? "Auditing..." : "Re-Audit Locality"}</span>
+                <span>{loadingInsights ? "Analyzing..." : "Re-Audit Campus"}</span>
               </button>
             </div>
           </div>
@@ -1426,10 +1428,10 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
                   }`}>
                     <IconComponent className="w-4 h-4" />
                   </div>
-                  <span className="text-[11px] font-bold tracking-tight line-clamp-1 font-display">
+                  <span className="text-[10px] sm:text-[11px] font-bold tracking-tight line-clamp-1 font-display">
                     {tab.title}
                   </span>
-                  <span className={`text-[9px] mt-0.5 line-clamp-1 ${isSelected ? "text-white/70" : "text-slate-400"}`}>
+                  <span className={`text-[8px] sm:text-[9px] mt-0.5 line-clamp-1 ${isSelected ? "text-white/70" : "text-slate-400"}`}>
                     {tab.subtitle}
                   </span>
                   {isSelected && (

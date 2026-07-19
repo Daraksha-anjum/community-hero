@@ -61,6 +61,8 @@ export default function ReportIssue({
   const [locationName, setLocationName] = useState("");
   const [community, setCommunity] = useState(selectedCommunity);
   const [categoryHint, setCategoryHint] = useState("");
+  const [campusZone, setCampusZone] = useState("Block 1");
+  const [specificLocationDetails, setSpecificLocationDetails] = useState("");
 
   const [analyzing, setAnalyzing] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState("");
@@ -177,13 +179,15 @@ export default function ReportIssue({
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            categoryHint: categoryHint || "Road Damage",
-            category: categoryHint || "Road Damage",
+            categoryHint: categoryHint || (selectedCommunity === "MRECW" ? "Other" : "Road Damage"),
+            category: categoryHint || (selectedCommunity === "MRECW" ? "Other" : "Road Damage"),
             description: description,
-            community: community,
-            locationName: locationName || `${community} neighborhood`,
+            community: selectedCommunity,
+            locationName: selectedCommunity === "MRECW" ? `${campusZone} - ${specificLocationDetails}` : (locationName || `${selectedCommunity} campus`),
             locationCoords: coords,
-            image: image
+            image: image,
+            campusZone: selectedCommunity === "MRECW" ? campusZone : undefined,
+            specificLocationDetails: selectedCommunity === "MRECW" ? specificLocationDetails : undefined
           })
         });
         if (dupRes.ok) {
@@ -217,8 +221,8 @@ export default function ReportIssue({
     ] : [
       "Identifying structures and safety hazards...",
       "Analyzing surface fractures and depth details...",
-      "Predicting severity indexes & public risk profiles...",
-      "Matching against municipal code categories...",
+      "Predicting severity indexes & safety risk profiles...",
+      "Matching against campus issue categories...",
       "Generating optimal resolution timeline & actions..."
     ];
 
@@ -235,19 +239,134 @@ export default function ReportIssue({
       const cat = (catHint || "Road Damage") as any;
       const lowerDesc = desc.toLowerCase();
 
-      let summary = `Detected potential ${cat.toLowerCase()} issue needing municipal attention.`;
-      let safetyRisks = "May cause minor accidents or delays if left unaddressed.";
-      let responsibleAuthority = "Municipal Public Works Department";
+      if (selectedCommunity === "MRECW") {
+        const campusCat = (catHint || "Other") as any;
+        let summary = `Detected potential ${campusCat.toLowerCase()} issue on campus.`;
+        let safetyRisks = "May disrupt academic activities or campus safety if unaddressed.";
+        let responsibleAuthority = "Maintenance Cell";
+        let recommendedActions = ["Inspect location", "Log ticket", "Resolve issue"];
+        let estimatedTimeline = "1-2 Days";
+        let severity: "Critical" | "High" | "Medium" | "Low" = "Medium";
+
+        if (campusCat === "Washroom & Hygiene") {
+          summary = "Plumbing block or sanitation hygiene issue in washrooms.";
+          safetyRisks = "Sanitary risk to campus students and staff members.";
+          responsibleAuthority = "Housekeeping Team";
+          recommendedActions = ["Clean and sanitize washroom area", "Clear sewer blockages", "Repair toilet flash system"];
+          estimatedTimeline = "1 Day";
+          severity = "High";
+        } else if (campusCat === "Water Supply & Leakage") {
+          summary = "Freshwater pipe leakage or water cooler overflow.";
+          safetyRisks = "Slippery floors creating slipping hazards in academic block.";
+          responsibleAuthority = "Maintenance Cell";
+          recommendedActions = ["Turn off local main water valve", "Replace damaged pipe segment", "Repair water cooler dispenser"];
+          estimatedTimeline = "1-2 Days";
+          severity = "Medium";
+        } else if (campusCat === "Electricity & Lighting") {
+          summary = "Flickering lights or classroom ceiling fan motor failure.";
+          safetyRisks = "Poor ventilation or dim lighting in active learning spaces.";
+          responsibleAuthority = "Electrical Department";
+          recommendedActions = ["Verify switchboard electrical safety", "Replace fused fluorescent bulbs with LED replacements", "Repair fan motor capacitor"];
+          estimatedTimeline = "1 Day";
+          severity = "Medium";
+        } else if (campusCat === "Wi-Fi & Internet") {
+          summary = "Weak Wi-Fi coverage or loss of LAN connection in academic block.";
+          safetyRisks = "Disrupts active lectures, labs, and online examinations.";
+          responsibleAuthority = "IT Support";
+          recommendedActions = ["Perform power-cycle reboot on Wi-Fi access point", "Audit local switch connection ports", "Replace damaged ethernet patch cord"];
+          estimatedTimeline = "1-2 Days";
+          severity = "Medium";
+        } else if (campusCat === "Classroom Maintenance") {
+          summary = "Broken study bench desk or loose classroom projector screen mount.";
+          safetyRisks = "Presents physical hazard to students sitting nearby.";
+          responsibleAuthority = "Maintenance Cell";
+          recommendedActions = ["Weld and secure loose desk legs", "Re-mount wall projector screen bracket", "Replace damaged writing boards"];
+          estimatedTimeline = "2-3 Days";
+          severity = "Low";
+        } else if (campusCat === "Hostel Issues") {
+          summary = "Water heating geyser failure in girls hostel washroom.";
+          safetyRisks = "Affects hosteller accommodation sanitary needs.";
+          responsibleAuthority = "Hostel Administration";
+          recommendedActions = ["Audit hostel geyser power socket", "Replace burned heating coil element", "Verify thermostat functions"];
+          estimatedTimeline = "1-2 Days";
+          severity = "High";
+        } else if (campusCat === "Canteen & Food Quality") {
+          summary = "Improper trash disposal or food hygiene concern in college canteen.";
+          safetyRisks = "Attracts stray animals and poses stomach illness risks.";
+          responsibleAuthority = "Canteen & Food Quality Control";
+          recommendedActions = ["Inspect food preparation hygiene guidelines", "Sanitize canteen trash disposal area", "Audit storage refrigeration levels"];
+          estimatedTimeline = "1 Day";
+          severity = "High";
+        } else if (campusCat === "Transport & Parking") {
+          summary = "College bus gate entry delay or blocked parking path.";
+          safetyRisks = "Creates vehicle traffic at campus gate during peak hours.";
+          responsibleAuthority = "Transport Office";
+          recommendedActions = ["Clear parked cars blocking entry lanes", "Re-assign college bus parking bays", "Direct traffic during morning arrivals"];
+          estimatedTimeline = "1 Day";
+          severity = "Low";
+        } else if (campusCat === "Library Facilities") {
+          summary = "Damaged reading tables or books search computer connection failure.";
+          safetyRisks = "Obstructs research study sessions for college students.";
+          responsibleAuthority = "College Administration";
+          recommendedActions = ["Repair library study tables", "Restore OPAC system server connection", "Audit silent room air conditioning"];
+          estimatedTimeline = "2-4 Days";
+          severity = "Low";
+        } else if (campusCat === "Safety & Security") {
+          summary = "Broken security fence or non-functional gate CCTV camera.";
+          safetyRisks = "Elevates threat of trespassers or unauthorized intrusions.";
+          responsibleAuthority = "Security Office";
+          recommendedActions = ["Deploy security guard to monitor fence gap", "Replace failed gate CCTV camera", "Repair gate lock latches"];
+          estimatedTimeline = "1 Day";
+          severity = "Critical";
+        } else if (campusCat === "Cleanliness & Housekeeping") {
+          summary = "Overflowing waste dustbin in college corridors.";
+          safetyRisks = "Unhygienic study environment.";
+          responsibleAuthority = "Housekeeping Team";
+          recommendedActions = ["Deploy cleaning crew to empty dustbin containers", "Sanitize surrounding floor surface area", "Add duplicate waste baskets"];
+          estimatedTimeline = "1-2 Days";
+          severity = "Low";
+        } else if (campusCat === "Other") {
+          summary = "General maintenance concern inside college campus premises.";
+          safetyRisks = "Minor disruption to campus workflows.";
+          responsibleAuthority = "College Administration";
+          recommendedActions = ["Inspect issue details", "Deploy repair team to location", "Audit final resolution work"];
+          estimatedTimeline = "2-3 Days";
+          severity = "Medium";
+        }
+
+        if (lowerDesc.includes("urgent") || lowerDesc.includes("critical") || lowerDesc.includes("danger") || lowerDesc.includes("emergency")) {
+          severity = "Critical";
+        }
+
+        return {
+          category: campusCat,
+          severity: severity,
+          priority: severity,
+          confidence: 85,
+          summary: summary,
+          safetyRisks: safetyRisks,
+          responsibleAuthority: responsibleAuthority,
+          recommendedActions: recommendedActions,
+          estimatedTimeline: estimatedTimeline,
+          riskLevel: severity,
+          consequencesIfIgnored: `Continuous neglect will cause rapid worsening of the ${campusCat.toLowerCase()} issue on campus.`,
+          justification: "Generated via local campus diagnostic engine due to temporary Gemini AI network congestion."
+        };
+      }
+
+      let summary = `Detected potential ${cat.toLowerCase()} issue needing department attention.`;
+      let safetyRisks = "May cause minor disruptions if left unaddressed.";
+      let responsibleAuthority = "Campus Maintenance Cell";
       let recommendedActions = ["Inspect site visually", "Deploy repair crew", "Seal and patch affected area"];
       let estimatedTimeline = "3-5 Days";
       let severity: "Critical" | "High" | "Medium" | "Low" = "Medium";
 
       if (cat === "Road Damage") {
         summary = lowerDesc.includes("pothole") 
-          ? "Severe structural pothole detected on active roadway." 
-          : "Asphalt cracking and surface deterioration noted.";
-        safetyRisks = "Presents immediate tyre-damage and vehicle-loss-of-control hazards for commuters.";
-        responsibleAuthority = "Road & Building (R&B) Department, Civic Infrastructure Wing";
+          ? "Severe structural pothole detected on active path." 
+          : "Surface asphalt cracking and deterioration noted.";
+        safetyRisks = "Presents immediate safety hazards for campus pedestrians.";
+        responsibleAuthority = "Estate & Infrastructure Office";
         recommendedActions = [
           "Set up safety cones and temporary warnings around the damage",
           "Excavate and clear loose asphalt from the damaged site",
@@ -256,9 +375,9 @@ export default function ReportIssue({
         estimatedTimeline = "1-2 Days";
         severity = "High";
       } else if (cat === "Water Leakage") {
-        summary = "Active freshwater pipe rupture causing surface flooding.";
-        safetyRisks = "Water pressure undermining nearby road foundations and wasting public resources.";
-        responsibleAuthority = "Municipal Water Supply & Sewerage Board (HMWS&SB)";
+        summary = "Active water pipe rupture causing flooding.";
+        safetyRisks = "Water pressure undermining nearby path foundations.";
+        responsibleAuthority = "Campus Plumbing Department";
         recommendedActions = [
           "Isolate and turn off local feeder control valve",
           "Excavate section to expose broken joint/pipe segment",
@@ -267,30 +386,30 @@ export default function ReportIssue({
         estimatedTimeline = "1-2 Days";
         severity = "High";
       } else if (cat === "Waste Management") {
-        summary = "Uncontrolled municipal waste pile accumulating on pedestrian footpath.";
-        safetyRisks = "Biohazard risk, attracting pests, and releasing foul odor in public area.";
-        responsibleAuthority = "Solid Waste Management Wing, Health Department";
+        summary = "Uncontrolled waste pile accumulating on pathway.";
+        safetyRisks = "Biohazard risk and releasing foul odor in public area.";
+        responsibleAuthority = "Campus Sanitation Wing";
         recommendedActions = [
           "Deploy localized dump truck and clearance staff",
-          "Clear entire debris pile and sanitize ground with lime powder",
-          "Install persistent surveillance or penalty warning signboard"
+          "Clear entire debris pile and sanitize ground",
+          "Install persistent surveillance or warning signboard"
         ];
         estimatedTimeline = "2-3 Days";
         severity = "Medium";
       } else if (cat === "Streetlight Failure") {
-        summary = "Complete dark sector due to multiple failed streetlights.";
-        safetyRisks = "Severely elevates risk of street crimes, robberies, and pedestrian accidents after dark.";
-        responsibleAuthority = "Electrical Department, Municipal Corporation";
+        summary = "Complete dark sector due to multiple failed lights.";
+        safetyRisks = "Severely elevates risk of accidents after dark.";
+        responsibleAuthority = "College Electrical Maintenance";
         recommendedActions = [
-          "Dispatch bucket truck to test electrical pole circuit",
-          "Replace blown high-pressure sodium bulbs with energy-efficient LED fixtures",
+          "Dispatch repair crew to test electrical pole circuit",
+          "Replace blown bulbs with energy-efficient LED fixtures",
           "Verify light-sensor switch functionality for automatic trigger"
         ];
         estimatedTimeline = "1-2 Days";
         severity = "Medium";
       } else if (cat === "Drainage Issue") {
-        summary = "Severely blocked storm-water gully causing sewage overflow.";
-        safetyRisks = "Flooding of raw sewage leading to direct gastrointestinal health hazards.";
+        summary = "Severely blocked storm-water gully causing overflow.";
+        safetyRisks = "Flooding of raw sewage leading to safety hazards.";
         responsibleAuthority = "Sewerage Maintenance Division";
         recommendedActions = [
           "Deploy high-pressure jetting machine to clear blockages",
@@ -300,9 +419,9 @@ export default function ReportIssue({
         estimatedTimeline = "2-4 Days";
         severity = "High";
       } else if (cat === "Public Safety Concern") {
-        summary = "Exposed high-voltage wires from a broken municipal junction box.";
-        safetyRisks = "Extremely high electrocution risk to children and animals, especially in wet weather.";
-        responsibleAuthority = "Electricity Distribution Company (Discom)";
+        summary = "Exposed wires from a broken distribution box.";
+        safetyRisks = "Extremely high electrocution risk, especially in wet weather.";
+        responsibleAuthority = "Campus Electrical Works";
         recommendedActions = [
           "Cordon off the broken junction box immediately with caution tape",
           "De-energize feed lines and replace damaged circuit breakers",
@@ -354,7 +473,10 @@ export default function ReportIssue({
           body: JSON.stringify({
             imageBase64: image,
             description: description,
-            categoryHint: categoryHint || "Road Damage"
+            categoryHint: categoryHint || (selectedCommunity === "MRECW" ? "Other" : "Road Damage"),
+            community: selectedCommunity,
+            campusZone: selectedCommunity === "MRECW" ? campusZone : undefined,
+            specificLocationDetails: selectedCommunity === "MRECW" ? specificLocationDetails : undefined
           })
         });
 
@@ -423,10 +545,12 @@ export default function ReportIssue({
         title: title || `${aiReport.category} reported`,
         description,
         image: finalImageUrl,
-        locationName: locationName || `${community} neighborhood`,
+        locationName: selectedCommunity === "MRECW" ? `${campusZone} - ${specificLocationDetails}` : (locationName || `${community} campus`),
         locationCoords: coords,
-        community,
+        community: selectedCommunity,
         duplicateOf: ignoredDuplicateReportId || undefined,
+        campusZone: selectedCommunity === "MRECW" ? campusZone : undefined,
+        specificLocationDetails: selectedCommunity === "MRECW" ? specificLocationDetails : undefined,
         ...aiReport
       };
       await onSubmitReport(fullReportData);
@@ -822,46 +946,114 @@ export default function ReportIssue({
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold text-slate-500 uppercase">Locality Community:</label>
-                <select
-                  value={community}
-                  onChange={(e) => setCommunity(e.target.value)}
-                  className="w-full bg-white text-xs border border-slate-200 rounded-xl p-3 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
-                >
-                  {communities.map((c) => (
-                    <option key={c} value={c}>{c}</option>
-                  ))}
-                </select>
-              </div>
+            {selectedCommunity === "MRECW" ? (
+              <div className="grid grid-cols-2 gap-3">
+                {/* Campus Zone Dropdown */}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase">Campus Zone:</label>
+                  <select
+                    id="report-campus-zone-select"
+                    value={campusZone}
+                    onChange={(e) => setCampusZone(e.target.value)}
+                    className="w-full bg-white text-xs border border-slate-200 rounded-xl p-3 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden font-semibold text-slate-700"
+                  >
+                    {[
+                      "Block 1", "Block 2", "Block 3", "Block 4", "Einstein Block", "Block 6", 
+                      "Hostel", "Library", "Canteen", "Campus Area", "Parking Area", 
+                      "Administration Block", "Sports Ground"
+                    ].map((z) => (
+                      <option key={z} value={z}>{z}</option>
+                    ))}
+                  </select>
+                </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold text-slate-500 uppercase">Specific Street Location:</label>
-                <input
-                  type="text"
-                  placeholder="e.g. Pillar 12, Market Rd"
-                  value={locationName}
-                  onChange={(e) => setLocationName(e.target.value)}
-                  className="w-full bg-white text-xs border border-slate-200 rounded-xl p-3 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
-                />
+                {/* Contextual Location Input */}
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase">
+                    {(() => {
+                      if (campusZone === "Hostel") return "Hostel Name / Block (Mandatory):";
+                      if (["Block 1", "Block 2", "Block 3", "Block 4", "Einstein Block", "Block 6", "Administration Block"].includes(campusZone)) return "Floor / Room / Location (Mandatory):";
+                      if (["Library", "Canteen"].includes(campusZone)) return "Specific Location (Mandatory):";
+                      return "Nearby Landmark (Mandatory):";
+                    })()}
+                  </label>
+                  <input
+                    id="report-specific-location-input"
+                    type="text"
+                    placeholder={(() => {
+                      if (campusZone === "Hostel") return "e.g. Block A, Room 102";
+                      if (["Block 1", "Block 2", "Block 3", "Block 4", "Einstein Block", "Block 6", "Administration Block"].includes(campusZone)) return "e.g. 2nd Floor, Room 204";
+                      if (["Library", "Canteen"].includes(campusZone)) return "e.g. Reference Section, 1st Floor";
+                      return "e.g. Near main gate, opposite Block 2";
+                    })()}
+                    value={specificLocationDetails}
+                    onChange={(e) => setSpecificLocationDetails(e.target.value)}
+                    className="w-full bg-white text-xs border border-slate-200 rounded-xl p-3 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden text-slate-700 font-medium placeholder-slate-400"
+                    required
+                  />
+                </div>
               </div>
-            </div>
+            ) : (
+              <div className="grid grid-cols-2 gap-3">
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase">Campus:</label>
+                  <select
+                    value={community}
+                    onChange={(e) => setCommunity(e.target.value)}
+                    className="w-full bg-white text-xs border border-slate-200 rounded-xl p-3 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
+                  >
+                    {communities.map((c) => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-[11px] font-bold text-slate-500 uppercase">Specific Location:</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Pillar 12, Market Rd"
+                    value={locationName}
+                    onChange={(e) => setLocationName(e.target.value)}
+                    className="w-full bg-white text-xs border border-slate-200 rounded-xl p-3 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
+                  />
+                </div>
+              </div>
+            )}
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-[11px] font-bold text-slate-500 uppercase">Category Category Hint (For AI):</label>
+              <label className="text-[11px] font-bold text-slate-500 uppercase">Category Hint (For AI):</label>
               <select
                 value={categoryHint}
                 onChange={(e) => setCategoryHint(e.target.value)}
-                className="w-full bg-white text-xs border border-slate-200 rounded-xl p-3 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
+                className="w-full bg-white text-xs border border-slate-200 rounded-xl p-3 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden font-semibold text-slate-700"
               >
                 <option value="">Let Gemini AI decide</option>
-                <option value="Road Damage">Road Damage</option>
-                <option value="Water Leakage">Water Leakage</option>
-                <option value="Waste Management">Waste Management</option>
-                <option value="Streetlight Failure">Streetlight Failure</option>
-                <option value="Drainage Issue">Drainage Issue</option>
-                <option value="Public Safety Concern">Public Safety Concern</option>
+                {selectedCommunity === "MRECW" ? (
+                  <>
+                    <option value="Washroom & Hygiene">Washroom & Hygiene</option>
+                    <option value="Water Supply & Leakage">Water Supply & Leakage</option>
+                    <option value="Electricity & Lighting">Electricity & Lighting</option>
+                    <option value="Wi-Fi & Internet">Wi-Fi & Internet</option>
+                    <option value="Classroom Maintenance">Classroom Maintenance</option>
+                    <option value="Hostel Issues">Hostel Issues</option>
+                    <option value="Canteen & Food Quality">Canteen & Food Quality</option>
+                    <option value="Transport & Parking">Transport & Parking</option>
+                    <option value="Library Facilities">Library Facilities</option>
+                    <option value="Safety & Security">Safety & Security</option>
+                    <option value="Cleanliness & Housekeeping">Cleanliness & Housekeeping</option>
+                    <option value="Other">Other</option>
+                  </>
+                ) : (
+                  <>
+                    <option value="Road Damage">Road Damage</option>
+                    <option value="Water Leakage">Water Leakage</option>
+                    <option value="Waste Management">Waste Management</option>
+                    <option value="Streetlight Failure">Streetlight Failure</option>
+                    <option value="Drainage Issue">Drainage Issue</option>
+                    <option value="Public Safety Concern">Public Safety Concern</option>
+                  </>
+                )}
               </select>
             </div>
           </div>
@@ -914,12 +1106,31 @@ export default function ReportIssue({
                   onChange={(e) => setAiReport(prev => ({ ...prev, category: e.target.value as any }))}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-semibold text-slate-700 mt-1 focus:outline-hidden text-xs"
                 >
-                  <option value="Road Damage">Road Damage</option>
-                  <option value="Water Leakage">Water Leakage</option>
-                  <option value="Waste Management">Waste Management</option>
-                  <option value="Streetlight Failure">Streetlight Failure</option>
-                  <option value="Drainage Issue">Drainage Issue</option>
-                  <option value="Public Safety Concern">Public Safety Concern</option>
+                  {selectedCommunity === "MRECW" ? (
+                    <>
+                      <option value="Washroom & Hygiene">Washroom & Hygiene</option>
+                      <option value="Water Supply & Leakage">Water Supply & Leakage</option>
+                      <option value="Electricity & Lighting">Electricity & Lighting</option>
+                      <option value="Wi-Fi & Internet">Wi-Fi & Internet</option>
+                      <option value="Classroom Maintenance">Classroom Maintenance</option>
+                      <option value="Hostel Issues">Hostel Issues</option>
+                      <option value="Canteen & Food Quality">Canteen & Food Quality</option>
+                      <option value="Transport & Parking">Transport & Parking</option>
+                      <option value="Library Facilities">Library Facilities</option>
+                      <option value="Safety & Security">Safety & Security</option>
+                      <option value="Cleanliness & Housekeeping">Cleanliness & Housekeeping</option>
+                      <option value="Other">Other</option>
+                    </>
+                  ) : (
+                    <>
+                      <option value="Road Damage">Road Damage</option>
+                      <option value="Water Leakage">Water Leakage</option>
+                      <option value="Waste Management">Waste Management</option>
+                      <option value="Streetlight Failure">Streetlight Failure</option>
+                      <option value="Drainage Issue">Drainage Issue</option>
+                      <option value="Public Safety Concern">Public Safety Concern</option>
+                    </>
+                  )}
                 </select>
               </div>
 
@@ -939,7 +1150,9 @@ export default function ReportIssue({
             </div>
 
             <div className="border-t border-slate-100 pt-3">
-              <span className="text-slate-400 font-medium block text-xs">Responsible Public Department:</span>
+              <span className="text-slate-400 font-medium block text-xs">
+                {selectedCommunity === "MRECW" ? "Responsible Department:" : "Responsible Public Department:"}
+              </span>
               <input
                 type="text"
                 value={aiReport.responsibleAuthority || ""}

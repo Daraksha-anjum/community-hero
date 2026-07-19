@@ -74,7 +74,9 @@ export default function HomeFeed({
   const [coordMessage, setCoordMessage] = useState<Record<string, string>>({});
 
   // Filter labels
-  const categories = ["All", "Road Damage", "Water Leakage", "Waste Management", "Streetlight Failure", "Drainage Issue", "Public Safety Concern"];
+  const categories = selectedCommunity === "MRECW"
+    ? ["All", "Washroom & Hygiene", "Water Supply & Leakage", "Electricity & Lighting", "Wi-Fi & Internet", "Classroom Maintenance", "Hostel Issues", "Canteen & Food Quality", "Transport & Parking", "Library Facilities", "Safety & Security", "Cleanliness & Housekeeping", "Other"]
+    : ["All", "Road Damage", "Water Leakage", "Waste Management", "Streetlight Failure", "Drainage Issue", "Public Safety Concern"];
   const statuses = ["All", "Reported", "In Progress", "Resolved"];
 
   const filteredReports = reports.filter((r) => {
@@ -324,7 +326,7 @@ export default function HomeFeed({
           <div id="no-reports-placeholder" className="bg-white rounded-3xl p-10 border border-slate-100 text-center shadow-xs flex flex-col items-center justify-center py-16">
             <CheckCircle2 className="w-14 h-14 text-slate-300 mb-4" />
             <p className="text-slate-600 font-bold text-base">No reported issues here!</p>
-            <p className="text-sm text-slate-450 mt-2 max-w-md mx-auto leading-relaxed">This locality is looking clean and perfect. If you notice any civic faults, use the Camera button below to report them.</p>
+            <p className="text-sm text-slate-450 mt-2 max-w-md mx-auto leading-relaxed">This campus is looking clean and perfect. If you notice any issues, use the Camera button below to report them.</p>
           </div>
         ) : (
           filteredReports.map((report) => {
@@ -363,7 +365,7 @@ export default function HomeFeed({
                             ? "bg-blue-50/50 text-blue-600 border-blue-100" 
                             : "bg-slate-100 text-slate-500 border-slate-200/50"
                         }`}>
-                          {report.reporterId === "user_coord" ? "Coordinator" : "Citizen"}
+                          {report.reporterId === "user_coord" ? "Campus Admin" : "Member"}
                         </span>
                       </div>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-400 mt-1">
@@ -564,7 +566,9 @@ export default function HomeFeed({
                         {/* Core Fields Grid */}
                         <div className="grid grid-cols-2 gap-2 text.xs">
                           <div className="bg-white p-3 rounded-xl border border-slate-100">
-                            <span className="text-slate-400 block font-bold text-[8px] tracking-wider uppercase">Recommended Authority</span>
+                            <span className="text-slate-400 block font-bold text-[8px] tracking-wider uppercase">
+                              {selectedCommunity === "MRECW" ? "Recommended Department" : "Recommended Authority"}
+                            </span>
                             <span className="text-slate-700 font-extrabold block mt-0.5 truncate">{report.responsibleAuthority}</span>
                           </div>
                           <div className="bg-white p-3 rounded-xl border border-slate-100">
@@ -585,7 +589,7 @@ export default function HomeFeed({
                           <div className="bg-white p-3 rounded-xl border border-slate-100">
                             <span className="text-slate-400 block font-bold text-[8px] tracking-wider uppercase">If Left Unattended</span>
                             <span className="text-slate-600 font-semibold block mt-0.5 truncate" title={report.consequencesIfIgnored}>
-                              {report.consequencesIfIgnored || "Progressive neighborhood deterioration."}
+                              {report.consequencesIfIgnored || "Progressive campus infrastructure deterioration."}
                             </span>
                           </div>
                         </div>
@@ -604,7 +608,9 @@ export default function HomeFeed({
                           <div className="text-[11px] bg-rose-50/50 border border-rose-100/35 rounded-xl p-3 flex gap-2">
                             <ShieldAlert className="w-3.5 h-3.5 text-rose-500 shrink-0 mt-0.5" />
                             <div>
-                              <span className="text-rose-800 font-extrabold uppercase block text-[8px] tracking-wider">Public Safety Risks:</span>
+                              <span className="text-rose-800 font-extrabold uppercase block text-[8px] tracking-wider">
+                                {selectedCommunity === "MRECW" ? "Campus Safety Risks:" : "Public Safety Risks:"}
+                              </span>
                               <span className="text-rose-600 mt-0.5 block leading-relaxed font-semibold">{report.safetyRisks}</span>
                             </div>
                           </div>
@@ -774,9 +780,9 @@ export default function HomeFeed({
                         )}
                       </div>
 
-                      {/* Citizen Discussion stream */}
+                      {/* Member Discussion stream */}
                       <div className="bg-slate-50/50 p-5 flex flex-col gap-4">
-                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Citizen Discussion ({report.comments.length})</span>
+                        <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Member Discussion ({report.comments.length})</span>
                         
                         <div className="flex flex-col gap-3 max-h-60 overflow-y-auto pr-1">
                           {report.comments.length === 0 ? (

@@ -263,11 +263,11 @@ export default function CommunityDiscussionSheet({
                 </div>
                 <div>
                   <h2 className="text-sm font-extrabold text-slate-800 leading-none">
-                    {communityName} Discussion
+                    Campus Discussion
                   </h2>
                   <div className="flex items-center gap-1.5 mt-1 text-[11px] text-slate-500 font-medium">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>{onlineCount} residents online</span>
+                    <span>{onlineCount} members online</span>
                   </div>
                 </div>
               </div>
@@ -374,7 +374,7 @@ export default function CommunityDiscussionSheet({
                               ? "bg-blue-50/80 text-blue-600 border-blue-100" 
                               : "bg-slate-100 text-slate-500 border-slate-200/50"
                           }`}>
-                            {isCoordinator ? "Coordinator" : "Citizen"}
+                            {isCoordinator ? "Campus Admin" : "Member"}
                           </span>
 
                           <span className="text-[10px] text-slate-400 font-mono ml-auto pr-4">
