@@ -41,9 +41,10 @@ export default function App() {
   const [unreadDiscussionCount, setUnreadDiscussionCount] = useState<number>(0);
   const [lastDiscussionReadTime, setLastDiscussionReadTime] = useState<string>(() => {
     try {
-      return localStorage.getItem(`jansetu_disc_read_${selectedCommunity}`) || new Date().toISOString();
+      const saved = localStorage.getItem(`jansetu_disc_read_${selectedCommunity}`);
+      return saved || new Date(0).toISOString();
     } catch {
-      return new Date().toISOString();
+      return new Date(0).toISOString();
     }
   });
 
@@ -152,6 +153,21 @@ export default function App() {
   );
   const currentUserId = currentUser?.id || "user_citizen_1";
 
+  // Helper to parse message timestamps robustly (ISO string, Firestore Timestamp, or ms number)
+  const getMsgTime = (ts: any): number => {
+    if (!ts) return 0;
+    if (typeof ts === "number") return ts;
+    if (typeof ts === "string") {
+      const t = new Date(ts).getTime();
+      return isNaN(t) ? 0 : t;
+    }
+    if (typeof ts.toMillis === "function") return ts.toMillis();
+    if (typeof ts.toDate === "function") return ts.toDate().getTime();
+    if (typeof ts.seconds === "number") return ts.seconds * 1000;
+    const t = new Date(ts).getTime();
+    return isNaN(t) ? 0 : t;
+  };
+
   // Listen to discussion messages to compute unread count in real-time
   useEffect(() => {
     if (!currentUser || !selectedCommunity) {
@@ -176,11 +192,16 @@ export default function App() {
 
     const unsubscribe = onSnapshot(q, (snapshot) => {
       let unread = 0;
-      const lastRead = new Date(lastDiscussionReadTime).getTime();
+      let lastReadStr = lastDiscussionReadTime;
+      try {
+        const saved = localStorage.getItem(`jansetu_disc_read_${selectedCommunity}`);
+        if (saved) lastReadStr = saved;
+      } catch {}
+      const lastRead = new Date(lastReadStr || 0).getTime();
 
       snapshot.docs.forEach((docSnap) => {
         const data = docSnap.data();
-        const msgTime = new Date(data.timestamp || 0).getTime();
+        const msgTime = getMsgTime(data.timestamp);
         const isSelf = data.senderId === currentUser.id || data.sender === currentUser.name;
         if (!isSelf && msgTime > lastRead) {
           unread++;
@@ -768,6 +789,18 @@ export default function App() {
   // Handler: Toggle Like on report
   const handleToggleLike = async (reportId: string) => {
     if (!currentUser?.id) return;
+
+    // Optimistically update local reports state for instant UI updates across Feed & Details
+    setReports(prev => prev.map(r => {
+      if (r.id !== reportId) return r;
+      const currentLikes = r.likedBy || [];
+      const hasLiked = currentLikes.includes(currentUser.id);
+      const newLikes = hasLiked
+        ? currentLikes.filter(uid => uid !== currentUser.id)
+        : Array.from(new Set([...currentLikes, currentUser.id]));
+      return { ...r, likedBy: newLikes };
+    }));
+
     try {
       const reportRef = doc(db, "reports", reportId);
       const reportSnap = await getDoc(reportRef);
@@ -779,8 +812,8 @@ export default function App() {
           // Remove like
           likedBy = likedBy.filter(uid => uid !== currentUser.id);
         } else {
-          // Add like
-          likedBy = [...likedBy, currentUser.id];
+          // Add like - ensure unique user ID
+          likedBy = Array.from(new Set([...likedBy, currentUser.id]));
         }
 
         await updateDoc(reportRef, {
@@ -1206,6 +1239,7 @@ export default function App() {
                     onComment={handleComment}
                     onAddUpdate={handleAddUpdate}
                     onDelete={handleDeleteReport}
+                    onToggleLike={handleToggleLike}
                   />
                 );
               }

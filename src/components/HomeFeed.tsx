@@ -66,7 +66,6 @@ export default function HomeFeed({
   const [loadingAiSummary, setLoadingAiSummary] = useState<Record<string, boolean>>({});
   const [copiedReportId, setCopiedReportId] = useState<string | null>(null);
   const [activeMenuReportId, setActiveMenuReportId] = useState<string | null>(null);
-
   const handleDeleteCardReport = async (e: React.MouseEvent, reportId: string) => {
     e.stopPropagation();
     setActiveMenuReportId(null);
@@ -145,7 +144,7 @@ export default function HomeFeed({
   };
 
   const handleToggleLike = (reportId: string) => {
-    onToggleLike(reportId);
+    onToggleLike?.(reportId);
   };
 
   const handleCommentClick = (reportId: string) => {
@@ -292,8 +291,8 @@ export default function HomeFeed({
               key={cat}
               onClick={() => setActiveFilter(cat)}
               className={`text-[10px] font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap border transition-all cursor-pointer font-display ${activeFilter === cat
-                  ? "bg-primary border-primary text-white shadow-xs"
-                  : "bg-slate-100 border-slate-100 text-slate-600 hover:bg-slate-200/50"
+                ? "bg-primary border-primary text-white shadow-xs"
+                : "bg-slate-100 border-slate-100 text-slate-600 hover:bg-slate-200/50"
                 }`}
             >
               {cat}
@@ -311,8 +310,8 @@ export default function HomeFeed({
                 key={st}
                 onClick={() => setActiveStatus(st)}
                 className={`text-[10px] font-bold px-3 py-1 rounded-lg border transition-all cursor-pointer font-display ${activeStatus === st
-                    ? "bg-primary border-primary text-white shadow-xs"
-                    : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"
+                  ? "bg-primary border-primary text-white shadow-xs"
+                  : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"
                   }`}
               >
                 {st}
@@ -340,9 +339,9 @@ export default function HomeFeed({
               : report.description;
 
             const likedBy = report.likedBy || [];
-            const baseLikes = (report.confirmedBy.length * 2) + (report.title.length % 5) + 3;
             const isLiked = likedBy.includes(currentUserId);
-            const likesCount = likedBy.length > 0 ? likedBy.length : baseLikes + (isLiked ? 1 : 0);
+            const likesCount = likedBy.length;
+
             return (
               <div
                 id={`report-card-${report.id}`}
@@ -363,8 +362,8 @@ export default function HomeFeed({
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-slate-900 leading-tight">{report.reporterName}</span>
                         <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wide border ${report.reporterId === "user_coord"
-                            ? "bg-blue-50/50 text-blue-600 border-blue-100"
-                            : "bg-slate-100 text-slate-500 border-slate-200/50"
+                          ? "bg-blue-50/50 text-blue-600 border-blue-100"
+                          : "bg-slate-100 text-slate-500 border-slate-200/50"
                           }`}>
                           {report.reporterId === "user_coord" ? "Campus Admin" : "Member"}
                         </span>
@@ -664,7 +663,7 @@ export default function HomeFeed({
                               <div key={idx} className="relative">
                                 {/* Dot indicator */}
                                 <span className={`absolute -left-[22px] top-0.5 w-3.5 h-3.5 rounded-full border-2 border-white shadow-xs flex items-center justify-center ${upd.status === "Resolved" ? "bg-emerald-500" :
-                                    upd.status === "In Progress" ? "bg-amber-500" : "bg-sky-500"
+                                  upd.status === "In Progress" ? "bg-amber-500" : "bg-sky-500"
                                   }`} />
                                 <div className="flex items-center justify-between gap-2">
                                   <span className="font-extrabold text-slate-700 bg-slate-50 border border-slate-150 px-2 py-0.5 rounded-md text-[9px]">
@@ -699,8 +698,8 @@ export default function HomeFeed({
                                 <button
                                   onClick={() => setCoordStatus(prev => ({ ...prev, [report.id]: "In Progress" }))}
                                   className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${(coordStatus[report.id] || "In Progress") === "In Progress"
-                                      ? "bg-amber-500 border-amber-500 text-white shadow-xs"
-                                      : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                                    ? "bg-amber-500 border-amber-500 text-white shadow-xs"
+                                    : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
                                     }`}
                                 >
                                   In Progress
@@ -708,8 +707,8 @@ export default function HomeFeed({
                                 <button
                                   onClick={() => setCoordStatus(prev => ({ ...prev, [report.id]: "Resolved" }))}
                                   className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${coordStatus[report.id] === "Resolved"
-                                      ? "bg-emerald-600 border-emerald-600 text-white shadow-xs"
-                                      : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                                    ? "bg-emerald-600 border-emerald-600 text-white shadow-xs"
+                                    : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
                                     }`}
                                 >
                                   Mark Resolved
@@ -780,8 +779,8 @@ export default function HomeFeed({
                                 <div className="flex flex-col gap-0.5">
                                   <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest">Sentiment</span>
                                   <span className={`inline-flex items-center font-bold text-xs ${aiSummaries[report.id].sentiment?.toLowerCase().includes("urgent") ? "text-amber-700" :
-                                      aiSummaries[report.id].sentiment?.toLowerCase().includes("negative") ? "text-rose-700" :
-                                        "text-emerald-700"
+                                    aiSummaries[report.id].sentiment?.toLowerCase().includes("negative") ? "text-rose-700" :
+                                      "text-emerald-700"
                                     }`}>
                                     {aiSummaries[report.id].sentiment || "Neutral"}
                                   </span>
@@ -866,10 +865,10 @@ export default function HomeFeed({
                           onClick={() => onVerify(report.id, "resolve")}
                           disabled={report.status === "Resolved" || report.resolvedBy.includes(currentUserId)}
                           className={`flex-1 py-2 rounded-xl flex items-center justify-center gap-1.5 font-bold transition-all cursor-pointer ${report.status === "Resolved"
-                              ? "text-emerald-700 bg-emerald-50 cursor-not-allowed"
-                              : report.resolvedBy.includes(currentUserId)
-                                ? "text-slate-400 bg-slate-50 cursor-not-allowed"
-                                : "text-slate-600 hover:text-slate-800 hover:bg-slate-100/50 active:scale-95"
+                            ? "text-emerald-700 bg-emerald-50 cursor-not-allowed"
+                            : report.resolvedBy.includes(currentUserId)
+                              ? "text-slate-400 bg-slate-50 cursor-not-allowed"
+                              : "text-slate-600 hover:text-slate-800 hover:bg-slate-100/50 active:scale-95"
                             }`}
                         >
                           <CheckCircle2 className={`w-4 h-4 ${report.status === "Resolved" ? "text-emerald-600" : ""}`} />
@@ -906,8 +905,8 @@ export default function HomeFeed({
                     onClick={() => onVerify(report.id, "confirm")}
                     disabled={report.confirmedBy.includes(currentUserId)}
                     className={`py-3.5 flex flex-col items-center justify-center gap-1 hover:bg-slate-50 transition-colors cursor-pointer ${report.confirmedBy.includes(currentUserId)
-                        ? "text-emerald-600 font-bold bg-emerald-50/10 cursor-not-allowed"
-                        : "text-slate-500 hover:text-slate-700"
+                      ? "text-emerald-600 font-bold bg-emerald-50/10 cursor-not-allowed"
+                      : "text-slate-500 hover:text-slate-700"
                       }`}
                   >
                     <CheckCircle2 className={`w-4 h-4 transition-transform duration-200 active:scale-125 ${report.confirmedBy.includes(currentUserId) ? "fill-emerald-500 text-emerald-600" : ""}`} />

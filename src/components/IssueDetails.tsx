@@ -28,6 +28,7 @@ interface IssueDetailsProps {
   onComment: (reportId: string, text: string) => void;
   onAddUpdate: (reportId: string, status: string, message: string) => void;
   onDelete?: (reportId: string) => Promise<boolean>;
+  onToggleLike?: (reportId: string) => void;
 }
 
 export default function IssueDetails({
@@ -39,7 +40,8 @@ export default function IssueDetails({
   onVerify,
   onComment,
   onAddUpdate,
-  onDelete
+  onDelete,
+  onToggleLike
 }: IssueDetailsProps) {
   const [commentText, setCommentText] = useState("");
   const [copied, setCopied] = useState(false);
@@ -64,18 +66,6 @@ export default function IssueDetails({
   const [aiSummary, setAiSummary] = useState<any>(null);
   const [loadingAiSummary, setLoadingAiSummary] = useState(false);
 
-  // Local like state saved in localStorage for immediate visual reactivity
-  const [isLiked, setIsLiked] = useState<boolean>(() => {
-    try {
-      const saved = localStorage.getItem("jansetu_user_likes");
-      if (!saved) return false;
-      const parsed = JSON.parse(saved);
-      return !!parsed[report.id];
-    } catch {
-      return false;
-    }
-  });
-
   // Fetch existing discussion summary if available
   useEffect(() => {
     const fetchExistingSummary = async () => {
@@ -92,21 +82,13 @@ export default function IssueDetails({
     fetchExistingSummary();
   }, [report.id]);
 
-  const baseLikes = (report.confirmedBy.length * 2) + (report.title.length % 5) + 3;
-  const likesCount = baseLikes + (isLiked ? 1 : 0);
+  const likedBy = report.likedBy || [];
+  const isLiked = likedBy.includes(currentUserId);
+  const likesCount = likedBy.length;
   const isConfirmedByUser = report.confirmedBy.includes(currentUserId);
 
   const handleToggleLike = () => {
-    const nextState = !isLiked;
-    setIsLiked(nextState);
-    try {
-      const saved = localStorage.getItem("jansetu_user_likes");
-      const parsed = saved ? JSON.parse(saved) : {};
-      parsed[report.id] = nextState;
-      localStorage.setItem("jansetu_user_likes", JSON.stringify(parsed));
-    } catch (e) {
-      console.error("Failed to update likes state:", e);
-    }
+    onToggleLike?.(report.id);
   };
 
   const handleSendComment = () => {
