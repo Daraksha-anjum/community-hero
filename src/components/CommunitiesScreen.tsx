@@ -425,71 +425,6 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
     }
   }, [selectedCommunity, reports, isCoordinator]);
 
-  // Shared Accordion Shell Component
-  const AccordionItem = ({ 
-    id, 
-    title, 
-    summary, 
-    icon: Icon, 
-    badge,
-    badgeColor = "bg-emerald-50 text-emerald-700 border-emerald-100",
-    children 
-  }: { 
-    id: string; 
-    title: string; 
-    summary: string; 
-    icon: any; 
-    badge?: string;
-    badgeColor?: string;
-    children: React.ReactNode;
-    key?: string;
-  }) => {
-    const isOpen = openSections[id];
-    return (
-      <div className="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-xs hover:shadow-md transition-all duration-200">
-        <button
-          onClick={() => toggleSection(id)}
-          className="w-full text-left p-4 flex items-center justify-between gap-3 focus:outline-hidden hover:bg-slate-50/50 transition-colors"
-        >
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600">
-              <Icon className="w-5 h-5 text-slate-700" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm font-bold text-slate-800 tracking-tight leading-snug">{title}</span>
-                {badge && (
-                  <span className={`text-[8px] uppercase tracking-wider px-2 py-0.5 rounded-full font-bold border ${badgeColor}`}>
-                    {badge}
-                  </span>
-                )}
-              </div>
-              <p className="text-[11px] text-slate-400 mt-0.5 leading-tight">{summary}</p>
-            </div>
-          </div>
-          <div className="p-1 rounded-lg hover:bg-slate-100 transition-colors">
-            {isOpen ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-          </div>
-        </button>
-
-        <AnimatePresence initial={false}>
-          {isOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeInOut" }}
-            >
-              <div className="p-4 pt-0 border-t border-slate-50">
-                {children}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    );
-  };
-
   // Helper to render modules content
   const renderModuleContent = (id: string) => {
     switch (id) {
@@ -1548,6 +1483,8 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
           icon={Megaphone}
           badge={announcements.length > 0 ? `${announcements.length} Active` : undefined}
           badgeColor="bg-amber-50 text-amber-800 border-amber-100"
+          isOpen={openSections.bulletins}
+          onToggle={() => toggleSection("bulletins")}
         >
           <div id="coordinator-announcements" className="flex flex-col gap-4 mt-3">
             {isCoordinator && (
@@ -1799,3 +1736,71 @@ export default function CommunitiesScreen({ selectedCommunity, reports, isCoordi
     </div>
   );
 }
+
+interface AccordionItemProps {
+  id: string; 
+  title: string; 
+  summary: string; 
+  icon: any; 
+  badge?: string;
+  badgeColor?: string;
+  isOpen: boolean;
+  onToggle: () => void;
+  children: React.ReactNode;
+}
+
+const AccordionItem = ({ 
+  id, 
+  title, 
+  summary, 
+  icon: Icon, 
+  badge,
+  badgeColor = "bg-emerald-50 text-emerald-700 border-emerald-100",
+  isOpen,
+  onToggle,
+  children 
+}: AccordionItemProps) => {
+  return (
+    <div className="bg-white rounded-2xl border border-slate-100 overflow-hidden shadow-xs hover:shadow-md transition-all duration-200">
+      <button
+        onClick={onToggle}
+        className="w-full text-left p-4 flex items-center justify-between gap-3 focus:outline-hidden hover:bg-slate-50/50 transition-colors"
+      >
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-600">
+            <Icon className="w-5 h-5 text-slate-700" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-sm font-bold text-slate-800 tracking-tight leading-snug">{title}</span>
+              {badge && (
+                <span className={`text-[8px] uppercase tracking-wider px-2 py-0.5 rounded-full font-bold border ${badgeColor}`}>
+                  {badge}
+                </span>
+              )}
+            </div>
+            <p className="text-[11px] text-slate-400 mt-0.5 leading-tight">{summary}</p>
+          </div>
+        </div>
+        <div className="p-1 rounded-lg hover:bg-slate-100 transition-colors">
+          {isOpen ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
+        </div>
+      </button>
+
+      <AnimatePresence initial={false}>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2, ease: "easeInOut" }}
+          >
+            <div className="p-4 pt-0 border-t border-slate-50">
+              {children}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
