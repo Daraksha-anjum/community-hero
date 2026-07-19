@@ -34,6 +34,7 @@ interface HomeFeedProps {
   onComment: (reportId: string, text: string) => void;
   onAddUpdate: (reportId: string, status: string, message: string) => void;
   isLoading?: boolean;
+  onToggleLike: (reportId: string) => void;
 }
 
 export default function HomeFeed({
@@ -45,7 +46,8 @@ export default function HomeFeed({
   onVerify,
   onComment,
   onAddUpdate,
-  isLoading = false
+  isLoading = false,
+  onToggleLike
 }: HomeFeedProps) {
   const [activeFilter, setActiveFilter] = useState<string>("All");
   const [activeStatus, setActiveStatus] = useState<string>("All");
@@ -58,15 +60,7 @@ export default function HomeFeed({
   const [loadingAiSummary, setLoadingAiSummary] = useState<Record<string, boolean>>({});
   const [copiedReportId, setCopiedReportId] = useState<string | null>(null);
 
-  // Local storage based Like tracking for real-time engagement response
-  const [userLikes, setUserLikes] = useState<Record<string, boolean>>(() => {
-    try {
-      const saved = localStorage.getItem("jansetu_user_likes");
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
+
 
   // Coordinator form states
   const [showCoordinatorForm, setShowCoordinatorForm] = useState<Record<string, boolean>>({});
@@ -135,13 +129,7 @@ export default function HomeFeed({
   };
 
   const handleToggleLike = (reportId: string) => {
-    const nextLikes = { ...userLikes, [reportId]: !userLikes[reportId] };
-    setUserLikes(nextLikes);
-    try {
-      localStorage.setItem("jansetu_user_likes", JSON.stringify(nextLikes));
-    } catch (e) {
-      console.error("Failed to save local likes state:", e);
-    }
+    onToggleLike(reportId);
   };
 
   const handleCommentClick = (reportId: string) => {
@@ -337,10 +325,9 @@ export default function HomeFeed({
               ? `${report.description.slice(0, 140)}...` 
               : report.description;
 
-            // Stable deterministic baseline counts + local user modifications
-            const baseLikes = (report.confirmedBy.length * 2) + (report.title.length % 5) + 3;
-            const isLiked = !!userLikes[report.id];
-            const likesCount = baseLikes + (isLiked ? 1 : 0);
+            const likedBy = report.likedBy || [];
+            const isLiked = likedBy.includes(currentUserId);
+            const likesCount = likedBy.length;
             
             return (
               <div 
