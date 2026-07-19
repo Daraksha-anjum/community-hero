@@ -976,6 +976,26 @@ app.post("/api/reports/:id/escalate", async (req, res) => {
   }
 });
 
+// Delete Report
+app.delete("/api/reports/:id", async (req, res) => {
+  const reportId = req.params.id;
+  const db = getFirestoreDb();
+  if (!db) return res.status(500).json({ error: "Database not initialized" });
+
+  try {
+    const reportRef = firestoreDoc(db, "reports", reportId);
+    const reportSnap = await firestoreGetDoc(reportRef);
+
+    if (reportSnap.exists()) {
+      await firestoreDeleteDoc(reportRef);
+    }
+    res.json({ status: "success", message: "Report deleted successfully" });
+  } catch (err) {
+    console.error("Error deleting report:", err);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 // Get profiles
 app.get("/api/profile/:id", async (req, res) => {
   const profileId = req.params.id;

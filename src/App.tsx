@@ -27,15 +27,99 @@ import AuthScreen from "./components/AuthScreen";
 import CommunityDiscussionSheet from "./components/CommunityDiscussionSheet";
 import NotificationCenter, { CampusNotification } from "./components/NotificationCenter";
 import PilotFeedbackModal from "./components/PilotFeedbackModal";
+import IssueDetails from "./components/IssueDetails";
 import { IssueReport, UserProfile, Comment, TimelineUpdate } from "./types";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth, db } from "./lib/firebase";
-import { doc, getDoc, getDocs, setDoc, updateDoc, collection, onSnapshot, query, where, addDoc } from "firebase/firestore";
+import { doc, getDoc, getDocs, setDoc, updateDoc, collection, onSnapshot, query, where, addDoc, deleteDoc } from "firebase/firestore";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>("feed");
   const [selectedCommunity, setSelectedCommunity] = useState<string>("MRECW");
   const [isDiscussionOpen, setIsDiscussionOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [unreadDiscussionCount, setUnreadDiscussionCount] = useState<number>(0);
+  const [lastDiscussionReadTime, setLastDiscussionReadTime] = useState<string>(() => {
+    try {
+      return localStorage.getItem(`jansetu_disc_read_${selectedCommunity}`) || new Date().toISOString();
+    } catch {
+      return new Date().toISOString();
+    }
+  });
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3500);
+  };
+
+  const [selectedIssueId, setSelectedIssueId] = useState<string | null>(() => {
+    if (typeof window !== "undefined") {
+      const path = window.location.pathname;
+      if (path.startsWith("/issues/")) {
+        return path.replace("/issues/", "").trim() || null;
+      }
+    }
+    return null;
+  });
+
+  useEffect(() => {
+    const handlePopState = () => {
+      const path = window.location.pathname;
+      if (path.startsWith("/issues/")) {
+        setSelectedIssueId(path.replace("/issues/", "").trim() || null);
+      } else {
+        setSelectedIssueId(null);
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  const handleSelectIssue = (issueId: string) => {
+    setSelectedIssueId(issueId);
+    if (window.location.pathname !== `/issues/${issueId}`) {
+      window.history.pushState({ issueId }, "", `/issues/${issueId}`);
+    }
+  };
+
+  const handleBackFromDetails = () => {
+    setSelectedIssueId(null);
+    if (window.location.pathname.startsWith("/issues/")) {
+      window.history.pushState(null, "", "/");
+    }
+  };
+
+  const handleDeleteReport = async (reportId: string): Promise<boolean> => {
+    try {
+      try {
+        const reportRef = doc(db, "reports", reportId);
+        await deleteDoc(reportRef);
+      } catch (fsErr) {
+        console.warn("Firestore delete report document failed:", fsErr);
+      }
+
+      try {
+        await fetch(`/api/reports/${encodeURIComponent(reportId)}`, {
+          method: "DELETE"
+        });
+      } catch (apiErr) {
+        console.warn("Express API delete report request failed:", apiErr);
+      }
+
+      setReports(prev => prev.filter(r => r.id !== reportId));
+
+      if (selectedIssueId === reportId) {
+        handleBackFromDetails();
+      }
+
+      showToast("Issue deleted successfully.");
+      return true;
+    } catch (err) {
+      console.error("Failed to delete report:", err);
+      alert("Failed to delete issue. Please try again.");
+      return false;
+    }
+  };
 
   // Helper to trigger background insights refresh whenever reports are created or updated
   const triggerInsightsRefresh = async (communityName: string) => {
@@ -67,6 +151,61 @@ export default function App() {
     isAdminAuthorized
   );
   const currentUserId = currentUser?.id || "user_citizen_1";
+
+  // Listen to discussion messages to compute unread count in real-time
+  useEffect(() => {
+    if (!currentUser || !selectedCommunity) {
+      setUnreadDiscussionCount(0);
+      return;
+    }
+
+    if (isDiscussionOpen) {
+      const now = new Date().toISOString();
+      setLastDiscussionReadTime(now);
+      try {
+        localStorage.setItem(`jansetu_disc_read_${selectedCommunity}`, now);
+      } catch (e) {
+        console.warn("Failed to update last discussion read time:", e);
+      }
+      setUnreadDiscussionCount(0);
+      return;
+    }
+
+    const msgsCol = collection(db, "communityDiscussions", selectedCommunity, "messages");
+    const q = query(msgsCol);
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      let unread = 0;
+      const lastRead = new Date(lastDiscussionReadTime).getTime();
+
+      snapshot.docs.forEach((docSnap) => {
+        const data = docSnap.data();
+        const msgTime = new Date(data.timestamp || 0).getTime();
+        const isSelf = data.senderId === currentUser.id || data.sender === currentUser.name;
+        if (!isSelf && msgTime > lastRead) {
+          unread++;
+        }
+      });
+
+      setUnreadDiscussionCount(unread);
+    }, (err) => {
+      console.warn("Failed to listen to discussion unread count:", err);
+    });
+
+    return () => unsubscribe();
+  }, [currentUser?.id, currentUser?.name, selectedCommunity, isDiscussionOpen, lastDiscussionReadTime]);
+
+  const handleOpenDiscussion = () => {
+    const now = new Date().toISOString();
+    setLastDiscussionReadTime(now);
+    try {
+      localStorage.setItem(`jansetu_disc_read_${selectedCommunity}`, now);
+    } catch (e) {
+      console.warn("Failed to update last discussion read time:", e);
+    }
+    setUnreadDiscussionCount(0);
+    setIsDiscussionOpen(true);
+  };
 
   // Data State
   const [reports, setReports] = useState<IssueReport[]>([]);
@@ -816,7 +955,7 @@ export default function App() {
   };
 
   const handleJumpToIssue = (reportId: string) => {
-    setActiveTab("feed");
+    handleSelectIssue(reportId);
   };
 
   const handleCommunityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -1013,76 +1152,128 @@ export default function App() {
           </div>
         </header>
 
+        {/* Toast Notification Banner */}
+        {toastMessage && (
+          <div className="absolute top-14 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-2 animate-bounce">
+            <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>{toastMessage}</span>
+          </div>
+        )}
+
         {/* Main Navigational Routing Screen Container */}
         <main id="app-main-view" className="flex-1 overflow-hidden relative flex flex-col">
-          <>
-            {activeTab === "feed" && (
-              <HomeFeed 
-                currentUserId={currentUserId}
-                isCoordinator={isCoordinatorMode}
-                selectedCommunity={selectedCommunity}
-                reports={reports}
-                onRefresh={fetchReports}
-                onVerify={handleVerify}
-                onComment={handleComment}
-                onAddUpdate={handleAddUpdate}
-                isLoading={isReportsLoading}
-              />
-            )}
+          {selectedIssueId ? (
+            (() => {
+              const selectedReport = reports.find(r => r.id === selectedIssueId);
+              if (selectedReport) {
+                return (
+                  <IssueDetails
+                    report={selectedReport}
+                    currentUserId={currentUserId}
+                    isCoordinator={isCoordinatorMode}
+                    selectedCommunity={selectedCommunity}
+                    onBack={handleBackFromDetails}
+                    onVerify={handleVerify}
+                    onComment={handleComment}
+                    onAddUpdate={handleAddUpdate}
+                    onDelete={handleDeleteReport}
+                  />
+                );
+              }
+              return (
+                <div className="flex-1 flex flex-col items-center justify-center p-6 bg-slate-50 text-center">
+                  {isReportsLoading ? (
+                    <div className="flex flex-col items-center gap-3">
+                      <div className="w-8 h-8 rounded-full border-2 border-slate-200 border-t-emerald-600 animate-spin"></div>
+                      <span className="text-xs font-semibold font-mono text-slate-500 tracking-wider">Loading Issue Details...</span>
+                    </div>
+                  ) : (
+                    <div className="flex flex-col items-center gap-3">
+                      <p className="text-sm font-bold text-slate-700">Issue not found or unavailable.</p>
+                      <button
+                        onClick={handleBackFromDetails}
+                        className="text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-4 py-2 rounded-xl border border-emerald-200 cursor-pointer"
+                      >
+                        Return to Feed
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })()
+          ) : (
+            <>
+              {activeTab === "feed" && (
+                <HomeFeed 
+                  currentUserId={currentUserId}
+                  isCoordinator={isCoordinatorMode}
+                  selectedCommunity={selectedCommunity}
+                  reports={reports}
+                  onRefresh={fetchReports}
+                  onVerify={handleVerify}
+                  onComment={handleComment}
+                  onAddUpdate={handleAddUpdate}
+                  isLoading={isReportsLoading}
+                  onSelectReport={handleSelectIssue}
+                  onDeleteReport={handleDeleteReport}
+                />
+              )}
 
-            {activeTab === "map" && (
-              <MapView 
-                reports={reports}
-                selectedCommunity={selectedCommunity}
-                onViewInFeed={handleJumpToIssue}
-              />
-            )}
+              {activeTab === "map" && (
+                <MapView 
+                  reports={reports}
+                  selectedCommunity={selectedCommunity}
+                  onViewInFeed={handleJumpToIssue}
+                />
+              )}
 
-            {activeTab === "report" && (
-              <ReportIssue 
-                currentUserId={currentUserId}
-                selectedCommunity={selectedCommunity}
-                communities={communities}
-                onSubmitReport={handleSubmitReport}
-                onCancel={() => setActiveTab("feed")}
-              />
-            )}
+              {activeTab === "report" && (
+                <ReportIssue 
+                  currentUserId={currentUserId}
+                  selectedCommunity={selectedCommunity}
+                  communities={communities}
+                  onSubmitReport={handleSubmitReport}
+                  onCancel={() => setActiveTab("feed")}
+                />
+              )}
 
-            {activeTab === "community" && (
-              <CommunitiesScreen 
-                selectedCommunity={selectedCommunity}
-                reports={reports}
-                isCoordinator={isCoordinatorMode}
-                profile={profile}
-              />
-            )}
+              {activeTab === "community" && (
+                <CommunitiesScreen 
+                  selectedCommunity={selectedCommunity}
+                  reports={reports}
+                  isCoordinator={isCoordinatorMode}
+                  profile={profile}
+                />
+              )}
 
-            {activeTab === "profile" && profile && (
-              <ProfileScreen 
-                profile={profile}
-                reports={reports}
-                onViewInFeed={handleJumpToIssue}
-                onLogout={handleLogout}
-                onUpdateProfile={handleUpdateProfile}
-                isCoordinatorMode={isCoordinatorMode}
-              />
-            )}
-          </>
+              {activeTab === "profile" && profile && (
+                <ProfileScreen 
+                  profile={profile}
+                  reports={reports}
+                  onViewInFeed={handleJumpToIssue}
+                  onLogout={handleLogout}
+                  onUpdateProfile={handleUpdateProfile}
+                  isCoordinatorMode={isCoordinatorMode}
+                />
+              )}
+            </>
+          )}
         </main>
 
         {/* Floating Discussion Button */}
         {currentUser && (
           <button
             id="floating-discussion-btn"
-            onClick={() => setIsDiscussionOpen(true)}
-            className="absolute bottom-[72px] right-4 z-40 bg-emerald-600 text-white p-3.5 rounded-full shadow-[0_8px_20px_rgba(16,185,129,0.35)] hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center border border-emerald-500/10"
+            onClick={handleOpenDiscussion}
+            className="absolute bottom-[72px] right-4 z-40 bg-emerald-600 text-white p-3 rounded-full shadow-[0_6px_16px_rgba(16,185,129,0.35)] hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center border border-emerald-500/10"
             title={selectedCommunity === "MRECW" ? "Open Campus Discussion" : "Open Community Discussion"}
           >
-            <MessageSquare className="w-5 h-5" />
-            <span className="absolute top-0 right-0 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
-            </span>
+            <MessageSquare className="w-4 h-4" />
+            {unreadDiscussionCount > 0 && (
+              <span className="absolute -top-1 -right-1 bg-rose-500 text-white font-extrabold text-[9px] font-mono min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center border-2 border-white shadow-md">
+                {unreadDiscussionCount > 99 ? "99+" : unreadDiscussionCount}
+              </span>
+            )}
           </button>
         )}
 
