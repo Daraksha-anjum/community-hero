@@ -142,7 +142,7 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
           userCredential = await createUserWithEmailAndPassword(auth, email, password);
           
           // Seed the profile for this demo user immediately
-          const demoProfile: UserProfile = isDemoCitizen ? {
+           const demoProfile: UserProfile = isDemoCitizen ? {
             id: userCredential.user.uid,
             name: "Arun Kumar",
             email: "citizen@jansetu.org",
@@ -150,6 +150,9 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
             selectedCommunity: "MRECW",
             campus: "MRECW",
             role: "Student",
+            rollNumber: "21H11A0501",
+            accommodation: "Hosteller",
+            hostelBlockName: "Einstein Block",
             isCoordinator: false,
             reputationPoints: 45,
             badge: "Community Guardian",
