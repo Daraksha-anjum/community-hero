@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { User, Award, Shield, CheckCircle, ThumbsUp, Sparkles, AlertCircle, ArrowRight, LogOut, Building, Edit, Save, X } from "lucide-react";
+import { User, Award, Shield, CheckCircle, ThumbsUp, Sparkles, AlertCircle, ArrowRight, LogOut, Building, Edit, Save, X, Megaphone } from "lucide-react";
+import { db } from "../lib/firebase";
+import { collection, addDoc } from "firebase/firestore";
 import { UserProfile, IssueReport } from "../types";
 
 interface ProfileScreenProps {
@@ -18,6 +20,48 @@ export default function ProfileScreen({ profile, reports, onViewInFeed, onLogout
   const [editHostelBlock, setEditHostelBlock] = useState(profile.hostelBlockName || "");
   const [editError, setEditError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  // Announcement Form States for Campus Admin profile option
+  const [showAnnouncementForm, setShowAnnouncementForm] = useState(false);
+  const [announcementTitle, setAnnouncementTitle] = useState("");
+  const [announcementContent, setAnnouncementContent] = useState("");
+  const [announcementPriority, setAnnouncementPriority] = useState<"Normal" | "Important" | "Urgent">("Normal");
+  const [publishingAnnouncement, setPublishingAnnouncement] = useState(false);
+  const [announcementSuccess, setAnnouncementSuccess] = useState<string | null>(null);
+  const [announcementError, setAnnouncementError] = useState<string | null>(null);
+
+  const handlePublishAnnouncement = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!announcementTitle.trim() || !announcementContent.trim()) {
+      setAnnouncementError("Title and content are required.");
+      return;
+    }
+    setPublishingAnnouncement(true);
+    setAnnouncementError(null);
+    setAnnouncementSuccess(null);
+    try {
+      await addDoc(collection(db, "announcements"), {
+        title: announcementTitle.trim(),
+        message: announcementContent.trim(),
+        content: announcementContent.trim(),
+        text: announcementContent.trim(),
+        priority: announcementPriority,
+        createdBy: profile.name || "Campus Admin",
+        createdAt: new Date().toISOString(),
+        isPinned: false
+      });
+      setAnnouncementSuccess("Announcement published successfully!");
+      setAnnouncementTitle("");
+      setAnnouncementContent("");
+      setAnnouncementPriority("Normal");
+      setTimeout(() => setAnnouncementSuccess(null), 3000);
+    } catch (err: any) {
+      console.error("Failed to publish announcement from profile:", err);
+      setAnnouncementError("Failed to publish announcement. Please try again.");
+    } finally {
+      setPublishingAnnouncement(false);
+    }
+  };
 
   useEffect(() => {
     setEditRollNumber(profile.rollNumber || "");
@@ -138,6 +182,100 @@ export default function ProfileScreen({ profile, reports, onViewInFeed, onLogout
                 <span className="text-[9px] text-slate-400 block uppercase font-bold">Campus Admin Status</span>
                 <span className="font-bold text-emerald-400 mt-1 block uppercase text-[10px]">VERIFIED ADMIN</span>
               </div>
+            </div>
+
+            {/* Collapsible announcement publisher inside the admin console card */}
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => setShowAnnouncementForm(!showAnnouncementForm)}
+                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] uppercase tracking-wider py-2 px-4 rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer border border-emerald-500/10"
+              >
+                <Megaphone className="w-3.5 h-3.5" />
+                <span>{showAnnouncementForm ? "Hide Publisher" : "Create Campus Announcement"}</span>
+              </button>
+
+              {showAnnouncementForm && (
+                <form onSubmit={handlePublishAnnouncement} className="bg-slate-850/80 border border-slate-700/80 p-3 rounded-xl flex flex-col gap-2.5 mt-3 shadow-inner">
+                  <div className="flex justify-between items-center border-b border-slate-700/60 pb-1.5">
+                    <span className="text-[8.5px] font-black uppercase tracking-wider text-slate-400">Announcement Publisher</span>
+                    <button
+                      type="button"
+                      onClick={() => setShowAnnouncementForm(false)}
+                      className="text-slate-500 hover:text-slate-350 text-[10px] font-bold"
+                    >
+                      Close
+                    </button>
+                  </div>
+
+                  {announcementSuccess && (
+                    <div className="p-2 text-[9px] bg-emerald-950/40 border border-emerald-800/80 text-emerald-400 rounded-lg font-semibold">
+                      {announcementSuccess}
+                    </div>
+                  )}
+                  {announcementError && (
+                    <div className="p-2 text-[9px] bg-rose-950/40 border border-rose-800/80 text-rose-400 rounded-lg font-semibold">
+                      {announcementError}
+                    </div>
+                  )}
+
+                  <div className="flex flex-col gap-0.5">
+                    <label className="text-[8px] font-bold text-slate-400 uppercase tracking-wider">Announcement Title</label>
+                    <input
+                      type="text"
+                      required
+                      value={announcementTitle}
+                      onChange={(e) => setAnnouncementTitle(e.target.value)}
+                      placeholder="e.g. Scheduled Lift Maintenance"
+                      className="bg-slate-900 text-white text-[11px] border border-slate-700 rounded-lg p-2.5 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div className="flex flex-col gap-0.5">
+                      <label className="text-[8px] font-bold text-slate-400 uppercase tracking-wider">Priority Level</label>
+                      <select
+                        value={announcementPriority}
+                        onChange={(e) => setAnnouncementPriority(e.target.value as any)}
+                        className="bg-slate-900 text-white text-[11px] border border-slate-700 rounded-lg p-2 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden font-semibold"
+                      >
+                        <option value="Normal">Normal</option>
+                        <option value="Important">Important</option>
+                        <option value="Urgent">Urgent</option>
+                      </select>
+                    </div>
+                    <div className="flex flex-col gap-0.5">
+                      <label className="text-[8px] font-bold text-slate-400 uppercase tracking-wider">Posting Area</label>
+                      <input
+                        type="text"
+                        disabled
+                        value="MRECW"
+                        className="bg-slate-800 text-slate-500 text-[11px] border border-slate-750 rounded-lg p-2"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-0.5">
+                    <label className="text-[8px] font-bold text-slate-400 uppercase tracking-wider">Message Content</label>
+                    <textarea
+                      required
+                      rows={2.5}
+                      value={announcementContent}
+                      onChange={(e) => setAnnouncementContent(e.target.value)}
+                      placeholder="Provide details about expected duration, contact details..."
+                      className="bg-slate-900 text-white text-[11px] border border-slate-700 rounded-lg p-2 focus:ring-1 focus:ring-emerald-500 focus:outline-hidden resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={publishingAnnouncement}
+                    className="w-full py-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-[10px] rounded-lg transition-colors cursor-pointer uppercase tracking-wider shadow-sm mt-1"
+                  >
+                    {publishingAnnouncement ? "Publishing..." : "Publish Announcement"}
+                  </button>
+                </form>
+              )}
             </div>
           </div>
         )}
@@ -289,7 +427,7 @@ export default function ProfileScreen({ profile, reports, onViewInFeed, onLogout
                           await onUpdateProfile({
                             rollNumber: editRollNumber.trim(),
                             accommodation: editAccommodation as any,
-                            hostelBlockName: editAccommodation === "Hosteller" && editHostelBlock.trim() ? editHostelBlock.trim() : undefined
+                            hostelBlockName: editAccommodation === "Hosteller" ? editHostelBlock.trim() : ""
                           });
                           setIsEditing(false);
                         } catch (err: any) {

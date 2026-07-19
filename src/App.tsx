@@ -469,6 +469,24 @@ export default function App() {
     }
   }, [selectedCommunity, currentUser?.id]);
 
+  // Automatically synchronize admin authorization state when currentUser profile changes
+  useEffect(() => {
+    if (currentUser?.role === "Campus Admin" && currentUser?.isCoordinator) {
+      const checkAdminStatus = async () => {
+        try {
+          const adminDoc = await getDoc(doc(db, "admins", currentUser.id));
+          setIsAdminAuthorized(adminDoc.exists());
+        } catch (e) {
+          console.warn("Could not check admin document on profile transition:", e);
+          setIsAdminAuthorized(false);
+        }
+      };
+      checkAdminStatus();
+    } else {
+      setIsAdminAuthorized(false);
+    }
+  }, [currentUser?.id, currentUser?.role, currentUser?.isCoordinator]);
+
   const handleAuthSuccess = async (profileData: UserProfile) => {
     if (profileData.role === "Campus Admin" && profileData.isCoordinator) {
       try {
@@ -505,8 +523,17 @@ export default function App() {
     if (!currentUser) return;
     try {
       const userRef = doc(db, "users", currentUser.id);
-      await updateDoc(userRef, updatedData);
-      const newProfile = { ...profile, ...updatedData } as UserProfile;
+      
+      // Filter out any undefined values to avoid Firestore runtime errors
+      const cleanData: Record<string, any> = {};
+      Object.entries(updatedData).forEach(([key, val]) => {
+        if (val !== undefined) {
+          cleanData[key] = val;
+        }
+      });
+
+      await updateDoc(userRef, cleanData);
+      const newProfile = { ...profile, ...cleanData } as UserProfile;
       setCurrentUser(newProfile);
       setProfile(newProfile);
     } catch (err) {

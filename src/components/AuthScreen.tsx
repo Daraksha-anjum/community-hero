@@ -325,11 +325,19 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
         ...(role === "Student" ? {
           rollNumber,
           accommodation: accommodation as any,
-          hostelBlockName: accommodation === "Hosteller" && hostelBlockName.trim() ? hostelBlockName.trim() : undefined
+          hostelBlockName: accommodation === "Hosteller" && hostelBlockName.trim() ? hostelBlockName.trim() : ""
         } : {})
       };
 
-      await setDoc(doc(db, "users", uid), userProfile);
+      // Filter out any undefined fields to prevent Firestore validation issues
+      const cleanUserProfile: any = {};
+      Object.entries(userProfile).forEach(([key, val]) => {
+        if (val !== undefined) {
+          cleanUserProfile[key] = val;
+        }
+      });
+
+      await setDoc(doc(db, "users", uid), cleanUserProfile);
       
       if (role === "Campus Admin") {
         await setDoc(doc(db, "admins", uid), {
@@ -1105,11 +1113,18 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
                     if (onboardingRole === "Student") {
                       updateData.rollNumber = onboardingRollNumber;
                       updateData.accommodation = onboardingAccommodation;
-                      if (onboardingAccommodation === "Hosteller" && onboardingHostelBlockName.trim()) {
-                        updateData.hostelBlockName = onboardingHostelBlockName.trim();
-                      }
+                      updateData.hostelBlockName = onboardingAccommodation === "Hosteller" && onboardingHostelBlockName.trim() ? onboardingHostelBlockName.trim() : "";
                     }
-                    await updateDoc(userRef, updateData);
+
+                    // Filter out any undefined fields to prevent Firestore validation issues
+                    const cleanUpdateData: any = {};
+                    Object.entries(updateData).forEach(([key, val]) => {
+                      if (val !== undefined) {
+                        cleanUpdateData[key] = val;
+                      }
+                    });
+
+                    await updateDoc(userRef, cleanUpdateData);
 
                     if (onboardingRole === "Campus Admin") {
                       await setDoc(doc(db, "admins", registeredProfile.id), {
