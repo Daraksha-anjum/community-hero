@@ -113,7 +113,14 @@ app.all("/api/proxy/:service/*", async (req, res) => {
     res.status(response.status);
     
     response.headers.forEach((value: string, key: string) => {
-      res.setHeader(key, value);
+      const lowerKey = key.toLowerCase();
+      if (
+        lowerKey !== "content-encoding" && 
+        lowerKey !== "content-length" && 
+        lowerKey !== "transfer-encoding"
+      ) {
+        res.setHeader(key, value);
+      }
     });
 
     const buffer = Buffer.from(await response.arrayBuffer());
