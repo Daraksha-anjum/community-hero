@@ -5,24 +5,29 @@ window.fetch = function (input: RequestInfo | URL, init?: RequestInit) {
     ? input 
     : (input instanceof URL ? input.href : input.url);
 
-  if (url.includes("identitytoolkit.googleapis.com")) {
-    url = url.replace("https://identitytoolkit.googleapis.com", `${window.location.origin}/api/proxy/auth`);
-    if (input instanceof Request) {
-      return originalFetch(new Request(url, input), init);
+  // Bypass proxying for local development on localhost to prevent TLS/ALPN negotiation failures
+  const isLocalhost = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
+
+  if (!isLocalhost) {
+    if (url.includes("identitytoolkit.googleapis.com")) {
+      url = url.replace("https://identitytoolkit.googleapis.com", `${window.location.origin}/api/proxy/auth`);
+      if (input instanceof Request) {
+        return originalFetch(new Request(url, input), init);
+      }
+      input = url;
+    } else if (url.includes("firestore.googleapis.com")) {
+      url = url.replace("https://firestore.googleapis.com", `${window.location.origin}/api/proxy/firestore`);
+      if (input instanceof Request) {
+        return originalFetch(new Request(url, input), init);
+      }
+      input = url;
+    } else if (url.includes("securetoken.googleapis.com")) {
+      url = url.replace("https://securetoken.googleapis.com", `${window.location.origin}/api/proxy/token`);
+      if (input instanceof Request) {
+        return originalFetch(new Request(url, input), init);
+      }
+      input = url;
     }
-    input = url;
-  } else if (url.includes("firestore.googleapis.com")) {
-    url = url.replace("https://firestore.googleapis.com", `${window.location.origin}/api/proxy/firestore`);
-    if (input instanceof Request) {
-      return originalFetch(new Request(url, input), init);
-    }
-    input = url;
-  } else if (url.includes("securetoken.googleapis.com")) {
-    url = url.replace("https://securetoken.googleapis.com", `${window.location.origin}/api/proxy/token`);
-    if (input instanceof Request) {
-      return originalFetch(new Request(url, input), init);
-    }
-    input = url;
   }
 
   return originalFetch(input, init);
