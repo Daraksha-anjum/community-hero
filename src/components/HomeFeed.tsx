@@ -69,7 +69,9 @@ export default function HomeFeed({
   const handleDeleteCardReport = async (e: React.MouseEvent, reportId: string) => {
     e.stopPropagation();
     setActiveMenuReportId(null);
-    const confirmed = window.confirm("Are you sure you want to delete this issue? This action cannot be undone.");
+    const confirmed = window.confirm(
+      "Delete Report?\n\nThis report will be permanently removed from the campus feed.\nThis action cannot be undone."
+    );
     if (confirmed && onDeleteReport) {
       await onDeleteReport(reportId);
     }
@@ -141,6 +143,11 @@ export default function HomeFeed({
     if (isExpanding) {
       fetchExistingSummary(reportId);
     }
+  };
+
+  const handleOpenReport = (reportId: string, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    onSelectReport?.(reportId);
   };
 
   const handleToggleLike = (reportId: string) => {
@@ -346,7 +353,7 @@ export default function HomeFeed({
               <div
                 id={`report-card-${report.id}`}
                 key={report.id}
-                onClick={() => onSelectReport?.(report.id)}
+                onClick={(e) => handleOpenReport(report.id, e)}
                 className="bg-white rounded-2xl md:rounded-3xl border border-slate-100 overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.04)] hover:border-slate-200/50 transition-all duration-300 flex flex-col cursor-pointer"
               >
                 {/* 1. Reporter Information Header */}
@@ -387,7 +394,7 @@ export default function HomeFeed({
                     <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-3xs border ${getStatusStyle(report.status)}`}>
                       {report.status}
                     </span>
-                    {report.reporterId === currentUserId && (
+                    {(report.reporterId === currentUserId || isCoordinator) && (
                       <div className="relative">
                         <button
                           onClick={(e) => {
@@ -406,7 +413,7 @@ export default function HomeFeed({
                               className="w-full text-left px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-2 transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5 text-rose-600" />
-                              <span>Delete Issue</span>
+                              <span>{report.reporterId === currentUserId ? "Delete Report" : "Delete as Admin"}</span>
                             </button>
                           </div>
                         )}
@@ -538,14 +545,11 @@ export default function HomeFeed({
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono">JanSetu AI layer & Updates</span>
                   </div>
                   <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleReportExpand(report.id);
-                    }}
+                    onClick={(e) => handleOpenReport(report.id, e)}
                     className="text-[11px] text-emerald-700 font-bold flex items-center gap-1 hover:text-emerald-850 hover:bg-emerald-100/60 transition-all duration-200 cursor-pointer bg-emerald-50/80 px-3 py-1.5 rounded-xl border border-emerald-100/40 shadow-3xs"
                   >
-                    <span>{isExpanded ? "Hide Details" : "View Details"}</span>
-                    <ChevronRight className={`w-3.5 h-3.5 transition-transform duration-250 ${isExpanded ? "rotate-90" : ""}`} />
+                    <span>View Details</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
 

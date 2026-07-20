@@ -11,7 +11,18 @@ interface ReportIssueProps {
   onCancel: () => void;
 }
 
-
+const getDynamicSummary = (category: string, community: string) => {
+  let cat = category || "";
+  if (cat.toLowerCase().endsWith(" issues")) {
+    cat = cat.slice(0, -7);
+  }
+  const formattedCat = cat.toLowerCase().replace("wi-fi", "Wi-Fi");
+  if (community === "MRECW") {
+    return `Detected potential ${formattedCat} issue on campus.`;
+  } else {
+    return `Detected potential ${formattedCat} issue needing department attention.`;
+  }
+};
 
 export default function ReportIssue({
   currentUserId,
@@ -308,7 +319,7 @@ export default function ReportIssue({
           severity: severity,
           priority: severity,
           confidence: 85,
-          summary: summary,
+          summary: getDynamicSummary(campusCat, selectedCommunity),
           safetyRisks: safetyRisks,
           responsibleAuthority: responsibleAuthority,
           recommendedActions: recommendedActions,
@@ -405,7 +416,7 @@ export default function ReportIssue({
         severity: severity,
         priority: severity,
         confidence: 85,
-        summary: summary,
+        summary: getDynamicSummary(cat, selectedCommunity),
         safetyRisks: safetyRisks,
         responsibleAuthority: responsibleAuthority,
         recommendedActions: recommendedActions,
@@ -464,12 +475,18 @@ export default function ReportIssue({
     setAnalyzing(false);
 
     if (success && finalData) {
-      setAiReport(finalData);
+      setAiReport({
+        ...finalData,
+        summary: getDynamicSummary(finalData.category, selectedCommunity)
+      });
       setStep(2);
     } else {
       console.log("Gracefully switching to AI simulation mode due to temporary Gemini API unavailability...");
       const simulatedData = generateSimulatedReport(description, categoryHint || "Road Damage");
-      setAiReport(simulatedData);
+      setAiReport({
+        ...simulatedData,
+        summary: getDynamicSummary(simulatedData.category, selectedCommunity)
+      });
       setStep(2);
     }
   };
@@ -1048,7 +1065,14 @@ export default function ReportIssue({
                 <span className="text-slate-400 font-medium">Auto-detected Category:</span>
                 <select
                   value={aiReport.category}
-                  onChange={(e) => setAiReport(prev => ({ ...prev, category: e.target.value as any }))}
+                  onChange={(e) => {
+                    const newCat = e.target.value;
+                    setAiReport(prev => ({
+                      ...prev,
+                      category: newCat as any,
+                      summary: getDynamicSummary(newCat, selectedCommunity)
+                    }));
+                  }}
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 font-semibold text-slate-700 mt-1 focus:outline-hidden text-xs"
                 >
                   {selectedCommunity === "MRECW" ? (

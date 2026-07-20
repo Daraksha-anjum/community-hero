@@ -91,12 +91,52 @@ export default function App() {
   };
 
   const handleDeleteReport = async (reportId: string): Promise<boolean> => {
+    const report = reports.find(r => r.id === reportId);
+    if (!report) return false;
+    const isOwner = report.reporterId === currentUserId;
+    if (!isOwner && !isCoordinatorMode) {
+      alert("Unauthorized: You do not have permission to delete this report.");
+      return false;
+    }
+
     try {
       try {
         const reportRef = doc(db, "reports", reportId);
         await deleteDoc(reportRef);
       } catch (fsErr) {
         console.warn("Firestore delete report document failed:", fsErr);
+      }
+
+      // Cleanup related notifications
+      try {
+        const notifsQuery = query(
+          collection(db, "notifications"),
+          where("reportId", "==", reportId)
+        );
+        const notifsSnapshot = await getDocs(notifsQuery);
+        const deletePromises = notifsSnapshot.docs.map(docSnap => deleteDoc(docSnap.ref));
+        await Promise.all(deletePromises);
+        console.log(`Cleaned up ${deletePromises.length} related notification documents.`);
+      } catch (notifErr) {
+        console.warn("Failed to clean up related notifications from Firestore:", notifErr);
+      }
+
+      // Log moderation action if Campus Admin removes another user's report
+      if (isCoordinatorMode && !isOwner) {
+        try {
+          const logId = `mod_log_${Date.now()}`;
+          await setDoc(doc(db, "moderationLogs", logId), {
+            action: "REPORT_DELETED",
+            reportId: reportId,
+            deletedBy: currentUserId,
+            originalOwner: report.reporterId,
+            reason: "Admin Moderation",
+            createdAt: new Date().toISOString()
+          });
+          console.log(`Logged moderation action: ${logId}`);
+        } catch (logErr) {
+          console.warn("Failed to write moderation log to Firestore:", logErr);
+        }
       }
 
       try {
@@ -113,7 +153,7 @@ export default function App() {
         handleBackFromDetails();
       }
 
-      showToast("Issue deleted successfully.");
+      showToast(isOwner ? "Issue deleted successfully." : "Issue removed by administrator.");
       return true;
     } catch (err) {
       console.error("Failed to delete report:", err);

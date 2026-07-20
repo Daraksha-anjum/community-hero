@@ -53,7 +53,9 @@ export default function IssueDetails({
   const isOwner = report.reporterId === currentUserId;
 
   const handleDelete = async () => {
-    const confirmed = window.confirm("Are you sure you want to delete this issue? This action cannot be undone.");
+    const confirmed = window.confirm(
+      "Delete Report?\n\nThis report will be permanently removed from the campus feed.\nThis action cannot be undone."
+    );
     if (confirmed && onDelete) {
       const success = await onDelete(report.id);
       if (success) {
@@ -188,7 +190,7 @@ export default function IssueDetails({
           >
             <Share2 className="w-4 h-4" />
           </button>
-          {isOwner && (
+          {(isOwner || isCoordinator) && (
             <div className="relative">
               <button
                 id="issue-details-more-btn"
@@ -209,7 +211,7 @@ export default function IssueDetails({
                     className="w-full text-left px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-2 transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5 text-rose-600" />
-                    <span>Delete Issue</span>
+                    <span>{isOwner ? "Delete Report" : "Delete as Admin"}</span>
                   </button>
                 </div>
               )}
