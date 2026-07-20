@@ -555,6 +555,60 @@ export default function App() {
     }
   };
 
+  // Centralized function to process snapshot documents (shared between snapshot listener and manual refresh)
+  const processQuerySnapshot = async (snapshot: any) => {
+    setIsReportsLoading(false);
+    if (snapshot.empty) {
+      setReports([]);
+      return;
+    }
+
+    const reportsList: IssueReport[] = [];
+    snapshot.docs.forEach((docSnap: any) => {
+      const data = docSnap.data();
+      reportsList.push({
+        id: docSnap.id,
+        ...data,
+        comments: [],
+        updates: []
+      } as IssueReport);
+    });
+
+    reportsList.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    setReports([...reportsList]);
+
+    // Asynchronously fetch comments and updates for each report
+    const subPromises = snapshot.docs.map(async (docSnap: any) => {
+      try {
+        const commentsCol = collection(db, "reports", docSnap.id, "comments");
+        const updatesCol = collection(db, "reports", docSnap.id, "updates");
+
+        const [commentsSnap, updatesSnap] = await Promise.all([
+          getDocs(commentsCol),
+          getDocs(updatesCol)
+        ]);
+
+        const comments = commentsSnap.docs.map(c => ({ id: c.id, ...c.data() })) as Comment[];
+        const updates = updatesSnap.docs.map(u => ({ id: u.id, ...u.data() })) as TimelineUpdate[];
+
+        comments.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+        updates.sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+
+        setReports(prevReports =>
+          prevReports.map(r =>
+            r.id === docSnap.id
+              ? { ...r, comments, updates }
+              : r
+          )
+        );
+      } catch (subErr) {
+        console.error(`[fetchReports] Error loading subcollections for ${docSnap.id}:`, subErr);
+      }
+    });
+
+    await Promise.all(subPromises);
+  };
+
   // Fetch all reports from Firestore with dual-loading Express fallback
   const fetchReports = () => {
     if (!selectedCommunity) return () => {};
@@ -568,63 +622,9 @@ export default function App() {
     );
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
-      try {
-        console.log(`[fetchReports] Firestore snapshot fired with ${snapshot.size} reports for "${selectedCommunity}".`);
-        setIsReportsLoading(false);
-        if (snapshot.empty) {
-          setReports([]);
-          return;
-        }
-
-        const reportsList: IssueReport[] = [];
-        
-        // Step 1: Map parent reports immediately so the UI renders the feed instantly!
-        snapshot.docs.forEach(docSnap => {
-          const data = docSnap.data();
-          reportsList.push({
-            id: docSnap.id,
-            ...data,
-            comments: [],
-            updates: []
-          } as IssueReport);
-        });
-        
-        // Sort reportsList in-memory by createdAt descending
-        reportsList.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-        setReports([...reportsList]);
-        
-        // Step 2: Asynchronously fetch comments and updates for each report
-        snapshot.docs.forEach(async (docSnap) => {
-          try {
-            const commentsCol = collection(db, "reports", docSnap.id, "comments");
-            const updatesCol = collection(db, "reports", docSnap.id, "updates");
-            
-            const [commentsSnap, updatesSnap] = await Promise.all([
-              getDocs(commentsCol),
-              getDocs(updatesCol)
-            ]);
-            
-            const comments = commentsSnap.docs.map(c => ({ id: c.id, ...c.data() })) as Comment[];
-            const updates = updatesSnap.docs.map(u => ({ id: u.id, ...u.data() })) as TimelineUpdate[];
-            
-            comments.sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
-            updates.sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
-            
-            setReports(prevReports => 
-              prevReports.map(r => 
-                r.id === docSnap.id 
-                  ? { ...r, comments, updates }
-                  : r
-              )
-            );
-          } catch (subErr) {
-            console.error(`[fetchReports] Error loading subcollections for ${docSnap.id}:`, subErr);
-          }
-        });
-        
-      } catch (err) {
+      processQuerySnapshot(snapshot).catch(err => {
         console.error("[fetchReports] Error in snapshot processing:", err);
-      }
+      });
     }, (error) => {
       console.warn("[fetchReports] Firestore subscription offline or failed. Falling back to API...", error);
       // Ensure Express API fallback gets triggered immediately if subscription errors out
@@ -632,6 +632,22 @@ export default function App() {
     });
     
     return unsubscribe;
+  };
+
+  // Manual one-off feed refresh function that can be awaited
+  const handleRefreshFeed = async () => {
+    if (!selectedCommunity) return;
+    
+    // Proactively query local REST API
+    await fetchReportsFromAPI(selectedCommunity);
+
+    const q = query(
+      collection(db, "reports"),
+      where("community", "==", selectedCommunity)
+    );
+
+    const snapshot = await getDocs(q);
+    await processQuerySnapshot(snapshot);
   };
 
   // Fetch current profile details
@@ -1312,7 +1328,7 @@ export default function App() {
                   isCoordinator={isCoordinatorMode}
                   selectedCommunity={selectedCommunity}
                   reports={reports}
-                  onRefresh={fetchReports}
+                  onRefresh={handleRefreshFeed}
                   onVerify={handleVerify}
                   onComment={handleComment}
                   onAddUpdate={handleAddUpdate}

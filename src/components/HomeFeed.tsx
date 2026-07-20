@@ -58,6 +58,26 @@ export default function HomeFeed({
   const [activeFilter, setActiveFilter] = useState<string>("All");
   const [activeStatus, setActiveStatus] = useState<string>("All");
 
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
+
+  const handleRefresh = async () => {
+    if (isRefreshing) return;
+    setIsRefreshing(true);
+    setRefreshError(null);
+    try {
+      if (onRefresh) {
+        await onRefresh();
+      }
+    } catch (err) {
+      console.error("Refresh failed:", err);
+      setRefreshError("Unable to refresh feed. Please try again.");
+      setTimeout(() => setRefreshError(null), 4000);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
   // Custom Card states
   const [expandedReports, setExpandedReports] = useState<Record<string, boolean>>({});
   const [expandedDescriptions, setExpandedDescriptions] = useState<Record<string, boolean>>({});
@@ -283,12 +303,19 @@ export default function HomeFeed({
           </h2>
           <button
             id="refresh-feed-btn"
-            onClick={onRefresh}
-            className="text-[10px] text-primary font-black hover:text-primary-dark flex items-center gap-1 bg-primary/8 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+            onClick={handleRefresh}
+            disabled={isRefreshing}
+            className="text-[10px] text-primary font-black hover:text-primary-dark flex items-center gap-1 bg-primary/8 px-2.5 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <RotateCcw className="w-3 h-3" /> REFRESH
+            <RotateCcw className={`w-3 h-3 ${isRefreshing ? "animate-spin" : ""}`} /> 
+            {isRefreshing ? "REFRESHING..." : "REFRESH"}
           </button>
         </div>
+        {refreshError && (
+          <div className="text-[10px] text-rose-600 font-bold bg-rose-50 border border-rose-100 rounded-lg py-1 px-3 mt-1 text-center animate-fade-in">
+            {refreshError}
+          </div>
+        )}
 
         {/* Category Filters - Styled Horizontal chips */}
         <div id="category-filter-scroll" className="overflow-x-auto flex gap-1 py-0.5 no-scrollbar -mx-4 px-4">

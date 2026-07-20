@@ -1,3 +1,33 @@
+// Intercept all Google/Firebase API calls and proxy them through the Render backend
+const originalFetch = window.fetch;
+window.fetch = function (input: RequestInfo | URL, init?: RequestInit) {
+  let url = typeof input === "string" 
+    ? input 
+    : (input instanceof URL ? input.href : input.url);
+
+  if (url.includes("identitytoolkit.googleapis.com")) {
+    url = url.replace("https://identitytoolkit.googleapis.com", `${window.location.origin}/api/proxy/auth`);
+    if (input instanceof Request) {
+      return originalFetch(new Request(url, input), init);
+    }
+    input = url;
+  } else if (url.includes("firestore.googleapis.com")) {
+    url = url.replace("https://firestore.googleapis.com", `${window.location.origin}/api/proxy/firestore`);
+    if (input instanceof Request) {
+      return originalFetch(new Request(url, input), init);
+    }
+    input = url;
+  } else if (url.includes("securetoken.googleapis.com")) {
+    url = url.replace("https://securetoken.googleapis.com", `${window.location.origin}/api/proxy/token`);
+    if (input instanceof Request) {
+      return originalFetch(new Request(url, input), init);
+    }
+    input = url;
+  }
+
+  return originalFetch(input, init);
+};
+
 import { initializeApp } from "firebase/app";
 import { initializeFirestore, getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
