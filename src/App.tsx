@@ -25,9 +25,9 @@ import CommunitiesScreen from "./components/CommunitiesScreen";
 import ProfileScreen from "./components/ProfileScreen";
 import AuthScreen from "./components/AuthScreen";
 import CommunityDiscussionSheet from "./components/CommunityDiscussionSheet";
-import NotificationCenter, { CampusNotification } from "./components/NotificationCenter";
+import NotificationCenter from "./components/NotificationCenter";
 import PilotFeedbackModal from "./components/PilotFeedbackModal";
-import { IssueReport, UserProfile, Comment, TimelineUpdate } from "./types";
+import { IssueReport, UserProfile, Comment, TimelineUpdate, CampusNotification } from "./types";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth, db } from "./lib/firebase";
 import { doc, getDoc, getDocs, setDoc, updateDoc, collection, onSnapshot, query, where, addDoc } from "firebase/firestore";
@@ -292,16 +292,16 @@ export default function App() {
     return () => unsubscribe();
   }, []);
 
-  // Load real-time notifications for Campus Admin
+  // Load real-time notifications for logged-in user
   useEffect(() => {
-    if (!currentUser || !isCoordinatorMode) {
+    if (!currentUser?.id) {
       setNotifications([]);
       return;
     }
     
     const q = query(
       collection(db, "notifications"),
-      where("campus", "==", "MRECW")
+      where("userId", "==", currentUser.id)
     );
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
@@ -317,7 +317,7 @@ export default function App() {
     });
     
     return () => unsubscribe();
-  }, [currentUser?.id, isCoordinatorMode]);
+  }, [currentUser?.id]);
 
   // Fetch reports from Express API fallback
   const fetchReportsFromAPI = async (communityName: string) => {
@@ -567,23 +567,28 @@ export default function App() {
               status = 'Verified';
             }
             
-            // Real-time support notification
+            // Real-time support notification for report creator
             try {
-              const notifId = `notif_${Date.now()}`;
-              await setDoc(doc(db, "notifications", notifId), {
-                id: notifId,
-                type: "NEW_SUPPORT",
-                title: "Report Supported",
-                message: `${currentUser.name} supported the report: "${reportData.title}"`,
-                studentName: currentUser.name,
-                category: reportData.category || "defect",
-                campusZone: reportData.campusZone || "Campus",
-                reportId: reportId,
-                createdBy: currentUser.id,
-                campus: "MRECW",
-                isRead: false,
-                createdAt: new Date().toISOString()
-              });
+              const recipientId = reportData.reporterId || (reportData as any).createdBy;
+              if (recipientId && recipientId !== currentUser.id) {
+                const notifId = `notif_${Date.now()}`;
+                await setDoc(doc(db, "notifications", notifId), {
+                  id: notifId,
+                  type: "VERIFICATION",
+                  title: "Community Support Received",
+                  message: `${currentUser.name} supported your issue "${reportData.title}".`,
+                  studentName: currentUser.name,
+                  category: reportData.category || "Issue",
+                  reportId: reportId,
+                  issueId: reportId,
+                  issueTitle: reportData.title,
+                  createdBy: currentUser.id,
+                  userId: recipientId,
+                  campus: selectedCommunity || "MRECW",
+                  isRead: false,
+                  createdAt: new Date().toISOString()
+                });
+              }
             } catch (err) {
               console.warn("Failed to generate support notification:", err);
             }
@@ -669,27 +674,32 @@ export default function App() {
       };
       await addDoc(commentsCol, newComment);
 
-      // Real-time comment notification
+      // Real-time comment notification for report creator
       try {
         const reportRef = doc(db, "reports", reportId);
         const reportSnap = await getDoc(reportRef);
         if (reportSnap.exists()) {
           const reportData = reportSnap.data() as IssueReport;
-          const notifId = `notif_${Date.now()}`;
-          await setDoc(doc(db, "notifications", notifId), {
-            id: notifId,
-            type: "DISCUSSION_ACTIVITY",
-            title: "New Discussion Activity",
-            message: `${currentUser.name} commented on the report: "${reportData.title}"`,
-            studentName: currentUser.name,
-            category: reportData.category || "defect",
-            campusZone: reportData.campusZone || "Campus",
-            reportId: reportId,
-            createdBy: currentUser.id,
-            campus: "MRECW",
-            isRead: false,
-            createdAt: new Date().toISOString()
-          });
+          const recipientId = reportData.reporterId || (reportData as any).createdBy;
+          if (recipientId && recipientId !== currentUser.id) {
+            const notifId = `notif_${Date.now()}`;
+            await setDoc(doc(db, "notifications", notifId), {
+              id: notifId,
+              type: "COMMENT",
+              title: "New Comment Received",
+              message: `${currentUser.name} commented on your report: "${text.slice(0, 60)}"`,
+              studentName: currentUser.name,
+              category: reportData.category || "Issue",
+              reportId: reportId,
+              issueId: reportId,
+              issueTitle: reportData.title,
+              createdBy: currentUser.id,
+              userId: recipientId,
+              campus: selectedCommunity || "MRECW",
+              isRead: false,
+              createdAt: new Date().toISOString()
+            });
+          }
         }
       } catch (err) {
         console.warn("Failed to generate comment notification:", err);
@@ -739,6 +749,38 @@ export default function App() {
         updatedAt: new Date().toISOString()
       });
 
+      // Generate status update notification for the issue creator
+      try {
+        const reportRef = doc(db, "reports", reportId);
+        const reportSnap = await getDoc(reportRef);
+        if (reportSnap.exists()) {
+          const reportData = reportSnap.data() as IssueReport;
+          const recipientId = reportData.reporterId || (reportData as any).createdBy;
+          if (recipientId) {
+            const notifId = `notif_${Date.now()}`;
+            await setDoc(doc(db, "notifications", notifId), {
+              id: notifId,
+              type: "STATUS_UPDATE",
+              title: `Issue Status Moved to "${status}"`,
+              message: `Your report "${reportData.title}" status was updated to "${status}" by ${currentUser.name}.${message ? ` Note: "${message}"` : ""}`,
+              studentName: currentUser.name,
+              category: reportData.category || "Issue",
+              reportId: reportId,
+              issueId: reportId,
+              issueTitle: reportData.title,
+              status: status,
+              createdBy: currentUser.id,
+              userId: recipientId,
+              campus: selectedCommunity || "MRECW",
+              isRead: false,
+              createdAt: new Date().toISOString()
+            });
+          }
+        }
+      } catch (notifErr) {
+        console.warn("Failed to generate status update notification:", notifErr);
+      }
+
       // Trigger background insights and discussion summary refresh
       triggerInsightsRefresh(selectedCommunity);
       fetch(`/api/reports/${reportId}/summarize-discussion`, { method: "POST" }).catch(e => console.error(e));
@@ -774,30 +816,33 @@ export default function App() {
 
       await setDoc(doc(db, "reports", reportId), cleanReport);
 
-      // Automatically generate audit notification document
+      // Automatically generate report submission notification for creator
       try {
         const notifId = `notif_${Date.now()}`;
         const cleanCategory = cleanReport.category || "Issue";
-        const cleanZone = cleanReport.campusZone || "";
-        const notifMessage = `${currentUser.name} reported a ${cleanCategory} issue in ${cleanZone || "Campus Area"}`;
+        const cleanTitle = cleanReport.title || cleanCategory;
 
         await setDoc(doc(db, "notifications", notifId), {
           id: notifId,
-          type: "NEW_REPORT",
-          title: `New ${cleanCategory} reported`,
-          message: notifMessage,
+          type: "STATUS_UPDATE",
+          title: "Issue Reported Successfully",
+          message: `Your report "${cleanTitle}" was submitted and is pending review.`,
           studentName: currentUser.name,
           category: cleanCategory,
-          campusZone: cleanZone || "Campus Area",
+          campusZone: cleanReport.campusZone || "Campus Area",
           reportId: reportId,
+          issueId: reportId,
+          issueTitle: cleanTitle,
+          status: "Reported",
           createdBy: currentUser.id,
-          campus: "MRECW",
+          userId: currentUser.id,
+          campus: selectedCommunity || "MRECW",
           isRead: false,
           createdAt: new Date().toISOString()
         });
-        console.log(`Generated report notification document in Firestore: ${notifId}`);
+        console.log(`Generated report submission notification in Firestore: ${notifId}`);
       } catch (notifErr) {
-        console.error("Failed to create report audit notification document:", notifErr);
+        console.error("Failed to create report submission notification:", notifErr);
       }
       
       // Store duplicate relationship if user bypassed check
@@ -1015,17 +1060,19 @@ export default function App() {
               <span>📍 MRECW</span>
             </div>
 
-            {/* Notification Bell (Coordinator only) */}
-            {isCoordinatorMode && (
+            {/* Universal Notification Bell (All logged-in users) */}
+            {currentUser && (
               <button
                 id="header-notif-btn"
                 onClick={() => setIsNotifOpen(true)}
                 title="Notifications"
-                className="p-1 text-slate-400 hover:text-primary transition-colors bg-slate-50 hover:bg-primary/5 border border-slate-200 rounded-lg relative cursor-pointer"
+                className="p-1.5 text-slate-500 hover:text-emerald-700 transition-colors bg-slate-50 hover:bg-emerald-50 border border-slate-200/80 rounded-xl relative cursor-pointer flex items-center justify-center"
               >
-                <Bell className="w-3.5 h-3.5" />
+                <Bell className="w-4 h-4" />
                 {notifications.filter(n => !n.isRead).length > 0 && (
-                  <span className="absolute -top-1 -right-1 w-2 h-2 bg-rose-500 rounded-full"></span>
+                  <span className="absolute -top-1 -right-1 min-w-4 h-4 bg-rose-500 text-white text-[9px] font-black rounded-full flex items-center justify-center px-1 border-2 border-white shadow-2xs">
+                    {notifications.filter(n => !n.isRead).length > 9 ? "10+" : notifications.filter(n => !n.isRead).length}
+                  </span>
                 )}
               </button>
             )}

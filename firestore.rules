@@ -140,9 +140,13 @@ service cloud.firestore {
       allow update, delete: if isCoordinator();
     }
 
-    // Rules for Campus Audit Notifications
+    // Rules for User & Campus Audit Notifications
     match /notifications/{notificationId} {
-      allow read, update, delete: if isCoordinator();
+      allow read, update, delete: if isAuthenticated() && (
+        isCoordinator() || 
+        resource.data.userId == request.auth.uid || 
+        resource.data.createdBy == request.auth.uid
+      );
       allow create: if isAuthenticated();
     }
 

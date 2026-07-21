@@ -28,17 +28,22 @@ export interface UserProfile {
 
 export interface CampusNotification {
   id: string;
-  type: 'NEW_REPORT' | 'NEW_SUPPORT' | 'DISCUSSION_ACTIVITY' | 'SYSTEM';
+  type: 'STATUS_UPDATE' | 'COMMENT' | 'VERIFICATION' | 'ADMIN_MESSAGE' | 'SYSTEM' | 'ANNOUNCEMENT' | 'NEW_REPORT' | 'NEW_SUPPORT' | 'DISCUSSION_ACTIVITY';
   title: string;
   message: string;
   studentName?: string;
   category?: string;
   campusZone?: string;
   reportId?: string;
+  issueId?: string;
+  issueTitle?: string;
+  status?: string;
   createdBy: string;
+  userId?: string;
   campus: string;
   isRead: boolean;
   createdAt: string;
+  actionUrl?: string;
 }
 
 export interface TimelineUpdate {
