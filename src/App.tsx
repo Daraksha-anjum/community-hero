@@ -499,16 +499,21 @@ export default function App() {
       return;
     }
     
-    const q = query(
-      collection(db, "notifications"),
-      where("userId", "==", currentUser.id)
-    );
+    const q = query(collection(db, "notifications"));
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
-      const list = snapshot.docs.map(docSnap => ({
-        id: docSnap.id,
-        ...docSnap.data()
-      })) as CampusNotification[];
+      const list = snapshot.docs
+        .map(docSnap => ({
+          id: docSnap.id,
+          ...docSnap.data()
+        }) as CampusNotification)
+        .filter(n => 
+          n.userId === currentUser.id || 
+          n.userId === currentUser.email ||
+          n.userId === "ALL" ||
+          (isCoordinatorMode && n.campus === selectedCommunity)
+        );
+
       // Sort newest first
       list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
       setNotifications(list);
@@ -517,7 +522,7 @@ export default function App() {
     });
     
     return () => unsubscribe();
-  }, [currentUser?.id]);
+  }, [currentUser?.id, currentUser?.email, isCoordinatorMode, selectedCommunity]);
 
   // Fetch reports from Express API fallback
   const fetchReportsFromAPI = async (communityName: string) => {
