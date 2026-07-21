@@ -501,13 +501,6 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "SIGN IN"}
               </button>
 
-              <div className="p-4 bg-slate-100/70 rounded-2xl border border-slate-200/50 mt-5">
-                <p className="text-[10px] text-slate-500 font-mono font-medium leading-relaxed">
-                  💡 <strong>Demo Credentials:</strong><br />
-                  • Member: <code className="bg-slate-200/80 px-1.5 py-0.5 rounded font-bold text-slate-700">citizen@jansetu.org</code> / <code className="bg-slate-200/80 px-1.5 py-0.5 rounded font-bold text-slate-700">citizen</code><br />
-                  • Campus Admin: <code className="bg-slate-200/80 px-1.5 py-0.5 rounded font-bold text-slate-700">coordinator@jansetu.org</code> / <code className="bg-slate-200/80 px-1.5 py-0.5 rounded font-bold text-slate-700">coordinator</code>
-                </p>
-              </div>
             </form>
           )}
 

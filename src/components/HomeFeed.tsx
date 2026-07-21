@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
-import { 
-  CheckCircle2, 
-  MessageSquare, 
-  ThumbsUp, 
-  ChevronDown, 
-  ChevronUp, 
-  Sparkles, 
-  Clock, 
-  Send, 
-  ShieldAlert, 
+import {
+  CheckCircle2,
+  MessageSquare,
+  ThumbsUp,
+  ChevronDown,
+  ChevronUp,
+  Sparkles,
+  Clock,
+  Send,
+  ShieldAlert,
   AlertTriangle,
   User,
   Wrench,
@@ -19,7 +19,9 @@ import {
   Share2,
   MapPin,
   ChevronRight,
-  Shield
+  Shield,
+  MoreVertical,
+  Trash2
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { IssueReport, Comment } from "../types";
@@ -34,7 +36,9 @@ interface HomeFeedProps {
   onComment: (reportId: string, text: string) => void;
   onAddUpdate: (reportId: string, status: string, message: string) => void;
   isLoading?: boolean;
-  onToggleLike: (reportId: string) => void;
+  onSelectReport?: (reportId: string) => void;
+  onDeleteReport?: (reportId: string) => Promise<boolean>;
+  onToggleLike?: (reportId: string) => void;
 }
 
 export default function HomeFeed({
@@ -47,11 +51,33 @@ export default function HomeFeed({
   onComment,
   onAddUpdate,
   isLoading = false,
+  onSelectReport,
+  onDeleteReport,
   onToggleLike
 }: HomeFeedProps) {
   const [activeFilter, setActiveFilter] = useState<string>("All");
   const [activeStatus, setActiveStatus] = useState<string>("All");
-  
+
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [refreshError, setRefreshError] = useState<string | null>(null);
+
+  const handleRefresh = async () => {
+    if (isRefreshing) return;
+    setIsRefreshing(true);
+    setRefreshError(null);
+    try {
+      if (onRefresh) {
+        await onRefresh();
+      }
+    } catch (err) {
+      console.error("Refresh failed:", err);
+      setRefreshError("Unable to refresh feed. Please try again.");
+      setTimeout(() => setRefreshError(null), 4000);
+    } finally {
+      setIsRefreshing(false);
+    }
+  };
+
   // Custom Card states
   const [expandedReports, setExpandedReports] = useState<Record<string, boolean>>({});
   const [expandedDescriptions, setExpandedDescriptions] = useState<Record<string, boolean>>({});
@@ -59,6 +85,17 @@ export default function HomeFeed({
   const [aiSummaries, setAiSummaries] = useState<Record<string, any>>({});
   const [loadingAiSummary, setLoadingAiSummary] = useState<Record<string, boolean>>({});
   const [copiedReportId, setCopiedReportId] = useState<string | null>(null);
+  const [activeMenuReportId, setActiveMenuReportId] = useState<string | null>(null);
+  const handleDeleteCardReport = async (e: React.MouseEvent, reportId: string) => {
+    e.stopPropagation();
+    setActiveMenuReportId(null);
+    const confirmed = window.confirm(
+      "Delete Report?\n\nThis report will be permanently removed from the campus feed.\nThis action cannot be undone."
+    );
+    if (confirmed && onDeleteReport) {
+      await onDeleteReport(reportId);
+    }
+  };
 
 
 
@@ -128,8 +165,13 @@ export default function HomeFeed({
     }
   };
 
+  const handleOpenReport = (reportId: string, e?: React.MouseEvent) => {
+    e?.stopPropagation();
+    onSelectReport?.(reportId);
+  };
+
   const handleToggleLike = (reportId: string) => {
-    onToggleLike(reportId);
+    onToggleLike?.(reportId);
   };
 
   const handleCommentClick = (reportId: string) => {
@@ -150,7 +192,7 @@ export default function HomeFeed({
     if (!text) return;
     onComment(reportId, text);
     setCommentInputs(prev => ({ ...prev, [reportId]: "" }));
-    
+
     // Auto-update summary after 2 seconds to reflect new discussions
     setTimeout(() => {
       handleSummarizeDiscussion(reportId);
@@ -180,7 +222,7 @@ export default function HomeFeed({
     if (!message) return;
 
     onAddUpdate(reportId, status, message);
-    
+
     // Clear form
     setCoordMessage(prev => ({ ...prev, [reportId]: "" }));
     setShowCoordinatorForm(prev => ({ ...prev, [reportId]: false }));
@@ -251,7 +293,7 @@ export default function HomeFeed({
 
   return (
     <div id="home-feed-screen" className="flex flex-col flex-1 h-full bg-slate-50 overflow-y-auto pb-24">
-      
+
       {/* Search and Filters Scroll Container - Ultra Compact Height */}
       <div id="feed-filters-bar" className="bg-white px-4 py-2 border-b border-slate-100 shadow-xs sticky top-0 z-30 flex flex-col gap-2">
         <div className="flex justify-between items-center">
@@ -259,14 +301,21 @@ export default function HomeFeed({
             <span className="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
             Issues Stream ({filteredReports.length})
           </h2>
-          <button 
+          <button
             id="refresh-feed-btn"
-            onClick={onRefresh}
-            className="text-[10px] text-primary font-black hover:text-primary-dark flex items-center gap-1 bg-primary/8 px-2.5 py-1 rounded-lg transition-colors cursor-pointer"
+            onClick={handleRefresh}
+            disabled={isRefreshing}
+            className="text-[10px] text-primary font-black hover:text-primary-dark flex items-center gap-1 bg-primary/8 px-2.5 py-1 rounded-lg transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            <RotateCcw className="w-3 h-3" /> REFRESH
+            <RotateCcw className={`w-3 h-3 ${isRefreshing ? "animate-spin" : ""}`} /> 
+            {isRefreshing ? "REFRESHING..." : "REFRESH"}
           </button>
         </div>
+        {refreshError && (
+          <div className="text-[10px] text-rose-600 font-bold bg-rose-50 border border-rose-100 rounded-lg py-1 px-3 mt-1 text-center animate-fade-in">
+            {refreshError}
+          </div>
+        )}
 
         {/* Category Filters - Styled Horizontal chips */}
         <div id="category-filter-scroll" className="overflow-x-auto flex gap-1 py-0.5 no-scrollbar -mx-4 px-4">
@@ -275,11 +324,10 @@ export default function HomeFeed({
               id={`filter-cat-${cat.replace(/\s+/g, "-")}`}
               key={cat}
               onClick={() => setActiveFilter(cat)}
-              className={`text-[10px] font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap border transition-all cursor-pointer font-display ${
-                activeFilter === cat
-                  ? "bg-primary border-primary text-white shadow-xs"
-                  : "bg-slate-100 border-slate-100 text-slate-600 hover:bg-slate-200/50"
-              }`}
+              className={`text-[10px] font-bold px-3.5 py-1.5 rounded-full whitespace-nowrap border transition-all cursor-pointer font-display ${activeFilter === cat
+                ? "bg-primary border-primary text-white shadow-xs"
+                : "bg-slate-100 border-slate-100 text-slate-600 hover:bg-slate-200/50"
+                }`}
             >
               {cat}
             </button>
@@ -295,11 +343,10 @@ export default function HomeFeed({
                 id={`filter-status-${st}`}
                 key={st}
                 onClick={() => setActiveStatus(st)}
-                className={`text-[10px] font-bold px-3 py-1 rounded-lg border transition-all cursor-pointer font-display ${
-                  activeStatus === st
-                    ? "bg-primary border-primary text-white shadow-xs"
-                    : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"
-                }`}
+                className={`text-[10px] font-bold px-3 py-1 rounded-lg border transition-all cursor-pointer font-display ${activeStatus === st
+                  ? "bg-primary border-primary text-white shadow-xs"
+                  : "bg-white border-slate-200 text-slate-500 hover:bg-slate-50"
+                  }`}
               >
                 {st}
               </button>
@@ -321,37 +368,37 @@ export default function HomeFeed({
             const isExpanded = expandedReports[report.id];
             const isDescExpanded = expandedDescriptions[report.id];
             const needsTruncation = report.description.length > 140;
-            const displayedDescription = needsTruncation && !isDescExpanded 
-              ? `${report.description.slice(0, 140)}...` 
+            const displayedDescription = needsTruncation && !isDescExpanded
+              ? `${report.description.slice(0, 140)}...`
               : report.description;
 
             const likedBy = report.likedBy || [];
             const isLiked = likedBy.includes(currentUserId);
             const likesCount = likedBy.length;
-            
+
             return (
-              <div 
+              <div
                 id={`report-card-${report.id}`}
-                key={report.id} 
-                className="bg-white rounded-2xl md:rounded-3xl border border-slate-100 overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.04)] hover:border-slate-200/50 transition-all duration-300 flex flex-col"
+                key={report.id}
+                onClick={(e) => handleOpenReport(report.id, e)}
+                className="bg-white rounded-2xl md:rounded-3xl border border-slate-100 overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.04)] hover:border-slate-200/50 transition-all duration-300 flex flex-col cursor-pointer"
               >
                 {/* 1. Reporter Information Header */}
                 <div className="p-4 pb-3 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <img 
-                      src={report.reporterAvatar || `https://api.dicebear.com/7.x/pixel-art/svg?seed=${report.reporterName}`} 
-                      alt={report.reporterName} 
+                    <img
+                      src={report.reporterAvatar || `https://api.dicebear.com/7.x/pixel-art/svg?seed=${report.reporterName}`}
+                      alt={report.reporterName}
                       className="w-10 h-10 rounded-full object-cover border border-slate-100 shadow-3xs"
                       referrerPolicy="no-referrer"
                     />
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-slate-900 leading-tight">{report.reporterName}</span>
-                        <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wide border ${
-                          report.reporterId === "user_coord" 
-                            ? "bg-blue-50/50 text-blue-600 border-blue-100" 
-                            : "bg-slate-100 text-slate-500 border-slate-200/50"
-                        }`}>
+                        <span className={`text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wide border ${report.reporterId === "user_coord"
+                          ? "bg-blue-50/50 text-blue-600 border-blue-100"
+                          : "bg-slate-100 text-slate-500 border-slate-200/50"
+                          }`}>
                           {report.reporterId === "user_coord" ? "Campus Admin" : "Member"}
                         </span>
                       </div>
@@ -369,10 +416,37 @@ export default function HomeFeed({
                     </div>
                   </div>
 
-                  {/* Status Badge */}
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-3xs border ${getStatusStyle(report.status)}`}>
-                    {report.status}
-                  </span>
+                  {/* Status Badge & Owner Menu */}
+                  <div className="flex items-center gap-1.5">
+                    <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-3xs border ${getStatusStyle(report.status)}`}>
+                      {report.status}
+                    </span>
+                    {(report.reporterId === currentUserId || isCoordinator) && (
+                      <div className="relative">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveMenuReportId(activeMenuReportId === report.id ? null : report.id);
+                          }}
+                          className="p-1 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer"
+                          title="More options"
+                        >
+                          <MoreVertical className="w-4 h-4" />
+                        </button>
+                        {activeMenuReportId === report.id && (
+                          <div className="absolute right-0 top-8 w-36 bg-white border border-slate-200 rounded-xl shadow-lg z-50 py-1 font-sans">
+                            <button
+                              onClick={(e) => handleDeleteCardReport(e, report.id)}
+                              className="w-full text-left px-3 py-2 text-xs font-bold text-rose-600 hover:bg-rose-50 flex items-center gap-2 transition-colors cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5 text-rose-600" />
+                              <span>{report.reporterId === currentUserId ? "Delete Report" : "Delete as Admin"}</span>
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* 2. Issue Title & Short Description */}
@@ -412,16 +486,16 @@ export default function HomeFeed({
                     <div className="px-4 pb-3">
                       <div className="relative aspect-[16/9] bg-slate-100 rounded-2xl overflow-hidden border border-slate-100/70 group">
                         {isVideo ? (
-                          <video 
-                            src={reportImage} 
-                            controls 
+                          <video
+                            src={reportImage}
+                            controls
                             className="w-full h-full object-cover"
                             referrerPolicy="no-referrer"
                           />
                         ) : (
-                          <img 
-                            src={reportImage} 
-                            alt="Civic Issue Visual" 
+                          <img
+                            src={reportImage}
+                            alt="Civic Issue Visual"
                             className="w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-500"
                             referrerPolicy="no-referrer"
                             onError={(e) => {
@@ -480,8 +554,11 @@ export default function HomeFeed({
                     </span>
                   </div>
 
-                  <button 
-                    onClick={() => handleCommentClick(report.id)}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleCommentClick(report.id);
+                    }}
                     className="font-bold text-slate-500 hover:text-emerald-600 hover:underline transition-colors cursor-pointer"
                   >
                     {report.comments.length} comments
@@ -495,11 +572,11 @@ export default function HomeFeed({
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono">JanSetu AI layer & Updates</span>
                   </div>
                   <button
-                    onClick={() => toggleReportExpand(report.id)}
+                    onClick={(e) => handleOpenReport(report.id, e)}
                     className="text-[11px] text-emerald-700 font-bold flex items-center gap-1 hover:text-emerald-850 hover:bg-emerald-100/60 transition-all duration-200 cursor-pointer bg-emerald-50/80 px-3 py-1.5 rounded-xl border border-emerald-100/40 shadow-3xs"
                   >
-                    <span>{isExpanded ? "Hide Details" : "View Details"}</span>
-                    <ChevronRight className={`w-3.5 h-3.5 transition-transform duration-250 ${isExpanded ? "rotate-90" : ""}`} />
+                    <span>View Details</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
@@ -569,9 +646,8 @@ export default function HomeFeed({
                         <div className="grid grid-cols-2 gap-2 text.xs">
                           <div className="bg-white p-3 rounded-xl border border-slate-100">
                             <span className="text-slate-400 block font-bold text-[8px] tracking-wider uppercase">AI Risk Assessment</span>
-                            <span className={`font-extrabold block mt-0.5 uppercase ${
-                              report.riskLevel === "Critical" || report.riskLevel === "High" ? "text-rose-600" : "text-amber-600"
-                            }`}>{report.riskLevel || report.priority || "High"}</span>
+                            <span className={`font-extrabold block mt-0.5 uppercase ${report.riskLevel === "Critical" || report.riskLevel === "High" ? "text-rose-600" : "text-amber-600"
+                              }`}>{report.riskLevel || report.priority || "High"}</span>
                           </div>
                           <div className="bg-white p-3 rounded-xl border border-slate-100">
                             <span className="text-slate-400 block font-bold text-[8px] tracking-wider uppercase">If Left Unattended</span>
@@ -609,7 +685,7 @@ export default function HomeFeed({
                         <div className="font-extrabold text-slate-700 mb-3 flex items-center gap-1.5 uppercase text-[9px] tracking-wider">
                           <Clock className="w-3.5 h-3.5 text-emerald-600" /> Transparency Update Log
                         </div>
-                        
+
                         {report.updates.length === 0 ? (
                           <p className="text-slate-400 text-center italic py-2">No timeline updates recorded yet.</p>
                         ) : (
@@ -617,10 +693,9 @@ export default function HomeFeed({
                             {report.updates.map((upd, idx) => (
                               <div key={idx} className="relative">
                                 {/* Dot indicator */}
-                                <span className={`absolute -left-[22px] top-0.5 w-3.5 h-3.5 rounded-full border-2 border-white shadow-xs flex items-center justify-center ${
-                                  upd.status === "Resolved" ? "bg-emerald-500" :
+                                <span className={`absolute -left-[22px] top-0.5 w-3.5 h-3.5 rounded-full border-2 border-white shadow-xs flex items-center justify-center ${upd.status === "Resolved" ? "bg-emerald-500" :
                                   upd.status === "In Progress" ? "bg-amber-500" : "bg-sky-500"
-                                }`} />
+                                  }`} />
                                 <div className="flex items-center justify-between gap-2">
                                   <span className="font-extrabold text-slate-700 bg-slate-50 border border-slate-150 px-2 py-0.5 rounded-md text-[9px]">
                                     {upd.status}
@@ -647,27 +722,25 @@ export default function HomeFeed({
                             </div>
                             <span className="text-xs text-blue-600 font-extrabold">{showCoordinatorForm[report.id] ? "Hide Form" : "Open Form"}</span>
                           </div>
-                          
+
                           {showCoordinatorForm[report.id] && (
                             <div className="flex flex-col gap-3 mt-1">
                               <div className="flex gap-2">
-                                <button 
+                                <button
                                   onClick={() => setCoordStatus(prev => ({ ...prev, [report.id]: "In Progress" }))}
-                                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                                    (coordStatus[report.id] || "In Progress") === "In Progress"
-                                      ? "bg-amber-500 border-amber-500 text-white shadow-xs"
-                                      : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-                                  }`}
+                                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${(coordStatus[report.id] || "In Progress") === "In Progress"
+                                    ? "bg-amber-500 border-amber-500 text-white shadow-xs"
+                                    : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                                    }`}
                                 >
                                   In Progress
                                 </button>
-                                <button 
+                                <button
                                   onClick={() => setCoordStatus(prev => ({ ...prev, [report.id]: "Resolved" }))}
-                                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                                    coordStatus[report.id] === "Resolved"
-                                      ? "bg-emerald-600 border-emerald-600 text-white shadow-xs"
-                                      : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-                                  }`}
+                                  className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold border transition-all cursor-pointer ${coordStatus[report.id] === "Resolved"
+                                    ? "bg-emerald-600 border-emerald-600 text-white shadow-xs"
+                                    : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                                    }`}
                                 >
                                   Mark Resolved
                                 </button>
@@ -736,11 +809,10 @@ export default function HomeFeed({
                               <div className="flex flex-col gap-2.5">
                                 <div className="flex flex-col gap-0.5">
                                   <span className="text-[8px] font-black text-slate-400 uppercase tracking-widest">Sentiment</span>
-                                  <span className={`inline-flex items-center font-bold text-xs ${
-                                    aiSummaries[report.id].sentiment?.toLowerCase().includes("urgent") ? "text-amber-700" :
+                                  <span className={`inline-flex items-center font-bold text-xs ${aiSummaries[report.id].sentiment?.toLowerCase().includes("urgent") ? "text-amber-700" :
                                     aiSummaries[report.id].sentiment?.toLowerCase().includes("negative") ? "text-rose-700" :
-                                    "text-emerald-700"
-                                  }`}>
+                                      "text-emerald-700"
+                                    }`}>
                                     {aiSummaries[report.id].sentiment || "Neutral"}
                                   </span>
                                 </div>
@@ -770,16 +842,16 @@ export default function HomeFeed({
                       {/* Member Discussion stream */}
                       <div className="bg-slate-50/50 p-5 flex flex-col gap-4">
                         <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest block">Member Discussion ({report.comments.length})</span>
-                        
+
                         <div className="flex flex-col gap-3 max-h-60 overflow-y-auto pr-1">
                           {report.comments.length === 0 ? (
                             <p className="text-center text-slate-400 italic py-4 text-[11px]">No comments posted yet. Start the coordination!</p>
                           ) : (
                             report.comments.map((comment) => (
                               <div key={comment.id} className="flex gap-2.5 items-start">
-                                <img 
-                                  src={comment.userAvatar || `https://api.dicebear.com/7.x/pixel-art/svg?seed=${comment.userName}`} 
-                                  alt={comment.userName} 
+                                <img
+                                  src={comment.userAvatar || `https://api.dicebear.com/7.x/pixel-art/svg?seed=${comment.userName}`}
+                                  alt={comment.userName}
                                   className="w-7 h-7 rounded-full object-cover shrink-0 mt-0.5"
                                 />
                                 <div className="bg-white p-2.5 rounded-2xl border border-slate-100 shadow-3xs flex-1 text-xs">
@@ -823,20 +895,19 @@ export default function HomeFeed({
                         <button
                           onClick={() => onVerify(report.id, "resolve")}
                           disabled={report.status === "Resolved" || report.resolvedBy.includes(currentUserId)}
-                          className={`flex-1 py-2 rounded-xl flex items-center justify-center gap-1.5 font-bold transition-all cursor-pointer ${
-                            report.status === "Resolved"
-                              ? "text-emerald-700 bg-emerald-50 cursor-not-allowed"
-                              : report.resolvedBy.includes(currentUserId)
-                                ? "text-slate-400 bg-slate-50 cursor-not-allowed"
-                                : "text-slate-600 hover:text-slate-800 hover:bg-slate-100/50 active:scale-95"
-                          }`}
+                          className={`flex-1 py-2 rounded-xl flex items-center justify-center gap-1.5 font-bold transition-all cursor-pointer ${report.status === "Resolved"
+                            ? "text-emerald-700 bg-emerald-50 cursor-not-allowed"
+                            : report.resolvedBy.includes(currentUserId)
+                              ? "text-slate-400 bg-slate-50 cursor-not-allowed"
+                              : "text-slate-600 hover:text-slate-800 hover:bg-slate-100/50 active:scale-95"
+                            }`}
                         >
                           <CheckCircle2 className={`w-4 h-4 ${report.status === "Resolved" ? "text-emerald-600" : ""}`} />
                           <span>
-                            {report.status === "Resolved" 
-                              ? "Resolved" 
-                              : report.resolvedBy.includes(currentUserId) 
-                                ? "Marked Resolved ✓" 
+                            {report.status === "Resolved"
+                              ? "Resolved"
+                              : report.resolvedBy.includes(currentUserId)
+                                ? "Marked Resolved ✓"
                                 : "Mark Solved"
                             }
                           </span>
@@ -852,9 +923,8 @@ export default function HomeFeed({
                   <button
                     id={`like-btn-${report.id}`}
                     onClick={() => handleToggleLike(report.id)}
-                    className={`py-3.5 flex flex-col items-center justify-center gap-1 hover:bg-slate-50 transition-colors cursor-pointer ${
-                      isLiked ? "text-rose-600 font-bold" : "text-slate-500 hover:text-slate-700"
-                    }`}
+                    className={`py-3.5 flex flex-col items-center justify-center gap-1 hover:bg-slate-50 transition-colors cursor-pointer ${isLiked ? "text-rose-600 font-bold" : "text-slate-500 hover:text-slate-700"
+                      }`}
                   >
                     <ThumbsUp className={`w-4 h-4 transition-transform duration-200 active:scale-125 ${isLiked ? "fill-rose-500 text-rose-600" : ""}`} />
                     <span className="text-[10px] uppercase tracking-wider font-extrabold">Like</span>
@@ -865,11 +935,10 @@ export default function HomeFeed({
                     id={`verify-btn-${report.id}`}
                     onClick={() => onVerify(report.id, "confirm")}
                     disabled={report.confirmedBy.includes(currentUserId)}
-                    className={`py-3.5 flex flex-col items-center justify-center gap-1 hover:bg-slate-50 transition-colors cursor-pointer ${
-                      report.confirmedBy.includes(currentUserId)
-                        ? "text-emerald-600 font-bold bg-emerald-50/10 cursor-not-allowed"
-                        : "text-slate-500 hover:text-slate-700"
-                    }`}
+                    className={`py-3.5 flex flex-col items-center justify-center gap-1 hover:bg-slate-50 transition-colors cursor-pointer ${report.confirmedBy.includes(currentUserId)
+                      ? "text-emerald-600 font-bold bg-emerald-50/10 cursor-not-allowed"
+                      : "text-slate-500 hover:text-slate-700"
+                      }`}
                   >
                     <CheckCircle2 className={`w-4 h-4 transition-transform duration-200 active:scale-125 ${report.confirmedBy.includes(currentUserId) ? "fill-emerald-500 text-emerald-600" : ""}`} />
                     <span className="text-[10px] uppercase tracking-wider font-extrabold">

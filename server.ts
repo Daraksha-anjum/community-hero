@@ -60,6 +60,77 @@ function getFirestoreDb() {
 const app = express();
 const PORT = 3000;
 
+// Firebase Proxy Middleware for restricted networks (college Wi-Fi)
+app.all("/api/proxy/:service/*", async (req, res) => {
+  const service = req.params.service;
+  const targetPath = req.params[0] || "";
+  
+  let targetHost = "";
+  if (service === "auth") {
+    targetHost = "identitytoolkit.googleapis.com";
+  } else if (service === "firestore") {
+    targetHost = "firestore.googleapis.com";
+  } else if (service === "token") {
+    targetHost = "securetoken.googleapis.com";
+  } else {
+    return res.status(400).json({ error: "Invalid proxy service" });
+  }
+
+  const queryIndex = req.url.indexOf("?");
+  const queryString = queryIndex !== -1 ? req.url.slice(queryIndex) : "";
+  const targetUrl = `https://${targetHost}/${targetPath}${queryString}`;
+
+  try {
+    const headers: Record<string, string> = {};
+    for (const [key, value] of Object.entries(req.headers)) {
+      if (typeof value === "string") {
+        const lowerKey = key.toLowerCase();
+        if (
+          lowerKey !== "host" && 
+          lowerKey !== "content-length" && 
+          lowerKey !== "transfer-encoding" && 
+          lowerKey !== "connection"
+        ) {
+          headers[key] = value;
+        }
+      }
+    }
+    headers["host"] = targetHost;
+
+    const fetchOptions: any = {
+      method: req.method,
+      headers: headers,
+    };
+
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      fetchOptions.body = req;
+      fetchOptions.duplex = "half";
+    }
+
+    console.log(`[Firebase Proxy] Forwarding ${req.method} to ${targetUrl}`);
+    const response = await (globalThis as any).fetch(targetUrl, fetchOptions);
+    
+    res.status(response.status);
+    
+    response.headers.forEach((value: string, key: string) => {
+      const lowerKey = key.toLowerCase();
+      if (
+        lowerKey !== "content-encoding" && 
+        lowerKey !== "content-length" && 
+        lowerKey !== "transfer-encoding"
+      ) {
+        res.setHeader(key, value);
+      }
+    });
+
+    const buffer = Buffer.from(await response.arrayBuffer());
+    res.send(buffer);
+  } catch (err: any) {
+    console.error(`[Firebase Proxy] Error forwarding to ${targetUrl}:`, err);
+    res.status(500).json({ error: "Proxy forwarding failed", details: err.message });
+  }
+});
+
 // Initialize Google GenAI if key is present
 const hasApiKey = process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== "MY_GEMINI_API_KEY" && process.env.GEMINI_API_KEY.trim() !== "";
 let ai: GoogleGenAI | null = null;
@@ -972,6 +1043,26 @@ app.post("/api/reports/:id/escalate", async (req, res) => {
     res.json(updatedReport);
   } catch (err) {
     console.error("Error escalating report:", err);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// Delete Report
+app.delete("/api/reports/:id", async (req, res) => {
+  const reportId = req.params.id;
+  const db = getFirestoreDb();
+  if (!db) return res.status(500).json({ error: "Database not initialized" });
+
+  try {
+    const reportRef = firestoreDoc(db, "reports", reportId);
+    const reportSnap = await firestoreGetDoc(reportRef);
+
+    if (reportSnap.exists()) {
+      await firestoreDeleteDoc(reportRef);
+    }
+    res.json({ status: "success", message: "Report deleted successfully" });
+  } catch (err) {
+    console.error("Error deleting report:", err);
     res.status(500).json({ error: "Internal server error" });
   }
 });
