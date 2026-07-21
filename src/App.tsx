@@ -31,7 +31,7 @@ import IssueDetails from "./components/IssueDetails";
 import { IssueReport, UserProfile, Comment, TimelineUpdate, CampusNotification } from "./types";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth, db } from "./lib/firebase";
-import { doc, getDoc, getDocs, setDoc, updateDoc, collection, onSnapshot, query, where, addDoc, deleteDoc } from "firebase/firestore";
+import { doc, getDoc, getDocs, setDoc, updateDoc, collection, onSnapshot, query, where, addDoc, deleteDoc, limit } from "firebase/firestore";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>("feed");
@@ -492,39 +492,56 @@ export default function App() {
     return () => unsubscribe();
   }, []);
 
-  // Load real-time notifications for logged-in user
+  // Load real-time notifications strictly for the current logged-in user (userId == currentUser.id)
   useEffect(() => {
     if (!currentUser?.id) {
       setNotifications([]);
       return;
     }
     
-    const q = query(collection(db, "notifications"));
+    const q = query(
+      collection(db, "notifications"),
+      where("userId", "==", currentUser.id),
+      limit(30)
+    );
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
-      const list = snapshot.docs
-        .map(docSnap => ({
-          id: docSnap.id,
-          ...docSnap.data()
-        }) as CampusNotification)
-        .filter(n => 
-          n.userId === currentUser.id || 
-          n.userId === currentUser.email ||
-          n.userId === "ALL" ||
-          (isCoordinatorMode && n.campus === selectedCommunity)
-        );
+      const rawList = snapshot.docs.map(docSnap => ({
+        id: docSnap.id,
+        ...docSnap.data()
+      })) as CampusNotification[];
+
+      // Deduplicate notifications by (reportId + status) to guarantee zero duplicate notifications
+      const seenKeys = new Set<string>();
+      const list: CampusNotification[] = [];
+
+      for (const n of rawList) {
+        const targetReportId = n.reportId || n.issueId;
+        const dedupKey = targetReportId && n.status
+          ? `${targetReportId}_status_${n.status.toLowerCase()}`
+          : n.id;
+
+        if (!seenKeys.has(dedupKey)) {
+          seenKeys.add(dedupKey);
+          list.push(n);
+        } else {
+          // Asynchronously purge redundant duplicate notification document from Firestore
+          console.log(`[Notification Audit] Purging redundant duplicate notification document ${n.id} for key ${dedupKey}`);
+          deleteDoc(doc(db, "notifications", n.id)).catch(e => console.warn("Failed to purge duplicate notification:", e));
+        }
+      }
 
       // Sort newest first
       list.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
       setNotifications(list);
     }, (err) => {
-      console.warn("Failed to listen to notifications:", err);
+      console.warn("Failed to listen to user notifications:", err);
     });
     
     return () => unsubscribe();
-  }, [currentUser?.id, currentUser?.email, isCoordinatorMode, selectedCommunity]);
+  }, [currentUser?.id]);
 
-  // Self-healing backfill: retroactively generate notifications for past admin approvals & updates on user's reports
+  // Self-healing backfill: retroactively generate single notifications for past status transitions on user's reports
   useEffect(() => {
     if (!currentUser?.id || reports.length === 0) return;
 
@@ -536,67 +553,46 @@ export default function App() {
       );
 
       for (const rep of userReports) {
-        // 1. If status is updated beyond Reported (e.g. In Progress, Verified, Resolved, Under Review)
         if (rep.status && rep.status !== "Reported") {
-          const notifId = `notif_backfill_${rep.id}_${rep.status}`;
+          const cleanStatusTag = rep.status.replace(/\s+/g, '_').toLowerCase();
+          const notifId = `notif_${rep.id}_status_${cleanStatusTag}`;
           const existingNotif = notifications.find(n => n.id === notifId || (n.reportId === rep.id && n.status === rep.status));
           
           if (!existingNotif) {
             try {
+              let title = "Issue Status Updated";
+              let notifMsg = `Your report "${rep.title}" status is now "${rep.status}".`;
+
+              if (rep.status === "Under Review") {
+                title = "Issue Under Review";
+                notifMsg = `Your report "${rep.title}" is now Under Review.`;
+              } else if (rep.status === "In Progress") {
+                title = "Issue In Progress";
+                notifMsg = `Your report "${rep.title}" is now In Progress.`;
+              } else if (rep.status === "Resolved") {
+                title = "Issue Resolved";
+                notifMsg = `Great news! Your report "${rep.title}" has been resolved.`;
+              } else if (rep.status === "Reopened") {
+                title = "Issue Reopened";
+                notifMsg = `Your report "${rep.title}" has been reopened.`;
+              }
+
               await setDoc(doc(db, "notifications", notifId), {
                 id: notifId,
-                type: "STATUS_UPDATE",
-                title: `Issue Status Moved to "${rep.status}"`,
-                message: `Your report "${rep.title}" status was updated to "${rep.status}".`,
-                studentName: currentUser.name,
-                category: rep.category || "Issue",
-                reportId: rep.id,
-                issueId: rep.id,
-                issueTitle: rep.title,
-                status: rep.status,
-                createdBy: currentUser.id,
                 userId: currentUser.id,
-                campus: selectedCommunity || "MRECW",
+                issueId: rep.id,
+                reportId: rep.id,
+                title: title,
+                message: notifMsg,
+                type: "STATUS_UPDATE",
+                status: rep.status,
                 isRead: false,
-                createdAt: rep.updatedAt || rep.createdAt || new Date().toISOString()
+                createdAt: rep.updatedAt || rep.createdAt || new Date().toISOString(),
+                actionUrl: `/issues/${rep.id}`
               });
-              console.log(`[Backfill] Generated retrofitted notification for report ${rep.id} status ${rep.status}`);
+              console.log(`[Backfill] Generated retrofitted status notification for report ${rep.id} status ${rep.status}`);
             } catch (err) {
-              console.warn("Failed to backfill notification:", err);
-            }
-          }
-        }
-
-        // 2. Backfill for any subcollection timeline updates by coordinators/authorities
-        if (rep.updates && rep.updates.length > 0) {
-          for (const upd of rep.updates) {
-            if (upd.actorRole === "Coordinator" || upd.actorRole === "Authority") {
-              const notifId = `notif_backfill_${rep.id}_${upd.id}`;
-              const existingNotif = notifications.find(n => n.id === notifId);
-              if (!existingNotif) {
-                try {
-                  await setDoc(doc(db, "notifications", notifId), {
-                    id: notifId,
-                    type: "STATUS_UPDATE",
-                    title: `Official Update on "${rep.title}"`,
-                    message: `${upd.actorName} (${upd.actorRole}): "${upd.message}"`,
-                    studentName: currentUser.name,
-                    category: rep.category || "Issue",
-                    reportId: rep.id,
-                    issueId: rep.id,
-                    issueTitle: rep.title,
-                    status: upd.status || rep.status,
-                    createdBy: currentUser.id,
-                    userId: currentUser.id,
-                    campus: selectedCommunity || "MRECW",
-                    isRead: false,
-                    createdAt: upd.timestamp || new Date().toISOString()
-                  });
-                  console.log(`[Backfill] Generated retrofitted notification for report ${rep.id} update ${upd.id}`);
-                } catch (err) {
-                  console.warn("Failed to backfill update notification:", err);
-                }
-              }
+              console.warn("Failed to backfill status notification:", err);
             }
           }
         }
@@ -870,31 +866,6 @@ export default function App() {
               status = 'Verified';
             }
             
-            // Real-time support notification for report creator
-            try {
-              const recipientId = reportData.reporterId || (reportData as any).createdBy;
-              if (recipientId && recipientId !== currentUser.id) {
-                const notifId = `notif_${Date.now()}`;
-                await setDoc(doc(db, "notifications", notifId), {
-                  id: notifId,
-                  type: "VERIFICATION",
-                  title: "Community Support Received",
-                  message: `${currentUser.name} supported your issue "${reportData.title}".`,
-                  studentName: currentUser.name,
-                  category: reportData.category || "Issue",
-                  reportId: reportId,
-                  issueId: reportId,
-                  issueTitle: reportData.title,
-                  createdBy: currentUser.id,
-                  userId: recipientId,
-                  campus: selectedCommunity || "MRECW",
-                  isRead: false,
-                  createdAt: new Date().toISOString()
-                });
-              }
-            } catch (err) {
-              console.warn("Failed to generate support notification:", err);
-            }
           }
         } else if (type === 'resolve') {
           if (!resolvedBy.includes(currentUser.id)) {
@@ -989,37 +960,6 @@ export default function App() {
       };
       await addDoc(commentsCol, newComment);
 
-      // Real-time comment notification for report creator
-      try {
-        const reportRef = doc(db, "reports", reportId);
-        const reportSnap = await getDoc(reportRef);
-        if (reportSnap.exists()) {
-          const reportData = reportSnap.data() as IssueReport;
-          const recipientId = reportData.reporterId || (reportData as any).createdBy;
-          if (recipientId && recipientId !== currentUser.id) {
-            const notifId = `notif_${Date.now()}`;
-            await setDoc(doc(db, "notifications", notifId), {
-              id: notifId,
-              type: "COMMENT",
-              title: "New Comment Received",
-              message: `${currentUser.name} commented on your report: "${text.slice(0, 60)}"`,
-              studentName: currentUser.name,
-              category: reportData.category || "Issue",
-              reportId: reportId,
-              issueId: reportId,
-              issueTitle: reportData.title,
-              createdBy: currentUser.id,
-              userId: recipientId,
-              campus: selectedCommunity || "MRECW",
-              isRead: false,
-              createdAt: new Date().toISOString()
-            });
-          }
-        }
-      } catch (err) {
-        console.warn("Failed to generate comment notification:", err);
-      }
-      
       // Update user statistics & reputation
       const userRef = doc(db, "users", currentUser.id);
       const userSnap = await getDoc(userRef);
@@ -1048,6 +988,13 @@ export default function App() {
       return;
     }
     try {
+      const reportRef = doc(db, "reports", reportId);
+      const reportSnap = await getDoc(reportRef);
+      if (!reportSnap.exists()) return;
+
+      const reportData = reportSnap.data() as IssueReport;
+      const previousStatus = reportData.status;
+
       const updatesCol = collection(db, "reports", reportId, "updates");
       const newUpdate = {
         status,
@@ -1059,41 +1006,62 @@ export default function App() {
       await addDoc(updatesCol, newUpdate);
       
       // Update primary report status
-      await updateDoc(doc(db, "reports", reportId), {
+      await updateDoc(reportRef, {
         status,
         updatedAt: new Date().toISOString()
       });
 
-      // Generate status update notification for the issue creator
-      try {
-        const reportRef = doc(db, "reports", reportId);
-        const reportSnap = await getDoc(reportRef);
-        if (reportSnap.exists()) {
-          const reportData = reportSnap.data() as IssueReport;
+      // ONLY generate notification if status actually changed to a new state!
+      if (previousStatus !== status) {
+        try {
           const recipientId = reportData.reporterId || (reportData as any).createdBy;
           if (recipientId) {
-            const notifId = `notif_${Date.now()}`;
-            await setDoc(doc(db, "notifications", notifId), {
-              id: notifId,
-              type: "STATUS_UPDATE",
-              title: `Issue Status Moved to "${status}"`,
-              message: `Your report "${reportData.title}" status was updated to "${status}" by ${currentUser.name}.${message ? ` Note: "${message}"` : ""}`,
-              studentName: currentUser.name,
-              category: reportData.category || "Issue",
-              reportId: reportId,
-              issueId: reportId,
-              issueTitle: reportData.title,
-              status: status,
-              createdBy: currentUser.id,
-              userId: recipientId,
-              campus: selectedCommunity || "MRECW",
-              isRead: false,
-              createdAt: new Date().toISOString()
-            });
+            const cleanStatusTag = status.replace(/\s+/g, '_').toLowerCase();
+            const notifId = `notif_${reportId}_status_${cleanStatusTag}`;
+            
+            // Deduplication check: verify this status transition hasn't already generated a notification
+            const existingNotifDoc = await getDoc(doc(db, "notifications", notifId));
+            if (!existingNotifDoc.exists()) {
+              let title = "Issue Status Updated";
+              let notifMsg = `Your report "${reportData.title}" status is now "${status}".`;
+
+              if (status === "Under Review") {
+                title = "Issue Under Review";
+                notifMsg = `Your report "${reportData.title}" is now Under Review.`;
+              } else if (status === "In Progress") {
+                title = "Issue In Progress";
+                notifMsg = `Your report "${reportData.title}" is now In Progress.`;
+              } else if (status === "Resolved") {
+                title = "Issue Resolved";
+                notifMsg = `Great news! Your report "${reportData.title}" has been resolved.`;
+              } else if (status === "Reopened") {
+                title = "Issue Reopened";
+                notifMsg = `Your report "${reportData.title}" has been reopened.`;
+              }
+
+              await setDoc(doc(db, "notifications", notifId), {
+                id: notifId,
+                userId: recipientId,
+                issueId: reportId,
+                reportId: reportId,
+                title: title,
+                message: notifMsg,
+                type: "STATUS_UPDATE",
+                status: status,
+                isRead: false,
+                createdAt: new Date().toISOString(),
+                actionUrl: `/issues/${reportId}`
+              });
+              console.log(`[Notification Audit] Inserting single status notification: ${notifId} for user ${recipientId}`);
+            } else {
+              console.log(`[Notification Audit] Notification ${notifId} already exists, skipping duplicate creation.`);
+            }
           }
+        } catch (notifErr) {
+          console.warn("Failed to generate status update notification:", notifErr);
         }
-      } catch (notifErr) {
-        console.warn("Failed to generate status update notification:", notifErr);
+      } else {
+        console.log(`[handleAddUpdate] Status unchanged (${previousStatus} === ${status}), no notification created.`);
       }
 
       // Trigger background insights and discussion summary refresh
@@ -1131,31 +1099,26 @@ export default function App() {
 
       await setDoc(doc(db, "reports", reportId), cleanReport);
 
-      // Automatically generate report submission notification for creator
+      // Automatically generate report submission notification for creator (exactly once)
       try {
-        const notifId = `notif_${Date.now()}`;
         const cleanCategory = cleanReport.category || "Issue";
         const cleanTitle = cleanReport.title || cleanCategory;
+        const submitNotifId = `notif_${reportId}_status_submitted`;
 
-        await setDoc(doc(db, "notifications", notifId), {
-          id: notifId,
-          type: "STATUS_UPDATE",
-          title: "Issue Reported Successfully",
-          message: `Your report "${cleanTitle}" was submitted and is pending review.`,
-          studentName: currentUser.name,
-          category: cleanCategory,
-          campusZone: cleanReport.campusZone || "Campus Area",
-          reportId: reportId,
-          issueId: reportId,
-          issueTitle: cleanTitle,
-          status: "Reported",
-          createdBy: currentUser.id,
+        await setDoc(doc(db, "notifications", submitNotifId), {
+          id: submitNotifId,
           userId: currentUser.id,
-          campus: selectedCommunity || "MRECW",
+          issueId: reportId,
+          reportId: reportId,
+          title: "Report Submitted Successfully",
+          message: `Your issue "${cleanTitle}" has been submitted successfully.`,
+          type: "STATUS_UPDATE",
+          status: "Reported",
           isRead: false,
-          createdAt: new Date().toISOString()
+          createdAt: new Date().toISOString(),
+          actionUrl: `/issues/${reportId}`
         });
-        console.log(`Generated report submission notification in Firestore: ${notifId}`);
+        console.log(`Generated report submission notification in Firestore: ${submitNotifId}`);
       } catch (notifErr) {
         console.error("Failed to create report submission notification:", notifErr);
       }
