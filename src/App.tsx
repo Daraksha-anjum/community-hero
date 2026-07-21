@@ -524,6 +524,88 @@ export default function App() {
     return () => unsubscribe();
   }, [currentUser?.id, currentUser?.email, isCoordinatorMode, selectedCommunity]);
 
+  // Self-healing backfill: retroactively generate notifications for past admin approvals & updates on user's reports
+  useEffect(() => {
+    if (!currentUser?.id || reports.length === 0) return;
+
+    const backfillNotifications = async () => {
+      const userReports = reports.filter(r => 
+        r.reporterId === currentUser.id || 
+        (r as any).createdBy === currentUser.id ||
+        (r.reporterName && r.reporterName.toLowerCase() === currentUser.name.toLowerCase())
+      );
+
+      for (const rep of userReports) {
+        // 1. If status is updated beyond Reported (e.g. In Progress, Verified, Resolved, Under Review)
+        if (rep.status && rep.status !== "Reported") {
+          const notifId = `notif_backfill_${rep.id}_${rep.status}`;
+          const existingNotif = notifications.find(n => n.id === notifId || (n.reportId === rep.id && n.status === rep.status));
+          
+          if (!existingNotif) {
+            try {
+              await setDoc(doc(db, "notifications", notifId), {
+                id: notifId,
+                type: "STATUS_UPDATE",
+                title: `Issue Status Moved to "${rep.status}"`,
+                message: `Your report "${rep.title}" status was updated to "${rep.status}".`,
+                studentName: currentUser.name,
+                category: rep.category || "Issue",
+                reportId: rep.id,
+                issueId: rep.id,
+                issueTitle: rep.title,
+                status: rep.status,
+                createdBy: currentUser.id,
+                userId: currentUser.id,
+                campus: selectedCommunity || "MRECW",
+                isRead: false,
+                createdAt: rep.updatedAt || rep.createdAt || new Date().toISOString()
+              });
+              console.log(`[Backfill] Generated retrofitted notification for report ${rep.id} status ${rep.status}`);
+            } catch (err) {
+              console.warn("Failed to backfill notification:", err);
+            }
+          }
+        }
+
+        // 2. Backfill for any subcollection timeline updates by coordinators/authorities
+        if (rep.updates && rep.updates.length > 0) {
+          for (const upd of rep.updates) {
+            if (upd.actorRole === "Coordinator" || upd.actorRole === "Authority") {
+              const notifId = `notif_backfill_${rep.id}_${upd.id}`;
+              const existingNotif = notifications.find(n => n.id === notifId);
+              if (!existingNotif) {
+                try {
+                  await setDoc(doc(db, "notifications", notifId), {
+                    id: notifId,
+                    type: "STATUS_UPDATE",
+                    title: `Official Update on "${rep.title}"`,
+                    message: `${upd.actorName} (${upd.actorRole}): "${upd.message}"`,
+                    studentName: currentUser.name,
+                    category: rep.category || "Issue",
+                    reportId: rep.id,
+                    issueId: rep.id,
+                    issueTitle: rep.title,
+                    status: upd.status || rep.status,
+                    createdBy: currentUser.id,
+                    userId: currentUser.id,
+                    campus: selectedCommunity || "MRECW",
+                    isRead: false,
+                    createdAt: upd.timestamp || new Date().toISOString()
+                  });
+                  console.log(`[Backfill] Generated retrofitted notification for report ${rep.id} update ${upd.id}`);
+                } catch (err) {
+                  console.warn("Failed to backfill update notification:", err);
+                }
+              }
+            }
+          }
+        }
+      }
+    };
+
+    backfillNotifications();
+  }, [currentUser?.id, currentUser?.name, reports]);
+
   // Fetch reports from Express API fallback
   const fetchReportsFromAPI = async (communityName: string) => {
     try {
