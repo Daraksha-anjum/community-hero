@@ -170,11 +170,13 @@ export default function HomeFeed({
     onSelectReport?.(reportId);
   };
 
-  const handleToggleLike = (reportId: string) => {
+  const handleToggleLike = (reportId: string, e?: React.MouseEvent) => {
+    e?.stopPropagation();
     onToggleLike?.(reportId);
   };
 
-  const handleCommentClick = (reportId: string) => {
+  const handleCommentClick = (reportId: string, e?: React.MouseEvent) => {
+    e?.stopPropagation();
     if (!expandedReports[reportId]) {
       toggleReportExpand(reportId);
     }
@@ -228,7 +230,8 @@ export default function HomeFeed({
     setShowCoordinatorForm(prev => ({ ...prev, [reportId]: false }));
   };
 
-  const handleShare = (report: IssueReport) => {
+  const handleShare = (report: IssueReport, e?: React.MouseEvent) => {
+    e?.stopPropagation();
     const shareText = `[JanSetu Issue Report] ${report.title} (${report.category}) in ${report.community}. Current Status: ${report.status}. Let's coordinate!`;
     navigator.clipboard.writeText(shareText);
     setCopiedReportId(report.id);
@@ -380,8 +383,7 @@ export default function HomeFeed({
               <div
                 id={`report-card-${report.id}`}
                 key={report.id}
-                onClick={(e) => handleOpenReport(report.id, e)}
-                className="bg-white rounded-2xl md:rounded-3xl border border-slate-100 overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.04)] hover:border-slate-200/50 transition-all duration-300 flex flex-col cursor-pointer"
+                className="bg-white rounded-2xl md:rounded-3xl border border-slate-100 overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.02)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.04)] hover:border-slate-200/50 transition-all duration-300 flex flex-col"
               >
                 {/* 1. Reporter Information Header */}
                 <div className="p-4 pb-3 flex items-center justify-between">
@@ -922,7 +924,7 @@ export default function HomeFeed({
                   {/* Like Button */}
                   <button
                     id={`like-btn-${report.id}`}
-                    onClick={() => handleToggleLike(report.id)}
+                    onClick={(e) => handleToggleLike(report.id, e)}
                     className={`py-3.5 flex flex-col items-center justify-center gap-1 hover:bg-slate-50 transition-colors cursor-pointer ${isLiked ? "text-rose-600 font-bold" : "text-slate-500 hover:text-slate-700"
                       }`}
                   >
@@ -933,7 +935,10 @@ export default function HomeFeed({
                   {/* Verify Button */}
                   <button
                     id={`verify-btn-${report.id}`}
-                    onClick={() => onVerify(report.id, "confirm")}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onVerify(report.id, "confirm");
+                    }}
                     disabled={report.confirmedBy.includes(currentUserId)}
                     className={`py-3.5 flex flex-col items-center justify-center gap-1 hover:bg-slate-50 transition-colors cursor-pointer ${report.confirmedBy.includes(currentUserId)
                       ? "text-emerald-600 font-bold bg-emerald-50/10 cursor-not-allowed"
@@ -949,7 +954,7 @@ export default function HomeFeed({
                   {/* Comment Button */}
                   <button
                     id={`comment-btn-${report.id}`}
-                    onClick={() => handleCommentClick(report.id)}
+                    onClick={(e) => handleCommentClick(report.id, e)}
                     className="py-3.5 flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
                   >
                     <MessageSquare className="w-4 h-4 text-slate-500" />
@@ -959,7 +964,7 @@ export default function HomeFeed({
                   {/* Share Button */}
                   <button
                     id={`share-btn-${report.id}`}
-                    onClick={() => handleShare(report)}
+                    onClick={(e) => handleShare(report, e)}
                     className="py-3.5 flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer"
                   >
                     <Share2 className="w-4 h-4 text-slate-500" />
