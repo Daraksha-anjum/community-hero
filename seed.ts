@@ -483,6 +483,7 @@ async function runSeeding() {
         verificationCount: confirmedBy.length,
         confirmedBy: confirmedBy,
         resolvedBy: resolvedBy,
+        likedBy: [],
         confidence: Math.floor(Math.random() * 10) + 88,
         summary: `AI analyzed the visual indicators for this ${issue.category.toLowerCase()} report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.`,
         safetyRisks: idx === 0 ? "Immediate vehicle skid, minor collisions, or pedestrian bone injuries."
@@ -508,8 +509,7 @@ async function runSeeding() {
         consequencesIfIgnored: "Imminent bodily harm, spread of pathogens, structural decay, or secondary accidents.",
         justification: "Cross-correlated citizen photographic uploads with localized GIS mapping datasets to confirm severe defect categorization.",
         comments: [] as any[],
-        updates: [] as any[],
-        likedBy: []
+        updates: [] as any[]
       };
 
       reportObj.comments = generateCommentsForReport(reportId, citizens, coord, status);

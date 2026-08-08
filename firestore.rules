@@ -18,16 +18,17 @@ service cloud.firestore {
     function isCoordinator() {
       return isAuthenticated() && 
         exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
-        getUserData().isCoordinator == true &&
-        getUserData().role == 'Campus Admin' &&
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+        getUserData().isCoordinator == true;
     }
 
     // Rules for public User Profiles
     match /users/{userId} {
       allow read: if isAuthenticated();
-      // Allow read/write of own profile.
-      allow create, update: if isOwner(userId);
+      // Allow creation of own profile. Prevent self-elevation of isCoordinator unless matching a strict control or handled via backend
+      allow create: if isOwner(userId) && 
+        (!request.resource.data.keys().contains('isCoordinator') || request.resource.data.isCoordinator == false);
+      allow update: if isOwner(userId) && 
+        (!request.resource.data.keys().contains('isCoordinator') || request.resource.data.isCoordinator == resource.data.isCoordinator);
     }
 
     // Rules for private user profile info (PII)
@@ -35,16 +36,9 @@ service cloud.firestore {
       allow read, write: if isOwner(userId);
     }
 
-    // Rules for Admins Collection
-    match /admins/{adminId} {
-      allow read: if isAuthenticated();
-      allow create: if isOwner(adminId);
-      allow update, delete: if false;
-    }
-
     // Rules for Issue Reports
     match /reports/{reportId} {
-      allow read: if true;
+      allow read: if isAuthenticated();
       
       // Citizen must assign reporterId to themselves
       allow create: if isAuthenticated() && 
@@ -62,18 +56,21 @@ service cloud.firestore {
          request.resource.data.reporterId == resource.data.reporterId &&
          request.resource.data.createdAt == resource.data.createdAt) ||
         (
-          // Upvote / Verify update: only confirmedBy, verificationCount, or resolvedBy are changed by standard citizens
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmedBy', 'verificationCount', 'resolvedBy', 'status']) &&
+          // Upvote / Verify / Like update: only confirmedBy, verificationCount, resolvedBy, status, or likedBy are changed by standard citizens
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmedBy', 'verificationCount', 'resolvedBy', 'status', 'likedBy']) &&
           // Standard citizens cannot mark as resolved directly without coordinator/authority unless resolving is authenticated
           (request.resource.data.status != 'Resolved' || isCoordinator())
         )
       );
 
-      allow delete: if isCoordinator();
+      allow delete: if isAuthenticated() && (
+        isCoordinator() ||
+        resource.data.reporterId == request.auth.uid
+      );
 
       // Comments sub-collection
       match /comments/{commentId} {
-        allow read: if true;
+        allow read: if isAuthenticated();
         allow create: if isAuthenticated() && 
           request.resource.data.userId == request.auth.uid &&
           exists(/databases/$(database)/documents/reports/$(reportId));
@@ -82,60 +79,60 @@ service cloud.firestore {
 
       // Updates sub-collection
       match /updates/{updateId} {
-        allow read: if true;
+        allow read: if isAuthenticated();
         allow create: if isAuthenticated() && (isCoordinator() || request.resource.data.actorRole == 'Citizen');
       }
     }
 
     // Rules for Communities
     match /communities/{communityId} {
-      allow read: if true;
+      allow read: if isAuthenticated();
       allow write: if isCoordinator();
 
       match /announcements/{announcementId} {
-        allow read: if true;
+        allow read: if isAuthenticated();
         allow write: if isCoordinator();
       }
 
       match /insights/{insightId} {
-        allow read: if true;
+        allow read: if isAuthenticated();
         allow write: if isCoordinator();
       }
     }
 
     // Rules for Community Insights
     match /communityInsights/{insightId} {
-      allow read: if true;
+      allow read: if isAuthenticated();
       allow write: if isAuthenticated();
     }
 
     // Rules for Discussion Summaries
     match /discussionSummaries/{summaryId} {
-      allow read: if true;
+      allow read: if isAuthenticated();
       allow write: if isAuthenticated();
     }
 
     // Rules for Predicted Insights
     match /predictedInsights/{insightId} {
-      allow read: if true;
+      allow read: if isAuthenticated();
       allow write: if isAuthenticated();
     }
 
     // Rules for Preventive Actions Status Tracking
     match /preventiveActionsStatus/{communityId} {
-      allow read: if true;
+      allow read: if isAuthenticated();
       allow write: if isAuthenticated();
     }
 
     // Rules for Coordinator Insights
     match /coordinatorInsights/{communityId} {
-      allow read: if true;
+      allow read: if isAuthenticated();
       allow write: if isAuthenticated();
     }
 
     // Rules for Duplicate Relationships
     match /duplicateRelationships/{relationshipId} {
-      allow read: if true;
+      allow read: if isAuthenticated();
       allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
       allow update, delete: if isCoordinator();
     }
@@ -143,8 +140,7 @@ service cloud.firestore {
     // Rules for Strict User-Private Notifications
     match /notifications/{notificationId} {
       allow read, update, delete: if isAuthenticated() && (
-        isCoordinator() || 
-        resource.data.userId == request.auth.uid || 
+        resource.data.userId == request.auth.uid ||
         resource.data.createdBy == request.auth.uid
       );
       allow create: if isAuthenticated();

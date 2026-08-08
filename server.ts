@@ -60,77 +60,6 @@ function getFirestoreDb() {
 const app = express();
 const PORT = 3000;
 
-// Firebase Proxy Middleware for restricted networks (college Wi-Fi)
-app.all("/api/proxy/:service/*", async (req, res) => {
-  const service = req.params.service;
-  const targetPath = req.params[0] || "";
-  
-  let targetHost = "";
-  if (service === "auth") {
-    targetHost = "identitytoolkit.googleapis.com";
-  } else if (service === "firestore") {
-    targetHost = "firestore.googleapis.com";
-  } else if (service === "token") {
-    targetHost = "securetoken.googleapis.com";
-  } else {
-    return res.status(400).json({ error: "Invalid proxy service" });
-  }
-
-  const queryIndex = req.url.indexOf("?");
-  const queryString = queryIndex !== -1 ? req.url.slice(queryIndex) : "";
-  const targetUrl = `https://${targetHost}/${targetPath}${queryString}`;
-
-  try {
-    const headers: Record<string, string> = {};
-    for (const [key, value] of Object.entries(req.headers)) {
-      if (typeof value === "string") {
-        const lowerKey = key.toLowerCase();
-        if (
-          lowerKey !== "host" && 
-          lowerKey !== "content-length" && 
-          lowerKey !== "transfer-encoding" && 
-          lowerKey !== "connection"
-        ) {
-          headers[key] = value;
-        }
-      }
-    }
-    headers["host"] = targetHost;
-
-    const fetchOptions: any = {
-      method: req.method,
-      headers: headers,
-    };
-
-    if (req.method !== "GET" && req.method !== "HEAD") {
-      fetchOptions.body = req;
-      fetchOptions.duplex = "half";
-    }
-
-    console.log(`[Firebase Proxy] Forwarding ${req.method} to ${targetUrl}`);
-    const response = await (globalThis as any).fetch(targetUrl, fetchOptions);
-    
-    res.status(response.status);
-    
-    response.headers.forEach((value: string, key: string) => {
-      const lowerKey = key.toLowerCase();
-      if (
-        lowerKey !== "content-encoding" && 
-        lowerKey !== "content-length" && 
-        lowerKey !== "transfer-encoding"
-      ) {
-        res.setHeader(key, value);
-      }
-    });
-
-    const buffer = Buffer.from(await response.arrayBuffer());
-    res.send(buffer);
-  } catch (err: any) {
-    console.error(`[Firebase Proxy] Error forwarding to ${targetUrl}:`, err);
-    res.status(500).json({ error: "Proxy forwarding failed", details: err.message });
-  }
-});
-
 // Initialize Google GenAI if key is present
 const hasApiKey = process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY !== "MY_GEMINI_API_KEY" && process.env.GEMINI_API_KEY.trim() !== "";
 let ai: GoogleGenAI | null = null;
@@ -422,18 +351,14 @@ function oldLoadData() {
         email: "citizen@jansetu.org",
         password: "citizen",
         mobile: "9876543210",
-        location: "MRECW",
+        location: "Old Bowenpally",
         avatar: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=150",
         reputationPoints: 45,
         badge: "Community Guardian",
         reportsSubmittedCount: 3,
         verificationsCount: 5,
         communityContributionsCount: 8,
-        selectedCommunity: "MRECW",
-        role: "Student",
-        rollNumber: "21H11A0501",
-        accommodation: "Hosteller",
-        hostelBlockName: "Einstein Block",
+        selectedCommunity: "Old Bowenpally",
         isCoordinator: false
       },
       "user_coord": {
@@ -516,15 +441,16 @@ async function awardPoints(userId: string, points: number, type: 'report' | 'ver
     const userSnap = await firestoreGetDoc(userRef);
     if (userSnap.exists()) {
       const profile = userSnap.data();
-      let reputationPoints = (profile.reputationPoints || 0) + points;
+      let diff = points < 0 ? -1 : 1;
+      let reputationPoints = Math.max(0, (profile.reputationPoints || 0) + points);
       let reportsSubmittedCount = profile.reportsSubmittedCount || 0;
       let verificationsCount = profile.verificationsCount || 0;
-      let communityContributionsCount = (profile.communityContributionsCount || 0) + 1;
+      let communityContributionsCount = Math.max(0, (profile.communityContributionsCount || 0) + diff);
 
       if (type === 'report') {
-        reportsSubmittedCount += 1;
+        reportsSubmittedCount = Math.max(0, reportsSubmittedCount + diff);
       } else if (type === 'verify') {
-        verificationsCount += 1;
+        verificationsCount = Math.max(0, verificationsCount + diff);
       }
 
       // Recalculate badge
@@ -546,7 +472,7 @@ async function awardPoints(userId: string, points: number, type: 'report' | 'ver
         communityContributionsCount,
         badge
       }, { merge: true });
-      console.log(`[awardPoints] Successfully updated Firestore profile for ${userId} with +${points} pts.`);
+      console.log(`[awardPoints] Successfully updated Firestore profile for ${userId} with ${points} pts.`);
     }
   } catch (err) {
     console.error(`[awardPoints] Failed to update Firestore profile for ${userId}:`, err);
@@ -1047,26 +973,6 @@ app.post("/api/reports/:id/escalate", async (req, res) => {
   }
 });
 
-// Delete Report
-app.delete("/api/reports/:id", async (req, res) => {
-  const reportId = req.params.id;
-  const db = getFirestoreDb();
-  if (!db) return res.status(500).json({ error: "Database not initialized" });
-
-  try {
-    const reportRef = firestoreDoc(db, "reports", reportId);
-    const reportSnap = await firestoreGetDoc(reportRef);
-
-    if (reportSnap.exists()) {
-      await firestoreDeleteDoc(reportRef);
-    }
-    res.json({ status: "success", message: "Report deleted successfully" });
-  } catch (err) {
-    console.error("Error deleting report:", err);
-    res.status(500).json({ error: "Internal server error" });
-  }
-});
-
 // Get profiles
 app.get("/api/profile/:id", async (req, res) => {
   const profileId = req.params.id;
@@ -1171,7 +1077,24 @@ app.post("/api/reports/:id/verify", async (req, res) => {
     const isCoordinator = userProfile?.isCoordinator || false;
 
     if (type === 'confirm') {
-      if (!confirmedBy.includes(userId)) {
+      const hasConfirmed = confirmedBy.includes(userId);
+      if (hasConfirmed) {
+        confirmedBy = confirmedBy.filter((uid: string) => uid !== userId);
+        verificationCount = confirmedBy.length;
+        if (verificationCount < 3 && status === 'Verified') {
+          status = 'Reported';
+        }
+        if (verificationCount > 20) {
+          priority = "Critical";
+        } else if (verificationCount > 10) {
+          priority = "High";
+        } else if (verificationCount > 5) {
+          priority = "Medium";
+        } else {
+          priority = "Low";
+        }
+        await awardPoints(userId, -5, 'verify');
+      } else {
         confirmedBy.push(userId);
         verificationCount = confirmedBy.length;
         if (verificationCount >= 3 && status === 'Reported') {
@@ -1401,6 +1324,7 @@ app.post("/api/reports", async (req, res) => {
       verificationCount: 1,
       confirmedBy: [reporterId],
       resolvedBy: [],
+      likedBy: [],
       confidence: confidence || 90,
       summary: summary || "Issue reported and classified by community.",
       safetyRisks: safetyRisks || "None immediately identified.",
@@ -1437,7 +1361,7 @@ app.post("/api/reports", async (req, res) => {
 
 // Dynamic AI vision/metadata analysis using Gemini BEFORE posting!
 app.post("/api/reports/analyze-temp", async (req, res) => {
-  const { imageBase64, description, categoryHint, community, campusZone, specificLocationDetails } = req.body;
+  const { imageBase64, description, categoryHint } = req.body;
 
   if (!imageBase64) {
     return res.status(400).json({ error: "Missing image/video for vision analysis." });
@@ -1488,81 +1412,37 @@ app.post("/api/reports/analyze-temp", async (req, res) => {
     };
 
     const isVideo = mimeType.startsWith("video/");
-    const isCampus = community === "MRECW";
 
-    let promptText = "";
-    if (isCampus) {
-      promptText = `
-        You are the JanSetu AI Campus Vision & Video Analysis Agent.
-        Analyze this campus infrastructure/maintenance issue ${isVideo ? "video clip" : "photograph"} and provide structured intelligence.
-        Campus Name: "Malla Reddy Engineering College for Women (MRECW)"
-        Selected Campus Zone: "${campusZone || "Unknown Zone"}"
-        Specific Location Details: "${specificLocationDetails || "None provided"}"
-        User issue description: "${description || "None provided"}"
-        Suggested Category Hint: "${categoryHint || "None provided"}"
+    const promptText = `
+      You are the JanSetu AI Civic Vision & Video Analysis Agent.
+      Analyze this civic issue ${isVideo ? "video clip" : "photograph"} and provide structured intelligence.
+      User description if any: "${description || "None provided"}".
+      Suggested Category Hint: "${categoryHint || "None provided"}".
 
-        Evaluate and categorize into exactly one of these campus-specific categories:
-        - "Washroom & Hygiene"
-        - "Water Supply & Leakage"
-        - "Electricity & Lighting"
-        - "Wi-Fi & Internet"
-        - "Classroom Maintenance"
-        - "Hostel Issues"
-        - "Canteen & Food Quality"
-        - "Transport & Parking"
-        - "Library Facilities"
-        - "Safety & Security"
-        - "Cleanliness & Housekeeping"
-        - "Other"
+      Evaluate and categorize into exactly one of these:
+      - "Road Damage"
+      - "Water Leakage"
+      - "Waste Management"
+      - "Streetlight Failure"
+      - "Drainage Issue"
+      - "Public Safety Concern"
 
-        Determine:
-        - category (must be exactly one of the twelve campus categories listed above)
-        - severity ("Critical" | "High" | "Medium" | "Low")
-        - priority ("Critical" | "High" | "Medium" | "Low")
-        - summary (brief 1-sentence descriptive summary of the maintenance defect shown)
-        - confidence (integer score 0-100 indicating visual assessment accuracy)
-        - safetyRisks (1-sentence description of the direct public danger/risk to students or staff on campus)
-        - responsibleAuthority (Must be exactly one of these college departments/wings: 'Maintenance Cell', 'Electrical Department', 'IT Support', 'Hostel Administration', 'Housekeeping Team', 'Security Office', 'Transport Office', or 'College Administration')
-        - recommendedActions (exact technical steps to resolve the issue as an array of 3 actionable items)
-        - estimatedTimeline (reasonable repair time e.g., "1 Day", "1-2 Days", "3-5 Days")
-        - riskLevel ("Critical" | "High" | "Medium" | "Low")
-        - consequencesIfIgnored (1-sentence describing consequences to academic activities or campus safety if ignored)
-        - justification (1-sentence explaining why this category/severity was chosen)
+      Determine:
+      - category (must be exactly one of the six categories above)
+      - severity ("Critical" | "High" | "Medium" | "Low")
+      - priority ("Critical" | "High" | "Medium" | "Low")
+      - summary (brief 1-sentence descriptive summary of the defect shown)
+      - confidence (integer score 0-100 indicating visual assessment accuracy)
+      - safetyRisks (1-sentence description of the direct public danger)
+      - responsibleAuthority (full name of the municipal department or wing responsible for fixing this)
+      - recommendedActions (exact technical steps to resolve the issue as an array of 3 actionable items)
+      - estimatedTimeline (reasonable repair time e.g., "1-2 Days", "3-5 Days")
+      - riskLevel ("Critical" | "High" | "Medium" | "Low" describing public danger index)
+      - consequencesIfIgnored (1-sentence describing consequences if untreated)
+      - justification (1-sentence explaining why this category/severity was chosen)
 
-        You must return the response in strict JSON matching the schema format.
-      `;
-    } else {
-      promptText = `
-        You are the JanSetu AI Civic Vision & Video Analysis Agent.
-        Analyze this civic issue ${isVideo ? "video clip" : "photograph"} and provide structured intelligence.
-        User description if any: "${description || "None provided"}".
-        Suggested Category Hint: "${categoryHint || "None provided"}".
-
-        Evaluate and categorize into exactly one of these civic categories:
-        - "Road Damage"
-        - "Water Leakage"
-        - "Waste Management"
-        - "Streetlight Failure"
-        - "Drainage Issue"
-        - "Public Safety Concern"
-
-        Determine:
-        - category (must be exactly one of the six civic categories above)
-        - severity ("Critical" | "High" | "Medium" | "Low")
-        - priority ("Critical" | "High" | "Medium" | "Low")
-        - summary (brief 1-sentence descriptive summary of the defect shown)
-        - confidence (integer score 0-100 indicating visual assessment accuracy)
-        - safetyRisks (1-sentence description of the direct public danger)
-        - responsibleAuthority (full name of the municipal department or wing responsible for fixing this)
-        - recommendedActions (exact technical steps to resolve the issue as an array of 3 actionable items)
-        - estimatedTimeline (reasonable repair time e.g., "1-2 Days", "3-5 Days")
-        - riskLevel ("Critical" | "High" | "Medium" | "Low" describing public danger index)
-        - consequencesIfIgnored (1-sentence describing consequences if untreated)
-        - justification (1-sentence explaining why this category/severity was chosen)
-
-        You must return the response in strict JSON matching the schema format.
-      `;
-    }
+      You must return the response in strict JSON matching the schema format.
+    `;
 
     const response = await activeAi.models.generateContent({
       model: "gemini-3.5-flash",
@@ -1574,7 +1454,7 @@ app.post("/api/reports/analyze-temp", async (req, res) => {
           properties: {
             category: { 
               type: Type.STRING, 
-              description: "Must be exactly one of the allowed categories depending on environment (campus vs civic)." 
+              description: "Must be exactly one of: 'Road Damage', 'Water Leakage', 'Waste Management', 'Streetlight Failure', 'Drainage Issue', 'Public Safety Concern'." 
             },
             severity: { type: Type.STRING, description: "One of: 'Critical', 'High', 'Medium', 'Low'." },
             priority: { type: Type.STRING, description: "One of: 'Critical', 'High', 'Medium', 'Low'." },
@@ -1660,8 +1540,9 @@ app.post("/api/upload", async (req, res) => {
   }
 });
 
+// Dynamic Duplicate Issue Detection Agent (Agent 5)
 app.post("/api/reports/check-duplicate", async (req, res) => {
-  const { community, categoryHint, description, locationName, locationCoords, image, campusZone, specificLocationDetails } = req.body;
+  const { community, categoryHint, description, locationName, locationCoords, image } = req.body;
 
   const db = getFirestoreDb();
   let activeReports: any[] = [];
@@ -1749,54 +1630,27 @@ app.post("/api/reports/check-duplicate", async (req, res) => {
         }
       }
 
-      const isCampus = community === "MRECW";
-      let promptText = "";
-      if (isCampus) {
-        promptText = `
-          You are the JanSetu Duplicate Issue Detection Agent (Agent 5) adapted for campus environments.
-          A student or staff member is reporting a new maintenance/infrastructure issue on the MRECW campus.
-          New Report Details:
-          - Category: "${categoryHint || "None provided"}"
-          - Campus Zone: "${campusZone || "Unknown"}"
-          - Specific Location: "${specificLocationDetails || "None provided"}"
-          - Citizen Description: "${description || "None provided"}"
-          - Coordinates: Lat ${locationCoords?.lat || "Unknown"}, Lng ${locationCoords?.lng || "Unknown"}
+      const promptText = `
+        You are the JanSetu Duplicate Issue Detection Agent (Agent 5).
+        A citizen is reporting a new civic issue in the community: "${community}".
+        New Report Details:
+        - Category: "${categoryHint || "None provided"}"
+        - Location Street: "${locationName || "None provided"}"
+        - Citizen Description: "${description || "None provided"}"
+        - Coordinates: Lat ${locationCoords?.lat || "Unknown"}, Lng ${locationCoords?.lng || "Unknown"}
 
-          Here is the catalog of existing active reports currently tracked on campus:
-          ${existingSummary}
+        Here is the catalog of existing active reports currently tracked in the neighborhood:
+        ${existingSummary}
 
-          Determine if the new report represents the EXACT same campus maintenance issue already logged (e.g., the same broken fan in the same hostel room, the same leaking pipe in the same canteen section).
-          Use both the descriptions, categories, coordinates, and calculated distances in meters, and visually compare the uploaded image (if provided) to match the descriptions of the existing issues.
-          Be conservative; do not declare a duplicate unless there is a very high likelihood they refer to the same defect in the same immediate vicinity or zone.
+        Determine if the new report represents the EXACT same physical hazard already logged (e.g., the same pothole, the same water leak, or the same garbage dump on the same block).
+        Use both the descriptions, categories, coordinates, and calculated distances in meters, and visually compare the uploaded image (if provided) to match the descriptions of the existing issues.
+        Be conservative; do not declare a duplicate unless there is a very high likelihood they refer to the same defect in the same immediate vicinity (typically within 150 meters, unless it's a massive regional issue).
 
-          Return a JSON response containing:
-          - duplicateDetected: (boolean, true if there is a match)
-          - duplicateReportId: (string ID of matched duplicate, or null if unique)
-          - matchJustification: (1-sentence detailing why this is a duplicate or unique)
-        `;
-      } else {
-        promptText = `
-          You are the JanSetu Duplicate Issue Detection Agent (Agent 5).
-          A citizen is reporting a new civic issue in the community: "${community}".
-          New Report Details:
-          - Category: "${categoryHint || "None provided"}"
-          - Location Street: "${locationName || "None provided"}"
-          - Citizen Description: "${description || "None provided"}"
-          - Coordinates: Lat ${locationCoords?.lat || "Unknown"}, Lng ${locationCoords?.lng || "Unknown"}
-
-          Here is the catalog of existing active reports currently tracked in the neighborhood:
-          ${existingSummary}
-
-          Determine if the new report represents the EXACT same physical hazard already logged (e.g., the same pothole, the same water leak, or the same garbage dump on the same block).
-          Use both the descriptions, categories, coordinates, and calculated distances in meters, and visually compare the uploaded image (if provided) to match the descriptions of the existing issues.
-          Be conservative; do not declare a duplicate unless there is a very high likelihood they refer to the same defect in the same immediate vicinity (typically within 150 meters, unless it's a massive regional issue).
-
-          Return a JSON response containing:
-          - duplicateDetected: (boolean, true if there is a match)
-          - duplicateReportId: (string ID of matched duplicate, or null if unique)
-          - matchJustification: (1-sentence detailing why this is a duplicate or unique)
-        `;
-      }
+        Return a JSON response containing:
+        - duplicateDetected: (boolean, true if there is a match)
+        - duplicateReportId: (string ID of matched duplicate, or null if unique)
+        - matchJustification: (1-sentence detailing why this is a duplicate or unique)
+      `;
       contents.push({ text: promptText });
 
       console.log("Invoking Gemini for Duplicate Issue Detection...");
@@ -1845,12 +1699,6 @@ app.post("/api/reports/check-duplicate", async (req, res) => {
   const matched = activeReports.find((r: any) => {
     const sameCategory = r.category.toLowerCase().includes((categoryHint || "").toLowerCase()) ||
                          (categoryHint || "").toLowerCase().includes(r.category.toLowerCase());
-    
-    if (community === "MRECW") {
-      const sameZone = r.campusZone && campusZone && r.campusZone.toLowerCase() === campusZone.toLowerCase();
-      return sameCategory && sameZone;
-    }
-
     const locationOverlap = locationName && r.locationName && (
       locationName.toLowerCase().includes(r.locationName.toLowerCase()) || 
       r.locationName.toLowerCase().includes(locationName.toLowerCase()) ||

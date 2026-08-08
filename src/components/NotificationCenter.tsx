@@ -106,7 +106,7 @@ export default function NotificationCenter({ isOpen, onClose, notifications, onV
         className="bg-white rounded-t-3xl border-t border-slate-200 shadow-xl flex flex-col max-h-[85%] pb-6 w-full max-w-md mx-auto"
         style={{ animation: "slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1)" }}
       >
-        {/* Modal Drag/Indicator Bar */}
+        {/* Drag Indicator Bar */}
         <div className="w-12 h-1.5 bg-slate-200 rounded-full mx-auto my-3 shrink-0" />
 
         {/* Header */}

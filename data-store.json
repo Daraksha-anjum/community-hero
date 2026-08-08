@@ -5,7 +5,7 @@
       "name": "Srinivas Raju",
       "email": "srinivas@jansetu.org",
       "password": "jansetu123",
-      "mobile": "9453636048",
+      "mobile": "9499824216",
       "location": "Old Bowenpally",
       "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
       "reputationPoints": 195,
@@ -21,7 +21,7 @@
       "name": "Ananya Rao",
       "email": "ananya@jansetu.org",
       "password": "jansetu123",
-      "mobile": "9370839146",
+      "mobile": "9305896077",
       "location": "New Bowenpally",
       "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
       "reputationPoints": 160,
@@ -37,7 +37,7 @@
       "name": "Pranathi Reddy",
       "email": "pranathi@jansetu.org",
       "password": "jansetu123",
-      "mobile": "9505060376",
+      "mobile": "9761616846",
       "location": "Kukatpally",
       "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
       "reputationPoints": 220,
@@ -53,7 +53,7 @@
       "name": "Kiran Goud",
       "email": "kiran@jansetu.org",
       "password": "jansetu123",
-      "mobile": "9716529835",
+      "mobile": "9755735219",
       "location": "Madhapur",
       "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
       "reputationPoints": 180,
@@ -69,7 +69,7 @@
       "name": "Aarav Sharma",
       "email": "aarav@jansetu.org",
       "password": "jansetu123",
-      "mobile": "9977548853",
+      "mobile": "9374448806",
       "location": "Gachibowli",
       "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
       "reputationPoints": 145,
@@ -85,7 +85,7 @@
       "name": "Vikram Malhotra",
       "email": "vikram@jansetu.org",
       "password": "jansetu123",
-      "mobile": "9497941987",
+      "mobile": "9468258565",
       "location": "Secunderabad",
       "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
       "reputationPoints": 175,
@@ -101,14 +101,14 @@
       "name": "Arun Kumar",
       "email": "arun@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8763351617",
+      "mobile": "8485027702",
       "location": "Old Bowenpally, Ward Area 1",
       "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 60,
+      "reputationPoints": 56,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 2,
       "verificationsCount": 5,
-      "communityContributionsCount": 3,
+      "communityContributionsCount": 4,
       "selectedCommunity": "Old Bowenpally",
       "isCoordinator": false
     },
@@ -117,14 +117,14 @@
       "name": "Rajesh Sekhar",
       "email": "rajesh@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8276862970",
+      "mobile": "8373554055",
       "location": "Old Bowenpally, Ward Area 2",
       "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 48,
+      "reputationPoints": 60,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
-      "verificationsCount": 4,
-      "communityContributionsCount": 1,
+      "verificationsCount": 5,
+      "communityContributionsCount": 4,
       "selectedCommunity": "Old Bowenpally",
       "isCoordinator": false
     },
@@ -133,14 +133,14 @@
       "name": "Meera Bai",
       "email": "meera@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8868620626",
+      "mobile": "8994857173",
       "location": "Old Bowenpally, Ward Area 3",
       "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 44,
+      "reputationPoints": 62,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 6,
+      "communityContributionsCount": 4,
       "selectedCommunity": "Old Bowenpally",
       "isCoordinator": false
     },
@@ -149,14 +149,14 @@
       "name": "Venkat Rao",
       "email": "venkat@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8196074553",
+      "mobile": "8824982634",
       "location": "Old Bowenpally, Ward Area 4",
       "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 40,
+      "reputationPoints": 37,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 5,
+      "communityContributionsCount": 2,
       "selectedCommunity": "Old Bowenpally",
       "isCoordinator": false
     },
@@ -165,14 +165,14 @@
       "name": "Sai Teja",
       "email": "sai@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8483383596",
+      "mobile": "8844812028",
       "location": "New Bowenpally, Ward Area 1",
       "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 49,
+      "reputationPoints": 59,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 2,
       "verificationsCount": 5,
-      "communityContributionsCount": 4,
+      "communityContributionsCount": 2,
       "selectedCommunity": "New Bowenpally",
       "isCoordinator": false
     },
@@ -181,14 +181,14 @@
       "name": "Abdul Rahim",
       "email": "abdul@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8497685285",
+      "mobile": "8706561368",
       "location": "New Bowenpally, Ward Area 2",
       "avatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 66,
+      "reputationPoints": 34,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 3,
+      "communityContributionsCount": 5,
       "selectedCommunity": "New Bowenpally",
       "isCoordinator": false
     },
@@ -197,14 +197,14 @@
       "name": "Divya Reddy",
       "email": "divya@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8896712581",
+      "mobile": "8382849206",
       "location": "New Bowenpally, Ward Area 3",
       "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 37,
+      "reputationPoints": 55,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 3,
+      "communityContributionsCount": 4,
       "selectedCommunity": "New Bowenpally",
       "isCoordinator": false
     },
@@ -213,14 +213,14 @@
       "name": "Sandeep Kumar",
       "email": "sandeep@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8392934874",
+      "mobile": "8677648929",
       "location": "New Bowenpally, Ward Area 4",
       "avatar": "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 52,
+      "reputationPoints": 45,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 3,
+      "communityContributionsCount": 5,
       "selectedCommunity": "New Bowenpally",
       "isCoordinator": false
     },
@@ -229,14 +229,14 @@
       "name": "Priyanka Sen",
       "email": "priyanka@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8414212061",
+      "mobile": "8541563310",
       "location": "Kukatpally, Ward Area 1",
       "avatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 61,
+      "reputationPoints": 68,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 2,
       "verificationsCount": 5,
-      "communityContributionsCount": 2,
+      "communityContributionsCount": 5,
       "selectedCommunity": "Kukatpally",
       "isCoordinator": false
     },
@@ -245,14 +245,14 @@
       "name": "Mahesh Babu",
       "email": "mahesh@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8735654594",
+      "mobile": "8187897342",
       "location": "Kukatpally, Ward Area 2",
       "avatar": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 54,
+      "reputationPoints": 39,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 6,
+      "communityContributionsCount": 4,
       "selectedCommunity": "Kukatpally",
       "isCoordinator": false
     },
@@ -261,14 +261,14 @@
       "name": "Kavitha Nair",
       "email": "kavitha@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8689804537",
+      "mobile": "8368249568",
       "location": "Kukatpally, Ward Area 3",
       "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 59,
+      "reputationPoints": 35,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 5,
+      "communityContributionsCount": 1,
       "selectedCommunity": "Kukatpally",
       "isCoordinator": false
     },
@@ -277,14 +277,14 @@
       "name": "Naveen Goud",
       "email": "naveen@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8540925237",
+      "mobile": "8488534329",
       "location": "Kukatpally, Ward Area 4",
       "avatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 36,
+      "reputationPoints": 49,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 2,
+      "communityContributionsCount": 4,
       "selectedCommunity": "Kukatpally",
       "isCoordinator": false
     },
@@ -293,14 +293,14 @@
       "name": "Harish Rao",
       "email": "harish@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8848170982",
+      "mobile": "8206033933",
       "location": "Madhapur, Ward Area 1",
       "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
       "reputationPoints": 47,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 2,
       "verificationsCount": 5,
-      "communityContributionsCount": 2,
+      "communityContributionsCount": 1,
       "selectedCommunity": "Madhapur",
       "isCoordinator": false
     },
@@ -309,14 +309,14 @@
       "name": "Swathi Krishna",
       "email": "swathi@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8406158179",
+      "mobile": "8352589076",
       "location": "Madhapur, Ward Area 2",
       "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 55,
+      "reputationPoints": 53,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
-      "verificationsCount": 5,
-      "communityContributionsCount": 3,
+      "verificationsCount": 4,
+      "communityContributionsCount": 2,
       "selectedCommunity": "Madhapur",
       "isCoordinator": false
     },
@@ -325,14 +325,14 @@
       "name": "Naresh Naik",
       "email": "naresh@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8341563031",
+      "mobile": "8744427684",
       "location": "Madhapur, Ward Area 3",
       "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 20,
+      "reputationPoints": 67,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 4,
+      "communityContributionsCount": 5,
       "selectedCommunity": "Madhapur",
       "isCoordinator": false
     },
@@ -341,14 +341,14 @@
       "name": "Deepika Padukone",
       "email": "deepika@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8580352285",
+      "mobile": "8176204383",
       "location": "Madhapur, Ward Area 4",
       "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 51,
+      "reputationPoints": 43,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 8,
+      "communityContributionsCount": 5,
       "selectedCommunity": "Madhapur",
       "isCoordinator": false
     },
@@ -357,14 +357,14 @@
       "name": "Suresh Goud",
       "email": "suresh@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8597880612",
+      "mobile": "8433043696",
       "location": "Gachibowli, Ward Area 1",
       "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 59,
+      "reputationPoints": 60,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 2,
       "verificationsCount": 5,
-      "communityContributionsCount": 3,
+      "communityContributionsCount": 6,
       "selectedCommunity": "Gachibowli",
       "isCoordinator": false
     },
@@ -373,13 +373,13 @@
       "name": "Manisha Roy",
       "email": "manisha@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8666964687",
+      "mobile": "8862351317",
       "location": "Gachibowli, Ward Area 2",
       "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 65,
+      "reputationPoints": 54,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
-      "verificationsCount": 5,
+      "verificationsCount": 4,
       "communityContributionsCount": 4,
       "selectedCommunity": "Gachibowli",
       "isCoordinator": false
@@ -389,14 +389,14 @@
       "name": "Rohit Sharma",
       "email": "rohit@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8602553356",
+      "mobile": "8628523170",
       "location": "Gachibowli, Ward Area 3",
       "avatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 69,
+      "reputationPoints": 46,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 4,
+      "communityContributionsCount": 2,
       "selectedCommunity": "Gachibowli",
       "isCoordinator": false
     },
@@ -405,10 +405,10 @@
       "name": "Sneha Paul",
       "email": "sneha@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8967185480",
+      "mobile": "8535572332",
       "location": "Gachibowli, Ward Area 4",
       "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 43,
+      "reputationPoints": 42,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
@@ -421,14 +421,14 @@
       "name": "Tarun Tej",
       "email": "tarun@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8434984074",
+      "mobile": "8941624604",
       "location": "Secunderabad, Ward Area 1",
       "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 62,
+      "reputationPoints": 42,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 2,
       "verificationsCount": 5,
-      "communityContributionsCount": 7,
+      "communityContributionsCount": 5,
       "selectedCommunity": "Secunderabad",
       "isCoordinator": false
     },
@@ -437,13 +437,13 @@
       "name": "Shalini Sen",
       "email": "shalini@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8767879724",
+      "mobile": "8145954135",
       "location": "Secunderabad, Ward Area 2",
       "avatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 64,
+      "reputationPoints": 67,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
-      "verificationsCount": 5,
+      "verificationsCount": 4,
       "communityContributionsCount": 6,
       "selectedCommunity": "Secunderabad",
       "isCoordinator": false
@@ -453,10 +453,10 @@
       "name": "Nikhil Reddy",
       "email": "nikhil@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8247025014",
+      "mobile": "8677622225",
       "location": "Secunderabad, Ward Area 3",
       "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 67,
+      "reputationPoints": 69,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
@@ -469,14 +469,14 @@
       "name": "Divya Teja",
       "email": "divyateja@jansetu.org",
       "password": "jansetu123",
-      "mobile": "8243919068",
+      "mobile": "8953077935",
       "location": "Secunderabad, Ward Area 4",
       "avatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
-      "reputationPoints": 50,
+      "reputationPoints": 40,
       "badge": "Civic Reporter",
       "reportsSubmittedCount": 1,
       "verificationsCount": 4,
-      "communityContributionsCount": 1,
+      "communityContributionsCount": 3,
       "selectedCommunity": "Secunderabad",
       "isCoordinator": false
     }
@@ -512,7 +512,8 @@
         "user_coord_obp",
         "user_citizen_old_bowenpally_0"
       ],
-      "confidence": 96,
+      "likedBy": [],
+      "confidence": 89,
       "summary": "AI analyzed the visual indicators for this road damage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Immediate vehicle skid, minor collisions, or pedestrian bone injuries.",
       "responsibleAuthority": "GHMC Road Maintenance Wing",
@@ -522,11 +523,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "3 Days",
-      "createdAt": "2026-06-20T12:58:57.863Z",
-      "updatedAt": "2026-06-22T08:10:57.863Z",
+      "createdAt": "2026-07-10T08:20:16.952Z",
+      "updatedAt": "2026-07-12T03:32:16.952Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 97,
+      "verificationConfidence": 96,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -535,30 +536,30 @@
       "comments": [
         {
           "id": "comm_rep_1_0",
-          "userId": "user_citizen_old_bowenpally_2",
-          "userName": "Meera Bai",
-          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_old_bowenpally_1",
+          "userName": "Rajesh Sekhar",
+          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
-          "createdAt": "2026-07-16T00:52:48.740Z"
+          "text": "Can someone coordinate with the welfare association for a temporary cover?",
+          "createdAt": "2026-08-06T00:34:25.648Z"
         },
         {
           "id": "comm_rep_1_1",
-          "userId": "user_citizen_old_bowenpally_3",
-          "userName": "Venkat Rao",
-          "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_old_bowenpally_1",
+          "userName": "Rajesh Sekhar",
+          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Verified. Let's make sure the coordinator gets GHMC attention.",
-          "createdAt": "2026-07-16T04:52:48.740Z"
+          "text": "Using cold-patch asphalt here would be a quick temporary fix.",
+          "createdAt": "2026-08-06T04:34:25.648Z"
         },
         {
           "id": "comm_rep_1_2",
-          "userId": "user_citizen_old_bowenpally_2",
-          "userName": "Meera Bai",
-          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_old_bowenpally_0",
+          "userName": "Arun Kumar",
+          "userAvatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Fantastic response! Heartfelt thanks to the coordinator and team.",
-          "createdAt": "2026-07-16T08:52:48.740Z"
+          "text": "Finally! A clean and secure pavement stretch once more.",
+          "createdAt": "2026-08-06T08:34:25.648Z"
         },
         {
           "id": "comm_rep_1_3",
@@ -566,8 +567,8 @@
           "userName": "Srinivas Raju",
           "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-16T12:52:48.740Z"
+          "text": "Contractor has been assigned. Pre-repair staging will begin tomorrow morning.",
+          "createdAt": "2026-08-06T12:34:25.648Z"
         }
       ],
       "updates": [
@@ -575,7 +576,7 @@
           "id": "upd_rep_1_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Arun Kumar. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-20T12:58:57.863Z",
+          "timestamp": "2026-07-10T08:20:16.952Z",
           "actorName": "Arun Kumar",
           "actorRole": "Citizen"
         },
@@ -583,7 +584,7 @@
           "id": "upd_rep_1_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Srinivas Raju promoted ticket.",
-          "timestamp": "2026-06-21T17:46:57.863Z",
+          "timestamp": "2026-07-11T13:08:16.952Z",
           "actorName": "Srinivas Raju",
           "actorRole": "Coordinator"
         },
@@ -591,7 +592,7 @@
           "id": "upd_rep_1_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-23T17:46:57.863Z",
+          "timestamp": "2026-07-13T13:08:16.952Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         },
@@ -599,12 +600,11 @@
           "id": "upd_rep_1_4",
           "status": "Resolved",
           "message": "Site repair completed. Surface leveled / lighting restored. Verified closed by ward coordinator.",
-          "timestamp": "2026-06-26T00:58:57.863Z",
+          "timestamp": "2026-07-15T20:20:16.952Z",
           "actorName": "Srinivas Raju",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_2",
@@ -633,7 +633,8 @@
         "user_coord_obp"
       ],
       "resolvedBy": [],
-      "confidence": 90,
+      "likedBy": [],
+      "confidence": 88,
       "summary": "AI analyzed the visual indicators for this streetlight failure report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Assault threat, vehicular blindspot hits, and pedestrian panic.",
       "responsibleAuthority": "TSSPDCL Streetlight Operation Division",
@@ -643,11 +644,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-06-26T12:58:57.864Z",
-      "updatedAt": "2026-06-28T08:10:57.864Z",
+      "createdAt": "2026-07-16T08:20:16.953Z",
+      "updatedAt": "2026-07-18T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 97,
+      "verificationConfidence": 98,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -660,44 +661,26 @@
           "userName": "Meera Bai",
           "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
-          "createdAt": "2026-07-07T19:44:08.393Z"
+          "text": "I live nearby and can confirm this is indeed a major issue.",
+          "createdAt": "2026-07-29T09:10:04.263Z"
         },
         {
           "id": "comm_rep_2_1",
-          "userId": "user_citizen_old_bowenpally_2",
-          "userName": "Meera Bai",
-          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
-          "createdAt": "2026-07-07T23:44:08.393Z"
-        },
-        {
-          "id": "comm_rep_2_2",
           "userId": "user_citizen_old_bowenpally_3",
           "userName": "Venkat Rao",
           "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Volunteers should put some barricade branches to block this spot.",
-          "createdAt": "2026-07-08T03:44:08.393Z"
+          "text": "Passed by this spot today, the hazard is exactly as described.",
+          "createdAt": "2026-07-29T13:10:04.263Z"
         },
         {
-          "id": "comm_rep_2_3",
-          "userId": "user_citizen_old_bowenpally_2",
-          "userName": "Meera Bai",
-          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Agreed, it's been getting worse every week. Thanks for reporting.",
-          "createdAt": "2026-07-08T07:44:08.393Z"
-        },
-        {
-          "id": "comm_rep_2_4",
+          "id": "comm_rep_2_2",
           "userId": "user_coord_obp",
           "userName": "Srinivas Raju",
           "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Contractor has been assigned. Pre-repair staging will begin tomorrow morning.",
-          "createdAt": "2026-07-08T11:44:08.393Z"
+          "text": "Glad to confirm the site has been inspected and fully restored. Case closed!",
+          "createdAt": "2026-07-29T17:10:04.263Z"
         }
       ],
       "updates": [
@@ -705,7 +688,7 @@
           "id": "upd_rep_2_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Rajesh Sekhar. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-26T12:58:57.864Z",
+          "timestamp": "2026-07-16T08:20:16.953Z",
           "actorName": "Rajesh Sekhar",
           "actorRole": "Citizen"
         },
@@ -713,7 +696,7 @@
           "id": "upd_rep_2_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Srinivas Raju promoted ticket.",
-          "timestamp": "2026-06-27T17:46:57.864Z",
+          "timestamp": "2026-07-17T13:08:16.953Z",
           "actorName": "Srinivas Raju",
           "actorRole": "Coordinator"
         },
@@ -721,12 +704,11 @@
           "id": "upd_rep_2_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-29T17:46:57.864Z",
+          "timestamp": "2026-07-19T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_3",
@@ -755,7 +737,8 @@
         "user_coord_obp"
       ],
       "resolvedBy": [],
-      "confidence": 88,
+      "likedBy": [],
+      "confidence": 94,
       "summary": "AI analyzed the visual indicators for this water leakage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Basement structural damping and immense clean water waste.",
       "responsibleAuthority": "Hyderabad Metropolitan Water Supply and Sewerage Board (HMWS&SB)",
@@ -765,11 +748,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-06-29T12:58:57.864Z",
-      "updatedAt": "2026-07-01T08:10:57.864Z",
+      "createdAt": "2026-07-19T08:20:16.953Z",
+      "updatedAt": "2026-07-21T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 97,
+      "verificationConfidence": 96,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -778,30 +761,39 @@
       "comments": [
         {
           "id": "comm_rep_3_0",
-          "userId": "user_citizen_old_bowenpally_1",
-          "userName": "Rajesh Sekhar",
-          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_old_bowenpally_2",
+          "userName": "Meera Bai",
+          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Completely unacceptable. It's right near a school zone as well.",
-          "createdAt": "2026-07-18T09:17:31.524Z"
+          "text": "Yes, upvoted this. It's highly unsafe for elderly walkers.",
+          "createdAt": "2026-07-24T20:34:36.204Z"
         },
         {
           "id": "comm_rep_3_1",
+          "userId": "user_citizen_old_bowenpally_2",
+          "userName": "Meera Bai",
+          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Absolute nightmare during traffic hours. Vehicles swerve to avoid this.",
+          "createdAt": "2026-07-25T00:34:36.204Z"
+        },
+        {
+          "id": "comm_rep_3_2",
           "userId": "user_citizen_old_bowenpally_3",
           "userName": "Venkat Rao",
           "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Using cold-patch asphalt here would be a quick temporary fix.",
-          "createdAt": "2026-07-18T13:17:31.524Z"
+          "text": "Yes, upvoted this. It's highly unsafe for elderly walkers.",
+          "createdAt": "2026-07-25T04:34:36.204Z"
         },
         {
-          "id": "comm_rep_3_2",
+          "id": "comm_rep_3_3",
           "userId": "user_coord_obp",
           "userName": "Srinivas Raju",
           "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-18T17:17:31.524Z"
+          "text": "Thank you for reporting. Dispatched a field coordinator to document and verify.",
+          "createdAt": "2026-07-25T08:34:36.204Z"
         }
       ],
       "updates": [
@@ -809,7 +801,7 @@
           "id": "upd_rep_3_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Meera Bai. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-29T12:58:57.864Z",
+          "timestamp": "2026-07-19T08:20:16.953Z",
           "actorName": "Meera Bai",
           "actorRole": "Citizen"
         },
@@ -817,12 +809,11 @@
           "id": "upd_rep_3_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Srinivas Raju promoted ticket.",
-          "timestamp": "2026-06-30T17:46:57.864Z",
+          "timestamp": "2026-07-20T13:08:16.953Z",
           "actorName": "Srinivas Raju",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_4",
@@ -842,12 +833,14 @@
       "severity": "High",
       "priority": "High",
       "status": "Reported",
-      "verificationCount": 1,
+      "verificationCount": 2,
       "confirmedBy": [
-        "user_citizen_old_bowenpally_0"
+        "user_citizen_old_bowenpally_0",
+        "user_citizen_old_bowenpally_1"
       ],
       "resolvedBy": [],
-      "confidence": 88,
+      "likedBy": [],
+      "confidence": 89,
       "summary": "AI analyzed the visual indicators for this waste management report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Bacterial infections, stray animal bite risks, and severe toxic stench.",
       "responsibleAuthority": "GHMC Solid Waste Management Division",
@@ -857,11 +850,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-07-05T12:58:57.864Z",
-      "updatedAt": "2026-07-07T08:10:57.864Z",
+      "createdAt": "2026-07-25T08:20:16.953Z",
+      "updatedAt": "2026-07-27T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 94,
+      "verificationConfidence": 98,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -874,35 +867,26 @@
           "userName": "Arun Kumar",
           "userAvatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "I live nearby and can confirm this is indeed a major issue.",
-          "createdAt": "2026-07-14T00:18:15.596Z"
+          "text": "The ward coordinator should address this immediately in the next assembly.",
+          "createdAt": "2026-07-28T17:41:07.982Z"
         },
         {
           "id": "comm_rep_4_1",
-          "userId": "user_citizen_old_bowenpally_0",
-          "userName": "Arun Kumar",
-          "userAvatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_old_bowenpally_1",
+          "userName": "Rajesh Sekhar",
+          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "This is extremely hazardous! I had a near-miss here last night.",
-          "createdAt": "2026-07-14T04:18:15.596Z"
+          "text": "Completely unacceptable. It's right near a school zone as well.",
+          "createdAt": "2026-07-28T21:41:07.982Z"
         },
         {
           "id": "comm_rep_4_2",
-          "userId": "user_citizen_old_bowenpally_3",
-          "userName": "Venkat Rao",
-          "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "This is extremely hazardous! I had a near-miss here last night.",
-          "createdAt": "2026-07-14T08:18:15.596Z"
-        },
-        {
-          "id": "comm_rep_4_3",
           "userId": "user_coord_obp",
           "userName": "Srinivas Raju",
           "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
           "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-14T12:18:15.596Z"
+          "createdAt": "2026-07-29T01:41:07.982Z"
         }
       ],
       "updates": [
@@ -910,12 +894,11 @@
           "id": "upd_rep_4_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Venkat Rao. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-05T12:58:57.864Z",
+          "timestamp": "2026-07-25T08:20:16.953Z",
           "actorName": "Venkat Rao",
           "actorRole": "Citizen"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_5",
@@ -944,7 +927,8 @@
         "user_coord_obp"
       ],
       "resolvedBy": [],
-      "confidence": 91,
+      "likedBy": [],
+      "confidence": 93,
       "summary": "AI analyzed the visual indicators for this drainage issue report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Slippery roads, mosquito breeding pools, and toxic suds exposure.",
       "responsibleAuthority": "HMWS&SB Sewerage Operations",
@@ -954,11 +938,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "5 Days",
-      "createdAt": "2026-07-11T12:58:57.864Z",
-      "updatedAt": "2026-07-13T08:10:57.864Z",
+      "createdAt": "2026-07-31T08:20:16.953Z",
+      "updatedAt": "2026-08-02T03:32:16.953Z",
       "isEscalated": true,
       "isHighlighted": false,
-      "verificationConfidence": 96,
+      "verificationConfidence": 97,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -967,21 +951,21 @@
       "comments": [
         {
           "id": "comm_rep_5_0",
-          "userId": "user_citizen_old_bowenpally_2",
-          "userName": "Meera Bai",
-          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_old_bowenpally_0",
+          "userName": "Arun Kumar",
+          "userAvatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Volunteers should put some barricade branches to block this spot.",
-          "createdAt": "2026-07-09T17:45:14.281Z"
+          "text": "Yes, upvoted this. It's highly unsafe for elderly walkers.",
+          "createdAt": "2026-07-30T04:49:48.815Z"
         },
         {
           "id": "comm_rep_5_1",
-          "userId": "user_citizen_old_bowenpally_3",
-          "userName": "Venkat Rao",
-          "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_old_bowenpally_1",
+          "userName": "Rajesh Sekhar",
+          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "This is extremely hazardous! I had a near-miss here last night.",
-          "createdAt": "2026-07-09T21:45:14.281Z"
+          "text": "Yes, upvoted this. It's highly unsafe for elderly walkers.",
+          "createdAt": "2026-07-30T08:49:48.815Z"
         },
         {
           "id": "comm_rep_5_2",
@@ -989,17 +973,26 @@
           "userName": "Arun Kumar",
           "userAvatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Completely unacceptable. It's right near a school zone as well.",
-          "createdAt": "2026-07-10T01:45:14.281Z"
+          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
+          "createdAt": "2026-07-30T12:49:48.815Z"
         },
         {
           "id": "comm_rep_5_3",
+          "userId": "user_citizen_old_bowenpally_2",
+          "userName": "Meera Bai",
+          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
+          "createdAt": "2026-07-30T16:49:48.815Z"
+        },
+        {
+          "id": "comm_rep_5_4",
           "userId": "user_coord_obp",
           "userName": "Srinivas Raju",
           "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Contractor has been assigned. Pre-repair staging will begin tomorrow morning.",
-          "createdAt": "2026-07-10T05:45:14.281Z"
+          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
+          "createdAt": "2026-07-30T20:49:48.815Z"
         }
       ],
       "updates": [
@@ -1007,7 +1000,7 @@
           "id": "upd_rep_5_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Arun Kumar. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-11T12:58:57.864Z",
+          "timestamp": "2026-07-31T08:20:16.953Z",
           "actorName": "Arun Kumar",
           "actorRole": "Citizen"
         },
@@ -1015,7 +1008,7 @@
           "id": "upd_rep_5_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Srinivas Raju promoted ticket.",
-          "timestamp": "2026-07-12T17:46:57.864Z",
+          "timestamp": "2026-08-01T13:08:16.953Z",
           "actorName": "Srinivas Raju",
           "actorRole": "Coordinator"
         },
@@ -1023,12 +1016,11 @@
           "id": "upd_rep_5_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-07-14T17:46:57.864Z",
+          "timestamp": "2026-08-03T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_6",
@@ -1060,7 +1052,8 @@
         "user_coord_nbp",
         "user_citizen_new_bowenpally_0"
       ],
-      "confidence": 91,
+      "likedBy": [],
+      "confidence": 92,
       "summary": "AI analyzed the visual indicators for this road damage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Immediate vehicle skid, minor collisions, or pedestrian bone injuries.",
       "responsibleAuthority": "GHMC Road Maintenance Wing",
@@ -1070,11 +1063,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "3 Days",
-      "createdAt": "2026-06-19T12:58:57.864Z",
-      "updatedAt": "2026-06-21T08:10:57.864Z",
+      "createdAt": "2026-07-09T08:20:16.953Z",
+      "updatedAt": "2026-07-11T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 95,
+      "verificationConfidence": 96,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -1087,35 +1080,26 @@
           "userName": "Abdul Rahim",
           "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Passed by this spot today, the hazard is exactly as described.",
-          "createdAt": "2026-07-08T22:20:29.916Z"
+          "text": "Absolutely correct. The street is completely dark here after hours.",
+          "createdAt": "2026-08-01T22:05:08.861Z"
         },
         {
           "id": "comm_rep_6_1",
-          "userId": "user_citizen_new_bowenpally_0",
-          "userName": "Sai Teja",
-          "userAvatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_new_bowenpally_1",
+          "userName": "Abdul Rahim",
+          "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Agreed, it's been getting worse every week. Thanks for reporting.",
-          "createdAt": "2026-07-09T02:20:29.916Z"
+          "text": "Finally! A clean and secure pavement stretch once more.",
+          "createdAt": "2026-08-02T02:05:08.861Z"
         },
         {
           "id": "comm_rep_6_2",
-          "userId": "user_citizen_new_bowenpally_2",
-          "userName": "Divya Reddy",
-          "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "So glad this has been resolved. The lane feels completely safe again.",
-          "createdAt": "2026-07-09T06:20:29.916Z"
-        },
-        {
-          "id": "comm_rep_6_3",
           "userId": "user_coord_nbp",
           "userName": "Ananya Rao",
           "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Glad to confirm the site has been inspected and fully restored. Case closed!",
-          "createdAt": "2026-07-09T10:20:29.916Z"
+          "text": "Contractor has been assigned. Pre-repair staging will begin tomorrow morning.",
+          "createdAt": "2026-08-02T06:05:08.861Z"
         }
       ],
       "updates": [
@@ -1123,7 +1107,7 @@
           "id": "upd_rep_6_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Sai Teja. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-19T12:58:57.864Z",
+          "timestamp": "2026-07-09T08:20:16.953Z",
           "actorName": "Sai Teja",
           "actorRole": "Citizen"
         },
@@ -1131,7 +1115,7 @@
           "id": "upd_rep_6_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Ananya Rao promoted ticket.",
-          "timestamp": "2026-06-20T17:46:57.864Z",
+          "timestamp": "2026-07-10T13:08:16.953Z",
           "actorName": "Ananya Rao",
           "actorRole": "Coordinator"
         },
@@ -1139,7 +1123,7 @@
           "id": "upd_rep_6_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-22T17:46:57.864Z",
+          "timestamp": "2026-07-12T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         },
@@ -1147,12 +1131,11 @@
           "id": "upd_rep_6_4",
           "status": "Resolved",
           "message": "Site repair completed. Surface leveled / lighting restored. Verified closed by ward coordinator.",
-          "timestamp": "2026-06-25T00:58:57.864Z",
+          "timestamp": "2026-07-14T20:20:16.953Z",
           "actorName": "Ananya Rao",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_7",
@@ -1181,6 +1164,7 @@
         "user_coord_nbp"
       ],
       "resolvedBy": [],
+      "likedBy": [],
       "confidence": 97,
       "summary": "AI analyzed the visual indicators for this streetlight failure report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Assault threat, vehicular blindspot hits, and pedestrian panic.",
@@ -1191,11 +1175,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-06-25T12:58:57.864Z",
-      "updatedAt": "2026-06-27T08:10:57.864Z",
+      "createdAt": "2026-07-15T08:20:16.953Z",
+      "updatedAt": "2026-07-17T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 94,
+      "verificationConfidence": 97,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -1204,30 +1188,48 @@
       "comments": [
         {
           "id": "comm_rep_7_0",
-          "userId": "user_citizen_new_bowenpally_0",
-          "userName": "Sai Teja",
-          "userAvatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Passed by this spot today, the hazard is exactly as described.",
-          "createdAt": "2026-07-07T05:02:38.328Z"
-        },
-        {
-          "id": "comm_rep_7_1",
           "userId": "user_citizen_new_bowenpally_2",
           "userName": "Divya Reddy",
           "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
           "text": "Using cold-patch asphalt here would be a quick temporary fix.",
-          "createdAt": "2026-07-07T09:02:38.328Z"
+          "createdAt": "2026-08-05T13:59:07.661Z"
+        },
+        {
+          "id": "comm_rep_7_1",
+          "userId": "user_citizen_new_bowenpally_3",
+          "userName": "Sandeep Kumar",
+          "userAvatar": "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Absolutely correct. The street is completely dark here after hours.",
+          "createdAt": "2026-08-05T17:59:07.661Z"
         },
         {
           "id": "comm_rep_7_2",
+          "userId": "user_citizen_new_bowenpally_1",
+          "userName": "Abdul Rahim",
+          "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Completely unacceptable. It's right near a school zone as well.",
+          "createdAt": "2026-08-05T21:59:07.661Z"
+        },
+        {
+          "id": "comm_rep_7_3",
+          "userId": "user_citizen_new_bowenpally_2",
+          "userName": "Divya Reddy",
+          "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Absolute nightmare during traffic hours. Vehicles swerve to avoid this.",
+          "createdAt": "2026-08-06T01:59:07.661Z"
+        },
+        {
+          "id": "comm_rep_7_4",
           "userId": "user_coord_nbp",
           "userName": "Ananya Rao",
           "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Excellent documentation. I am tagging the zonal commissioner to prioritize resolution.",
-          "createdAt": "2026-07-07T13:02:38.328Z"
+          "text": "Glad to confirm the site has been inspected and fully restored. Case closed!",
+          "createdAt": "2026-08-06T05:59:07.661Z"
         }
       ],
       "updates": [
@@ -1235,7 +1237,7 @@
           "id": "upd_rep_7_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Abdul Rahim. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-25T12:58:57.864Z",
+          "timestamp": "2026-07-15T08:20:16.953Z",
           "actorName": "Abdul Rahim",
           "actorRole": "Citizen"
         },
@@ -1243,7 +1245,7 @@
           "id": "upd_rep_7_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Ananya Rao promoted ticket.",
-          "timestamp": "2026-06-26T17:46:57.864Z",
+          "timestamp": "2026-07-16T13:08:16.953Z",
           "actorName": "Ananya Rao",
           "actorRole": "Coordinator"
         },
@@ -1251,12 +1253,11 @@
           "id": "upd_rep_7_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-28T17:46:57.864Z",
+          "timestamp": "2026-07-18T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_8",
@@ -1285,7 +1286,8 @@
         "user_coord_nbp"
       ],
       "resolvedBy": [],
-      "confidence": 88,
+      "likedBy": [],
+      "confidence": 93,
       "summary": "AI analyzed the visual indicators for this water leakage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Basement structural damping and immense clean water waste.",
       "responsibleAuthority": "Hyderabad Metropolitan Water Supply and Sewerage Board (HMWS&SB)",
@@ -1295,11 +1297,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-07-01T12:58:57.864Z",
-      "updatedAt": "2026-07-03T08:10:57.864Z",
+      "createdAt": "2026-07-21T08:20:16.953Z",
+      "updatedAt": "2026-07-23T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 96,
+      "verificationConfidence": 95,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -1312,17 +1314,17 @@
           "userName": "Sandeep Kumar",
           "userAvatar": "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
-          "createdAt": "2026-07-11T04:27:19.601Z"
+          "text": "Can someone coordinate with the welfare association for a temporary cover?",
+          "createdAt": "2026-07-28T08:32:13.402Z"
         },
         {
           "id": "comm_rep_8_1",
-          "userId": "user_citizen_new_bowenpally_3",
-          "userName": "Sandeep Kumar",
-          "userAvatar": "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_new_bowenpally_2",
+          "userName": "Divya Reddy",
+          "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Verified. Let's make sure the coordinator gets GHMC attention.",
-          "createdAt": "2026-07-11T08:27:19.601Z"
+          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
+          "createdAt": "2026-07-28T12:32:13.402Z"
         },
         {
           "id": "comm_rep_8_2",
@@ -1330,8 +1332,8 @@
           "userName": "Ananya Rao",
           "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Glad to confirm the site has been inspected and fully restored. Case closed!",
-          "createdAt": "2026-07-11T12:27:19.601Z"
+          "text": "Contractor has been assigned. Pre-repair staging will begin tomorrow morning.",
+          "createdAt": "2026-07-28T16:32:13.402Z"
         }
       ],
       "updates": [
@@ -1339,7 +1341,7 @@
           "id": "upd_rep_8_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Divya Reddy. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-01T12:58:57.864Z",
+          "timestamp": "2026-07-21T08:20:16.953Z",
           "actorName": "Divya Reddy",
           "actorRole": "Citizen"
         },
@@ -1347,12 +1349,11 @@
           "id": "upd_rep_8_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Ananya Rao promoted ticket.",
-          "timestamp": "2026-07-02T17:46:57.864Z",
+          "timestamp": "2026-07-22T13:08:16.953Z",
           "actorName": "Ananya Rao",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_9",
@@ -1377,7 +1378,8 @@
         "user_citizen_new_bowenpally_0"
       ],
       "resolvedBy": [],
-      "confidence": 89,
+      "likedBy": [],
+      "confidence": 93,
       "summary": "AI analyzed the visual indicators for this waste management report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Bacterial infections, stray animal bite risks, and severe toxic stench.",
       "responsibleAuthority": "GHMC Solid Waste Management Division",
@@ -1387,8 +1389,8 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-07-04T12:58:57.865Z",
-      "updatedAt": "2026-07-06T08:10:57.865Z",
+      "createdAt": "2026-07-24T08:20:16.953Z",
+      "updatedAt": "2026-07-26T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
       "verificationConfidence": 95,
@@ -1404,17 +1406,17 @@
           "userName": "Sandeep Kumar",
           "userAvatar": "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Agreed, it's been getting worse every week. Thanks for reporting.",
-          "createdAt": "2026-07-14T20:32:46.034Z"
+          "text": "Volunteers should put some barricade branches to block this spot.",
+          "createdAt": "2026-07-31T09:57:39.229Z"
         },
         {
           "id": "comm_rep_9_1",
-          "userId": "user_citizen_new_bowenpally_2",
-          "userName": "Divya Reddy",
-          "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_new_bowenpally_1",
+          "userName": "Abdul Rahim",
+          "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "I live nearby and can confirm this is indeed a major issue.",
-          "createdAt": "2026-07-15T00:32:46.034Z"
+          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
+          "createdAt": "2026-07-31T13:57:39.229Z"
         },
         {
           "id": "comm_rep_9_2",
@@ -1422,17 +1424,26 @@
           "userName": "Sai Teja",
           "userAvatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Agreed, it's been getting worse every week. Thanks for reporting.",
-          "createdAt": "2026-07-15T04:32:46.034Z"
+          "text": "Volunteers should put some barricade branches to block this spot.",
+          "createdAt": "2026-07-31T17:57:39.229Z"
         },
         {
           "id": "comm_rep_9_3",
+          "userId": "user_citizen_new_bowenpally_1",
+          "userName": "Abdul Rahim",
+          "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
+          "createdAt": "2026-07-31T21:57:39.229Z"
+        },
+        {
+          "id": "comm_rep_9_4",
           "userId": "user_coord_nbp",
           "userName": "Ananya Rao",
           "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-15T08:32:46.034Z"
+          "text": "Glad to confirm the site has been inspected and fully restored. Case closed!",
+          "createdAt": "2026-08-01T01:57:39.229Z"
         }
       ],
       "updates": [
@@ -1440,12 +1451,11 @@
           "id": "upd_rep_9_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Sandeep Kumar. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-04T12:58:57.865Z",
+          "timestamp": "2026-07-24T08:20:16.953Z",
           "actorName": "Sandeep Kumar",
           "actorRole": "Citizen"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_10",
@@ -1474,7 +1484,8 @@
         "user_coord_nbp"
       ],
       "resolvedBy": [],
-      "confidence": 89,
+      "likedBy": [],
+      "confidence": 93,
       "summary": "AI analyzed the visual indicators for this drainage issue report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Slippery roads, mosquito breeding pools, and toxic suds exposure.",
       "responsibleAuthority": "HMWS&SB Sewerage Operations",
@@ -1484,11 +1495,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "5 Days",
-      "createdAt": "2026-07-10T12:58:57.865Z",
-      "updatedAt": "2026-07-12T08:10:57.865Z",
+      "createdAt": "2026-07-30T08:20:16.953Z",
+      "updatedAt": "2026-08-01T03:32:16.953Z",
       "isEscalated": true,
       "isHighlighted": false,
-      "verificationConfidence": 95,
+      "verificationConfidence": 98,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -1497,39 +1508,48 @@
       "comments": [
         {
           "id": "comm_rep_10_0",
+          "userId": "user_citizen_new_bowenpally_3",
+          "userName": "Sandeep Kumar",
+          "userAvatar": "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
+          "createdAt": "2026-08-06T03:03:03.283Z"
+        },
+        {
+          "id": "comm_rep_10_1",
           "userId": "user_citizen_new_bowenpally_0",
           "userName": "Sai Teja",
           "userAvatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Volunteers should put some barricade branches to block this spot.",
-          "createdAt": "2026-07-13T02:48:20.807Z"
-        },
-        {
-          "id": "comm_rep_10_1",
-          "userId": "user_citizen_new_bowenpally_1",
-          "userName": "Abdul Rahim",
-          "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Verified. Let's make sure the coordinator gets GHMC attention.",
-          "createdAt": "2026-07-13T06:48:20.807Z"
+          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
+          "createdAt": "2026-08-06T07:03:03.283Z"
         },
         {
           "id": "comm_rep_10_2",
-          "userId": "user_citizen_new_bowenpally_1",
-          "userName": "Abdul Rahim",
-          "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_new_bowenpally_3",
+          "userName": "Sandeep Kumar",
+          "userAvatar": "https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
-          "createdAt": "2026-07-13T10:48:20.807Z"
+          "text": "This is extremely hazardous! I had a near-miss here last night.",
+          "createdAt": "2026-08-06T11:03:03.283Z"
         },
         {
           "id": "comm_rep_10_3",
+          "userId": "user_citizen_new_bowenpally_2",
+          "userName": "Divya Reddy",
+          "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Absolutely correct. The street is completely dark here after hours.",
+          "createdAt": "2026-08-06T15:03:03.283Z"
+        },
+        {
+          "id": "comm_rep_10_4",
           "userId": "user_coord_nbp",
           "userName": "Ananya Rao",
           "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Excellent documentation. I am tagging the zonal commissioner to prioritize resolution.",
-          "createdAt": "2026-07-13T14:48:20.807Z"
+          "text": "Glad to confirm the site has been inspected and fully restored. Case closed!",
+          "createdAt": "2026-08-06T19:03:03.283Z"
         }
       ],
       "updates": [
@@ -1537,7 +1557,7 @@
           "id": "upd_rep_10_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Sai Teja. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-10T12:58:57.865Z",
+          "timestamp": "2026-07-30T08:20:16.953Z",
           "actorName": "Sai Teja",
           "actorRole": "Citizen"
         },
@@ -1545,7 +1565,7 @@
           "id": "upd_rep_10_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Ananya Rao promoted ticket.",
-          "timestamp": "2026-07-11T17:46:57.865Z",
+          "timestamp": "2026-07-31T13:08:16.953Z",
           "actorName": "Ananya Rao",
           "actorRole": "Coordinator"
         },
@@ -1553,12 +1573,11 @@
           "id": "upd_rep_10_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-07-13T17:46:57.865Z",
+          "timestamp": "2026-08-02T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_11",
@@ -1590,7 +1609,8 @@
         "user_coord_kkp",
         "user_citizen_kukatpally_0"
       ],
-      "confidence": 96,
+      "likedBy": [],
+      "confidence": 90,
       "summary": "AI analyzed the visual indicators for this road damage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Immediate vehicle skid, minor collisions, or pedestrian bone injuries.",
       "responsibleAuthority": "GHMC Road Maintenance Wing",
@@ -1600,11 +1620,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "3 Days",
-      "createdAt": "2026-06-21T12:58:57.865Z",
-      "updatedAt": "2026-06-23T08:10:57.865Z",
+      "createdAt": "2026-07-11T08:20:16.953Z",
+      "updatedAt": "2026-07-13T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 94,
+      "verificationConfidence": 96,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -1617,17 +1637,17 @@
           "userName": "Naveen Goud",
           "userAvatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
-          "createdAt": "2026-07-14T08:09:33.899Z"
+          "text": "We should place a caution sign or reflective tape here to warn drivers.",
+          "createdAt": "2026-08-05T08:53:56.494Z"
         },
         {
           "id": "comm_rep_11_1",
-          "userId": "user_citizen_kukatpally_2",
-          "userName": "Kavitha Nair",
-          "userAvatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_kukatpally_0",
+          "userName": "Priyanka Sen",
+          "userAvatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "So glad this has been resolved. The lane feels completely safe again.",
-          "createdAt": "2026-07-14T12:09:33.899Z"
+          "text": "Great job by JanSetu and the municipal contractors! Highly appreciated.",
+          "createdAt": "2026-08-05T12:53:56.494Z"
         },
         {
           "id": "comm_rep_11_2",
@@ -1635,8 +1655,8 @@
           "userName": "Pranathi Reddy",
           "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "I have officially registered this under priority ticket with GHMC ward office. Standing by.",
-          "createdAt": "2026-07-14T16:09:33.899Z"
+          "text": "Thank you for reporting. Dispatched a field coordinator to document and verify.",
+          "createdAt": "2026-08-05T16:53:56.494Z"
         }
       ],
       "updates": [
@@ -1644,7 +1664,7 @@
           "id": "upd_rep_11_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Priyanka Sen. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-21T12:58:57.865Z",
+          "timestamp": "2026-07-11T08:20:16.953Z",
           "actorName": "Priyanka Sen",
           "actorRole": "Citizen"
         },
@@ -1652,7 +1672,7 @@
           "id": "upd_rep_11_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Pranathi Reddy promoted ticket.",
-          "timestamp": "2026-06-22T17:46:57.865Z",
+          "timestamp": "2026-07-12T13:08:16.953Z",
           "actorName": "Pranathi Reddy",
           "actorRole": "Coordinator"
         },
@@ -1660,7 +1680,7 @@
           "id": "upd_rep_11_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-24T17:46:57.865Z",
+          "timestamp": "2026-07-14T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         },
@@ -1668,12 +1688,11 @@
           "id": "upd_rep_11_4",
           "status": "Resolved",
           "message": "Site repair completed. Surface leveled / lighting restored. Verified closed by ward coordinator.",
-          "timestamp": "2026-06-27T00:58:57.865Z",
+          "timestamp": "2026-07-16T20:20:16.953Z",
           "actorName": "Pranathi Reddy",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_12",
@@ -1702,7 +1721,8 @@
         "user_coord_kkp"
       ],
       "resolvedBy": [],
-      "confidence": 91,
+      "likedBy": [],
+      "confidence": 90,
       "summary": "AI analyzed the visual indicators for this streetlight failure report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Assault threat, vehicular blindspot hits, and pedestrian panic.",
       "responsibleAuthority": "TSSPDCL Streetlight Operation Division",
@@ -1712,11 +1732,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-06-24T12:58:57.865Z",
-      "updatedAt": "2026-06-26T08:10:57.865Z",
+      "createdAt": "2026-07-14T08:20:16.953Z",
+      "updatedAt": "2026-07-16T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 95,
+      "verificationConfidence": 98,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -1729,26 +1749,44 @@
           "userName": "Mahesh Babu",
           "userAvatar": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
-          "createdAt": "2026-07-13T22:27:02.451Z"
+          "text": "Can someone coordinate with the welfare association for a temporary cover?",
+          "createdAt": "2026-08-03T07:46:12.573Z"
         },
         {
           "id": "comm_rep_12_1",
-          "userId": "user_citizen_kukatpally_3",
-          "userName": "Naveen Goud",
-          "userAvatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_kukatpally_0",
+          "userName": "Priyanka Sen",
+          "userAvatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Passed by this spot today, the hazard is exactly as described.",
-          "createdAt": "2026-07-14T02:27:02.451Z"
+          "text": "I live nearby and can confirm this is indeed a major issue.",
+          "createdAt": "2026-08-03T11:46:12.573Z"
         },
         {
           "id": "comm_rep_12_2",
+          "userId": "user_citizen_kukatpally_1",
+          "userName": "Mahesh Babu",
+          "userAvatar": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "I live nearby and can confirm this is indeed a major issue.",
+          "createdAt": "2026-08-03T15:46:12.573Z"
+        },
+        {
+          "id": "comm_rep_12_3",
+          "userId": "user_citizen_kukatpally_2",
+          "userName": "Kavitha Nair",
+          "userAvatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "I live nearby and can confirm this is indeed a major issue.",
+          "createdAt": "2026-08-03T19:46:12.573Z"
+        },
+        {
+          "id": "comm_rep_12_4",
           "userId": "user_coord_kkp",
           "userName": "Pranathi Reddy",
           "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Excellent documentation. I am tagging the zonal commissioner to prioritize resolution.",
-          "createdAt": "2026-07-14T06:27:02.451Z"
+          "text": "Glad to confirm the site has been inspected and fully restored. Case closed!",
+          "createdAt": "2026-08-03T23:46:12.573Z"
         }
       ],
       "updates": [
@@ -1756,7 +1794,7 @@
           "id": "upd_rep_12_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Mahesh Babu. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-24T12:58:57.865Z",
+          "timestamp": "2026-07-14T08:20:16.953Z",
           "actorName": "Mahesh Babu",
           "actorRole": "Citizen"
         },
@@ -1764,7 +1802,7 @@
           "id": "upd_rep_12_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Pranathi Reddy promoted ticket.",
-          "timestamp": "2026-06-25T17:46:57.865Z",
+          "timestamp": "2026-07-15T13:08:16.953Z",
           "actorName": "Pranathi Reddy",
           "actorRole": "Coordinator"
         },
@@ -1772,12 +1810,11 @@
           "id": "upd_rep_12_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-27T17:46:57.865Z",
+          "timestamp": "2026-07-17T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_13",
@@ -1806,6 +1843,7 @@
         "user_coord_kkp"
       ],
       "resolvedBy": [],
+      "likedBy": [],
       "confidence": 88,
       "summary": "AI analyzed the visual indicators for this water leakage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Basement structural damping and immense clean water waste.",
@@ -1816,11 +1854,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-06-30T12:58:57.865Z",
-      "updatedAt": "2026-07-02T08:10:57.865Z",
+      "createdAt": "2026-07-20T08:20:16.953Z",
+      "updatedAt": "2026-07-22T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 97,
+      "verificationConfidence": 95,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -1829,48 +1867,39 @@
       "comments": [
         {
           "id": "comm_rep_13_0",
-          "userId": "user_citizen_kukatpally_2",
-          "userName": "Kavitha Nair",
-          "userAvatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
-          "createdAt": "2026-07-13T13:27:35.250Z"
-        },
-        {
-          "id": "comm_rep_13_1",
-          "userId": "user_citizen_kukatpally_0",
-          "userName": "Priyanka Sen",
-          "userAvatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Yes, upvoted this. It's highly unsafe for elderly walkers.",
-          "createdAt": "2026-07-13T17:27:35.250Z"
-        },
-        {
-          "id": "comm_rep_13_2",
           "userId": "user_citizen_kukatpally_1",
           "userName": "Mahesh Babu",
           "userAvatar": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Can someone coordinate with the welfare association for a temporary cover?",
-          "createdAt": "2026-07-13T21:27:35.250Z"
+          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
+          "createdAt": "2026-08-04T19:09:18.348Z"
+        },
+        {
+          "id": "comm_rep_13_1",
+          "userId": "user_citizen_kukatpally_3",
+          "userName": "Naveen Goud",
+          "userAvatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Agreed, it's been getting worse every week. Thanks for reporting.",
+          "createdAt": "2026-08-04T23:09:18.348Z"
+        },
+        {
+          "id": "comm_rep_13_2",
+          "userId": "user_citizen_kukatpally_3",
+          "userName": "Naveen Goud",
+          "userAvatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "The ward coordinator should address this immediately in the next assembly.",
+          "createdAt": "2026-08-05T03:09:18.348Z"
         },
         {
           "id": "comm_rep_13_3",
-          "userId": "user_citizen_kukatpally_2",
-          "userName": "Kavitha Nair",
-          "userAvatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
-          "createdAt": "2026-07-14T01:27:35.250Z"
-        },
-        {
-          "id": "comm_rep_13_4",
           "userId": "user_coord_kkp",
           "userName": "Pranathi Reddy",
           "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-14T05:27:35.250Z"
+          "text": "I have officially registered this under priority ticket with GHMC ward office. Standing by.",
+          "createdAt": "2026-08-05T07:09:18.348Z"
         }
       ],
       "updates": [
@@ -1878,7 +1907,7 @@
           "id": "upd_rep_13_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Kavitha Nair. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-30T12:58:57.865Z",
+          "timestamp": "2026-07-20T08:20:16.953Z",
           "actorName": "Kavitha Nair",
           "actorRole": "Citizen"
         },
@@ -1886,12 +1915,11 @@
           "id": "upd_rep_13_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Pranathi Reddy promoted ticket.",
-          "timestamp": "2026-07-01T17:46:57.865Z",
+          "timestamp": "2026-07-21T13:08:16.953Z",
           "actorName": "Pranathi Reddy",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_14",
@@ -1916,7 +1944,8 @@
         "user_citizen_kukatpally_0"
       ],
       "resolvedBy": [],
-      "confidence": 94,
+      "likedBy": [],
+      "confidence": 96,
       "summary": "AI analyzed the visual indicators for this waste management report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Bacterial infections, stray animal bite risks, and severe toxic stench.",
       "responsibleAuthority": "GHMC Solid Waste Management Division",
@@ -1926,11 +1955,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-07-06T12:58:57.865Z",
-      "updatedAt": "2026-07-08T08:10:57.865Z",
+      "createdAt": "2026-07-26T08:20:16.953Z",
+      "updatedAt": "2026-07-28T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 97,
+      "verificationConfidence": 96,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -1939,48 +1968,39 @@
       "comments": [
         {
           "id": "comm_rep_14_0",
-          "userId": "user_citizen_kukatpally_2",
-          "userName": "Kavitha Nair",
-          "userAvatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Can someone coordinate with the welfare association for a temporary cover?",
-          "createdAt": "2026-07-12T16:07:21.559Z"
-        },
-        {
-          "id": "comm_rep_14_1",
-          "userId": "user_citizen_kukatpally_1",
-          "userName": "Mahesh Babu",
-          "userAvatar": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Agreed, it's been getting worse every week. Thanks for reporting.",
-          "createdAt": "2026-07-12T20:07:21.559Z"
-        },
-        {
-          "id": "comm_rep_14_2",
           "userId": "user_citizen_kukatpally_0",
           "userName": "Priyanka Sen",
           "userAvatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "This is extremely hazardous! I had a near-miss here last night.",
-          "createdAt": "2026-07-13T00:07:21.559Z"
+          "text": "Absolutely correct. The street is completely dark here after hours.",
+          "createdAt": "2026-07-28T09:51:35.293Z"
         },
         {
-          "id": "comm_rep_14_3",
+          "id": "comm_rep_14_1",
+          "userId": "user_citizen_kukatpally_0",
+          "userName": "Priyanka Sen",
+          "userAvatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Verified. Let's make sure the coordinator gets GHMC attention.",
+          "createdAt": "2026-07-28T13:51:35.293Z"
+        },
+        {
+          "id": "comm_rep_14_2",
           "userId": "user_citizen_kukatpally_1",
           "userName": "Mahesh Babu",
           "userAvatar": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
-          "createdAt": "2026-07-13T04:07:21.559Z"
+          "text": "Using cold-patch asphalt here would be a quick temporary fix.",
+          "createdAt": "2026-07-28T17:51:35.293Z"
         },
         {
-          "id": "comm_rep_14_4",
+          "id": "comm_rep_14_3",
           "userId": "user_coord_kkp",
           "userName": "Pranathi Reddy",
           "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Excellent documentation. I am tagging the zonal commissioner to prioritize resolution.",
-          "createdAt": "2026-07-13T08:07:21.559Z"
+          "text": "Thank you for reporting. Dispatched a field coordinator to document and verify.",
+          "createdAt": "2026-07-28T21:51:35.293Z"
         }
       ],
       "updates": [
@@ -1988,12 +2008,11 @@
           "id": "upd_rep_14_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Naveen Goud. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-06T12:58:57.865Z",
+          "timestamp": "2026-07-26T08:20:16.953Z",
           "actorName": "Naveen Goud",
           "actorRole": "Citizen"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_15",
@@ -2022,7 +2041,8 @@
         "user_coord_kkp"
       ],
       "resolvedBy": [],
-      "confidence": 92,
+      "likedBy": [],
+      "confidence": 93,
       "summary": "AI analyzed the visual indicators for this drainage issue report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Slippery roads, mosquito breeding pools, and toxic suds exposure.",
       "responsibleAuthority": "HMWS&SB Sewerage Operations",
@@ -2032,11 +2052,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "5 Days",
-      "createdAt": "2026-07-09T12:58:57.865Z",
-      "updatedAt": "2026-07-11T08:10:57.865Z",
+      "createdAt": "2026-07-29T08:20:16.953Z",
+      "updatedAt": "2026-07-31T03:32:16.953Z",
       "isEscalated": true,
       "isHighlighted": false,
-      "verificationConfidence": 98,
+      "verificationConfidence": 95,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -2045,39 +2065,30 @@
       "comments": [
         {
           "id": "comm_rep_15_0",
-          "userId": "user_citizen_kukatpally_1",
-          "userName": "Mahesh Babu",
-          "userAvatar": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_kukatpally_0",
+          "userName": "Priyanka Sen",
+          "userAvatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Using cold-patch asphalt here would be a quick temporary fix.",
-          "createdAt": "2026-07-04T21:46:23.699Z"
+          "text": "Completely unacceptable. It's right near a school zone as well.",
+          "createdAt": "2026-07-25T07:46:28.674Z"
         },
         {
           "id": "comm_rep_15_1",
-          "userId": "user_citizen_kukatpally_2",
-          "userName": "Kavitha Nair",
-          "userAvatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_kukatpally_3",
+          "userName": "Naveen Goud",
+          "userAvatar": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Agreed, it's been getting worse every week. Thanks for reporting.",
-          "createdAt": "2026-07-05T01:46:23.699Z"
+          "text": "Passed by this spot today, the hazard is exactly as described.",
+          "createdAt": "2026-07-25T11:46:28.674Z"
         },
         {
           "id": "comm_rep_15_2",
-          "userId": "user_citizen_kukatpally_1",
-          "userName": "Mahesh Babu",
-          "userAvatar": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
-          "createdAt": "2026-07-05T05:46:23.699Z"
-        },
-        {
-          "id": "comm_rep_15_3",
           "userId": "user_coord_kkp",
           "userName": "Pranathi Reddy",
           "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-05T09:46:23.699Z"
+          "text": "Thank you for reporting. Dispatched a field coordinator to document and verify.",
+          "createdAt": "2026-07-25T15:46:28.674Z"
         }
       ],
       "updates": [
@@ -2085,7 +2096,7 @@
           "id": "upd_rep_15_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Priyanka Sen. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-09T12:58:57.865Z",
+          "timestamp": "2026-07-29T08:20:16.953Z",
           "actorName": "Priyanka Sen",
           "actorRole": "Citizen"
         },
@@ -2093,7 +2104,7 @@
           "id": "upd_rep_15_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Pranathi Reddy promoted ticket.",
-          "timestamp": "2026-07-10T17:46:57.865Z",
+          "timestamp": "2026-07-30T13:08:16.953Z",
           "actorName": "Pranathi Reddy",
           "actorRole": "Coordinator"
         },
@@ -2101,12 +2112,11 @@
           "id": "upd_rep_15_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-07-12T17:46:57.865Z",
+          "timestamp": "2026-08-01T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_16",
@@ -2138,7 +2148,8 @@
         "user_coord_mdp",
         "user_citizen_madhapur_0"
       ],
-      "confidence": 89,
+      "likedBy": [],
+      "confidence": 91,
       "summary": "AI analyzed the visual indicators for this road damage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Immediate vehicle skid, minor collisions, or pedestrian bone injuries.",
       "responsibleAuthority": "GHMC Road Maintenance Wing",
@@ -2148,11 +2159,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "3 Days",
-      "createdAt": "2026-06-20T12:58:57.865Z",
-      "updatedAt": "2026-06-22T08:10:57.865Z",
+      "createdAt": "2026-07-10T08:20:16.953Z",
+      "updatedAt": "2026-07-12T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 98,
+      "verificationConfidence": 95,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -2165,44 +2176,35 @@
           "userName": "Deepika Padukone",
           "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "We need immediate response from the municipal engineering team on this.",
-          "createdAt": "2026-07-14T01:51:54.993Z"
+          "text": "Passed by this spot today, the hazard is exactly as described.",
+          "createdAt": "2026-08-07T05:05:48.625Z"
         },
         {
           "id": "comm_rep_16_1",
-          "userId": "user_citizen_madhapur_3",
-          "userName": "Deepika Padukone",
-          "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_madhapur_0",
+          "userName": "Harish Rao",
+          "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "We need immediate response from the municipal engineering team on this.",
-          "createdAt": "2026-07-14T05:51:54.993Z"
+          "text": "The ward coordinator should address this immediately in the next assembly.",
+          "createdAt": "2026-08-07T09:05:48.625Z"
         },
         {
           "id": "comm_rep_16_2",
-          "userId": "user_citizen_madhapur_1",
-          "userName": "Swathi Krishna",
-          "userAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_madhapur_2",
+          "userName": "Naresh Naik",
+          "userAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Volunteers should put some barricade branches to block this spot.",
-          "createdAt": "2026-07-14T09:51:54.993Z"
+          "text": "Wow, that repair was fast. Excellent community follow-up.",
+          "createdAt": "2026-08-07T13:05:48.625Z"
         },
         {
           "id": "comm_rep_16_3",
-          "userId": "user_citizen_madhapur_1",
-          "userName": "Swathi Krishna",
-          "userAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Fantastic response! Heartfelt thanks to the coordinator and team.",
-          "createdAt": "2026-07-14T13:51:54.993Z"
-        },
-        {
-          "id": "comm_rep_16_4",
           "userId": "user_coord_mdp",
           "userName": "Kiran Goud",
           "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "I have officially registered this under priority ticket with GHMC ward office. Standing by.",
-          "createdAt": "2026-07-14T17:51:54.993Z"
+          "text": "Thank you for reporting. Dispatched a field coordinator to document and verify.",
+          "createdAt": "2026-08-07T17:05:48.625Z"
         }
       ],
       "updates": [
@@ -2210,7 +2212,7 @@
           "id": "upd_rep_16_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Harish Rao. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-20T12:58:57.865Z",
+          "timestamp": "2026-07-10T08:20:16.953Z",
           "actorName": "Harish Rao",
           "actorRole": "Citizen"
         },
@@ -2218,7 +2220,7 @@
           "id": "upd_rep_16_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Kiran Goud promoted ticket.",
-          "timestamp": "2026-06-21T17:46:57.865Z",
+          "timestamp": "2026-07-11T13:08:16.953Z",
           "actorName": "Kiran Goud",
           "actorRole": "Coordinator"
         },
@@ -2226,7 +2228,7 @@
           "id": "upd_rep_16_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-23T17:46:57.865Z",
+          "timestamp": "2026-07-13T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         },
@@ -2234,12 +2236,11 @@
           "id": "upd_rep_16_4",
           "status": "Resolved",
           "message": "Site repair completed. Surface leveled / lighting restored. Verified closed by ward coordinator.",
-          "timestamp": "2026-06-26T00:58:57.865Z",
+          "timestamp": "2026-07-15T20:20:16.953Z",
           "actorName": "Kiran Goud",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_17",
@@ -2268,7 +2269,8 @@
         "user_coord_mdp"
       ],
       "resolvedBy": [],
-      "confidence": 95,
+      "likedBy": [],
+      "confidence": 94,
       "summary": "AI analyzed the visual indicators for this streetlight failure report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Assault threat, vehicular blindspot hits, and pedestrian panic.",
       "responsibleAuthority": "TSSPDCL Streetlight Operation Division",
@@ -2278,11 +2280,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-06-26T12:58:57.865Z",
-      "updatedAt": "2026-06-28T08:10:57.865Z",
+      "createdAt": "2026-07-16T08:20:16.953Z",
+      "updatedAt": "2026-07-18T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 94,
+      "verificationConfidence": 95,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -2291,12 +2293,12 @@
       "comments": [
         {
           "id": "comm_rep_17_0",
-          "userId": "user_citizen_madhapur_0",
-          "userName": "Harish Rao",
-          "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_madhapur_1",
+          "userName": "Swathi Krishna",
+          "userAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Verified. Let's make sure the coordinator gets GHMC attention.",
-          "createdAt": "2026-07-05T03:14:32.625Z"
+          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
+          "createdAt": "2026-08-06T07:16:09.620Z"
         },
         {
           "id": "comm_rep_17_1",
@@ -2304,17 +2306,35 @@
           "userName": "Deepika Padukone",
           "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Completely unacceptable. It's right near a school zone as well.",
-          "createdAt": "2026-07-05T07:14:32.625Z"
+          "text": "Verified. Let's make sure the coordinator gets GHMC attention.",
+          "createdAt": "2026-08-06T11:16:09.620Z"
         },
         {
           "id": "comm_rep_17_2",
+          "userId": "user_citizen_madhapur_2",
+          "userName": "Naresh Naik",
+          "userAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Completely unacceptable. It's right near a school zone as well.",
+          "createdAt": "2026-08-06T15:16:09.620Z"
+        },
+        {
+          "id": "comm_rep_17_3",
+          "userId": "user_citizen_madhapur_2",
+          "userName": "Naresh Naik",
+          "userAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "We need immediate response from the municipal engineering team on this.",
+          "createdAt": "2026-08-06T19:16:09.620Z"
+        },
+        {
+          "id": "comm_rep_17_4",
           "userId": "user_coord_mdp",
           "userName": "Kiran Goud",
           "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-05T11:14:32.625Z"
+          "text": "Excellent documentation. I am tagging the zonal commissioner to prioritize resolution.",
+          "createdAt": "2026-08-06T23:16:09.620Z"
         }
       ],
       "updates": [
@@ -2322,7 +2342,7 @@
           "id": "upd_rep_17_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Swathi Krishna. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-26T12:58:57.865Z",
+          "timestamp": "2026-07-16T08:20:16.953Z",
           "actorName": "Swathi Krishna",
           "actorRole": "Citizen"
         },
@@ -2330,7 +2350,7 @@
           "id": "upd_rep_17_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Kiran Goud promoted ticket.",
-          "timestamp": "2026-06-27T17:46:57.865Z",
+          "timestamp": "2026-07-17T13:08:16.953Z",
           "actorName": "Kiran Goud",
           "actorRole": "Coordinator"
         },
@@ -2338,12 +2358,11 @@
           "id": "upd_rep_17_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-29T17:46:57.865Z",
+          "timestamp": "2026-07-19T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_18",
@@ -2372,7 +2391,8 @@
         "user_coord_mdp"
       ],
       "resolvedBy": [],
-      "confidence": 94,
+      "likedBy": [],
+      "confidence": 89,
       "summary": "AI analyzed the visual indicators for this water leakage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Basement structural damping and immense clean water waste.",
       "responsibleAuthority": "Hyderabad Metropolitan Water Supply and Sewerage Board (HMWS&SB)",
@@ -2382,11 +2402,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-06-29T12:58:57.865Z",
-      "updatedAt": "2026-07-01T08:10:57.865Z",
+      "createdAt": "2026-07-19T08:20:16.953Z",
+      "updatedAt": "2026-07-21T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 96,
+      "verificationConfidence": 97,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -2399,44 +2419,26 @@
           "userName": "Deepika Padukone",
           "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Completely unacceptable. It's right near a school zone as well.",
-          "createdAt": "2026-07-10T13:35:02.446Z"
+          "text": "We need immediate response from the municipal engineering team on this.",
+          "createdAt": "2026-07-30T12:56:31.943Z"
         },
         {
           "id": "comm_rep_18_1",
-          "userId": "user_citizen_madhapur_2",
-          "userName": "Naresh Naik",
-          "userAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
-          "createdAt": "2026-07-10T17:35:02.446Z"
-        },
-        {
-          "id": "comm_rep_18_2",
-          "userId": "user_citizen_madhapur_2",
-          "userName": "Naresh Naik",
-          "userAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Volunteers should put some barricade branches to block this spot.",
-          "createdAt": "2026-07-10T21:35:02.446Z"
-        },
-        {
-          "id": "comm_rep_18_3",
           "userId": "user_citizen_madhapur_3",
           "userName": "Deepika Padukone",
           "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Absolute nightmare during traffic hours. Vehicles swerve to avoid this.",
-          "createdAt": "2026-07-11T01:35:02.446Z"
+          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
+          "createdAt": "2026-07-30T16:56:31.943Z"
         },
         {
-          "id": "comm_rep_18_4",
+          "id": "comm_rep_18_2",
           "userId": "user_coord_mdp",
           "userName": "Kiran Goud",
           "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Contractor has been assigned. Pre-repair staging will begin tomorrow morning.",
-          "createdAt": "2026-07-11T05:35:02.446Z"
+          "text": "Thank you for reporting. Dispatched a field coordinator to document and verify.",
+          "createdAt": "2026-07-30T20:56:31.943Z"
         }
       ],
       "updates": [
@@ -2444,7 +2446,7 @@
           "id": "upd_rep_18_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Naresh Naik. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-29T12:58:57.865Z",
+          "timestamp": "2026-07-19T08:20:16.953Z",
           "actorName": "Naresh Naik",
           "actorRole": "Citizen"
         },
@@ -2452,12 +2454,11 @@
           "id": "upd_rep_18_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Kiran Goud promoted ticket.",
-          "timestamp": "2026-06-30T17:46:57.865Z",
+          "timestamp": "2026-07-20T13:08:16.953Z",
           "actorName": "Kiran Goud",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_19",
@@ -2477,12 +2478,12 @@
       "severity": "High",
       "priority": "High",
       "status": "Reported",
-      "verificationCount": 2,
+      "verificationCount": 1,
       "confirmedBy": [
-        "user_citizen_madhapur_0",
-        "user_citizen_madhapur_1"
+        "user_citizen_madhapur_0"
       ],
       "resolvedBy": [],
+      "likedBy": [],
       "confidence": 94,
       "summary": "AI analyzed the visual indicators for this waste management report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Bacterial infections, stray animal bite risks, and severe toxic stench.",
@@ -2493,11 +2494,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-07-05T12:58:57.865Z",
-      "updatedAt": "2026-07-07T08:10:57.865Z",
+      "createdAt": "2026-07-25T08:20:16.953Z",
+      "updatedAt": "2026-07-27T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 97,
+      "verificationConfidence": 95,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -2506,48 +2507,30 @@
       "comments": [
         {
           "id": "comm_rep_19_0",
-          "userId": "user_citizen_madhapur_3",
-          "userName": "Deepika Padukone",
-          "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "We need immediate response from the municipal engineering team on this.",
-          "createdAt": "2026-07-09T04:43:34.741Z"
-        },
-        {
-          "id": "comm_rep_19_1",
           "userId": "user_citizen_madhapur_2",
           "userName": "Naresh Naik",
           "userAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
           "text": "The ward coordinator should address this immediately in the next assembly.",
-          "createdAt": "2026-07-09T08:43:34.741Z"
+          "createdAt": "2026-07-26T18:32:17.897Z"
+        },
+        {
+          "id": "comm_rep_19_1",
+          "userId": "user_citizen_madhapur_1",
+          "userName": "Swathi Krishna",
+          "userAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
+          "createdAt": "2026-07-26T22:32:17.897Z"
         },
         {
           "id": "comm_rep_19_2",
-          "userId": "user_citizen_madhapur_2",
-          "userName": "Naresh Naik",
-          "userAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Absolute nightmare during traffic hours. Vehicles swerve to avoid this.",
-          "createdAt": "2026-07-09T12:43:34.741Z"
-        },
-        {
-          "id": "comm_rep_19_3",
-          "userId": "user_citizen_madhapur_3",
-          "userName": "Deepika Padukone",
-          "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Using cold-patch asphalt here would be a quick temporary fix.",
-          "createdAt": "2026-07-09T16:43:34.741Z"
-        },
-        {
-          "id": "comm_rep_19_4",
           "userId": "user_coord_mdp",
           "userName": "Kiran Goud",
           "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "I have officially registered this under priority ticket with GHMC ward office. Standing by.",
-          "createdAt": "2026-07-09T20:43:34.741Z"
+          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
+          "createdAt": "2026-07-27T02:32:17.897Z"
         }
       ],
       "updates": [
@@ -2555,12 +2538,11 @@
           "id": "upd_rep_19_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Deepika Padukone. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-05T12:58:57.865Z",
+          "timestamp": "2026-07-25T08:20:16.953Z",
           "actorName": "Deepika Padukone",
           "actorRole": "Citizen"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_20",
@@ -2589,7 +2571,8 @@
         "user_coord_mdp"
       ],
       "resolvedBy": [],
-      "confidence": 97,
+      "likedBy": [],
+      "confidence": 92,
       "summary": "AI analyzed the visual indicators for this drainage issue report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Slippery roads, mosquito breeding pools, and toxic suds exposure.",
       "responsibleAuthority": "HMWS&SB Sewerage Operations",
@@ -2599,11 +2582,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "5 Days",
-      "createdAt": "2026-07-11T12:58:57.865Z",
-      "updatedAt": "2026-07-13T08:10:57.865Z",
+      "createdAt": "2026-07-31T08:20:16.953Z",
+      "updatedAt": "2026-08-02T03:32:16.953Z",
       "isEscalated": true,
       "isHighlighted": false,
-      "verificationConfidence": 95,
+      "verificationConfidence": 96,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -2612,39 +2595,30 @@
       "comments": [
         {
           "id": "comm_rep_20_0",
-          "userId": "user_citizen_madhapur_1",
-          "userName": "Swathi Krishna",
-          "userAvatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_madhapur_2",
+          "userName": "Naresh Naik",
+          "userAvatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Absolutely correct. The street is completely dark here after hours.",
-          "createdAt": "2026-07-10T00:54:18.125Z"
+          "text": "Using cold-patch asphalt here would be a quick temporary fix.",
+          "createdAt": "2026-08-07T22:51:21.762Z"
         },
         {
           "id": "comm_rep_20_1",
-          "userId": "user_citizen_madhapur_0",
-          "userName": "Harish Rao",
-          "userAvatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "I live nearby and can confirm this is indeed a major issue.",
-          "createdAt": "2026-07-10T04:54:18.125Z"
-        },
-        {
-          "id": "comm_rep_20_2",
           "userId": "user_citizen_madhapur_3",
           "userName": "Deepika Padukone",
           "userAvatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Completely unacceptable. It's right near a school zone as well.",
-          "createdAt": "2026-07-10T08:54:18.125Z"
+          "text": "This is extremely hazardous! I had a near-miss here last night.",
+          "createdAt": "2026-08-08T02:51:21.762Z"
         },
         {
-          "id": "comm_rep_20_3",
+          "id": "comm_rep_20_2",
           "userId": "user_coord_mdp",
           "userName": "Kiran Goud",
           "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
           "text": "Thank you for reporting. Dispatched a field coordinator to document and verify.",
-          "createdAt": "2026-07-10T12:54:18.125Z"
+          "createdAt": "2026-08-08T06:51:21.762Z"
         }
       ],
       "updates": [
@@ -2652,7 +2626,7 @@
           "id": "upd_rep_20_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Harish Rao. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-11T12:58:57.865Z",
+          "timestamp": "2026-07-31T08:20:16.953Z",
           "actorName": "Harish Rao",
           "actorRole": "Citizen"
         },
@@ -2660,7 +2634,7 @@
           "id": "upd_rep_20_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Kiran Goud promoted ticket.",
-          "timestamp": "2026-07-12T17:46:57.865Z",
+          "timestamp": "2026-08-01T13:08:16.953Z",
           "actorName": "Kiran Goud",
           "actorRole": "Coordinator"
         },
@@ -2668,12 +2642,11 @@
           "id": "upd_rep_20_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-07-14T17:46:57.865Z",
+          "timestamp": "2026-08-03T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_21",
@@ -2705,7 +2678,8 @@
         "user_coord_gcb",
         "user_citizen_gachibowli_0"
       ],
-      "confidence": 89,
+      "likedBy": [],
+      "confidence": 95,
       "summary": "AI analyzed the visual indicators for this road damage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Immediate vehicle skid, minor collisions, or pedestrian bone injuries.",
       "responsibleAuthority": "GHMC Road Maintenance Wing",
@@ -2715,11 +2689,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "3 Days",
-      "createdAt": "2026-06-19T12:58:57.865Z",
-      "updatedAt": "2026-06-21T08:10:57.865Z",
+      "createdAt": "2026-07-09T08:20:16.953Z",
+      "updatedAt": "2026-07-11T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 94,
+      "verificationConfidence": 97,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -2728,12 +2702,12 @@
       "comments": [
         {
           "id": "comm_rep_21_0",
-          "userId": "user_citizen_gachibowli_3",
-          "userName": "Sneha Paul",
-          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_gachibowli_2",
+          "userName": "Rohit Sharma",
+          "userAvatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "I live nearby and can confirm this is indeed a major issue.",
-          "createdAt": "2026-07-17T07:10:04.959Z"
+          "text": "Completely unacceptable. It's right near a school zone as well.",
+          "createdAt": "2026-07-28T12:15:15.367Z"
         },
         {
           "id": "comm_rep_21_1",
@@ -2741,26 +2715,17 @@
           "userName": "Suresh Goud",
           "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "This is extremely hazardous! I had a near-miss here last night.",
-          "createdAt": "2026-07-17T11:10:04.959Z"
+          "text": "This is a game-changer for our neighborhood. Excellent work!",
+          "createdAt": "2026-07-28T16:15:15.367Z"
         },
         {
           "id": "comm_rep_21_2",
-          "userId": "user_citizen_gachibowli_2",
-          "userName": "Rohit Sharma",
-          "userAvatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "So glad this has been resolved. The lane feels completely safe again.",
-          "createdAt": "2026-07-17T15:10:04.959Z"
-        },
-        {
-          "id": "comm_rep_21_3",
           "userId": "user_coord_gcb",
           "userName": "Aarav Sharma",
           "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Contractor has been assigned. Pre-repair staging will begin tomorrow morning.",
-          "createdAt": "2026-07-17T19:10:04.959Z"
+          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
+          "createdAt": "2026-07-28T20:15:15.367Z"
         }
       ],
       "updates": [
@@ -2768,7 +2733,7 @@
           "id": "upd_rep_21_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Suresh Goud. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-19T12:58:57.865Z",
+          "timestamp": "2026-07-09T08:20:16.953Z",
           "actorName": "Suresh Goud",
           "actorRole": "Citizen"
         },
@@ -2776,7 +2741,7 @@
           "id": "upd_rep_21_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Aarav Sharma promoted ticket.",
-          "timestamp": "2026-06-20T17:46:57.865Z",
+          "timestamp": "2026-07-10T13:08:16.953Z",
           "actorName": "Aarav Sharma",
           "actorRole": "Coordinator"
         },
@@ -2784,7 +2749,7 @@
           "id": "upd_rep_21_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-22T17:46:57.865Z",
+          "timestamp": "2026-07-12T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         },
@@ -2792,12 +2757,11 @@
           "id": "upd_rep_21_4",
           "status": "Resolved",
           "message": "Site repair completed. Surface leveled / lighting restored. Verified closed by ward coordinator.",
-          "timestamp": "2026-06-25T00:58:57.865Z",
+          "timestamp": "2026-07-14T20:20:16.953Z",
           "actorName": "Aarav Sharma",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_22",
@@ -2826,6 +2790,7 @@
         "user_coord_gcb"
       ],
       "resolvedBy": [],
+      "likedBy": [],
       "confidence": 93,
       "summary": "AI analyzed the visual indicators for this streetlight failure report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Assault threat, vehicular blindspot hits, and pedestrian panic.",
@@ -2836,11 +2801,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-06-25T12:58:57.865Z",
-      "updatedAt": "2026-06-27T08:10:57.865Z",
+      "createdAt": "2026-07-15T08:20:16.953Z",
+      "updatedAt": "2026-07-17T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 98,
+      "verificationConfidence": 94,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -2853,17 +2818,17 @@
           "userName": "Manisha Roy",
           "userAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
-          "createdAt": "2026-07-17T16:08:50.201Z"
+          "text": "Can someone coordinate with the welfare association for a temporary cover?",
+          "createdAt": "2026-07-31T06:08:55.771Z"
         },
         {
           "id": "comm_rep_22_1",
-          "userId": "user_citizen_gachibowli_1",
-          "userName": "Manisha Roy",
-          "userAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_gachibowli_0",
+          "userName": "Suresh Goud",
+          "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
-          "createdAt": "2026-07-17T20:08:50.201Z"
+          "text": "We need immediate response from the municipal engineering team on this.",
+          "createdAt": "2026-07-31T10:08:55.771Z"
         },
         {
           "id": "comm_rep_22_2",
@@ -2871,8 +2836,8 @@
           "userName": "Aarav Sharma",
           "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Excellent documentation. I am tagging the zonal commissioner to prioritize resolution.",
-          "createdAt": "2026-07-18T00:08:50.201Z"
+          "text": "Glad to confirm the site has been inspected and fully restored. Case closed!",
+          "createdAt": "2026-07-31T14:08:55.771Z"
         }
       ],
       "updates": [
@@ -2880,7 +2845,7 @@
           "id": "upd_rep_22_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Manisha Roy. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-25T12:58:57.865Z",
+          "timestamp": "2026-07-15T08:20:16.953Z",
           "actorName": "Manisha Roy",
           "actorRole": "Citizen"
         },
@@ -2888,7 +2853,7 @@
           "id": "upd_rep_22_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Aarav Sharma promoted ticket.",
-          "timestamp": "2026-06-26T17:46:57.865Z",
+          "timestamp": "2026-07-16T13:08:16.953Z",
           "actorName": "Aarav Sharma",
           "actorRole": "Coordinator"
         },
@@ -2896,12 +2861,11 @@
           "id": "upd_rep_22_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-28T17:46:57.865Z",
+          "timestamp": "2026-07-18T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_23",
@@ -2930,7 +2894,8 @@
         "user_coord_gcb"
       ],
       "resolvedBy": [],
-      "confidence": 93,
+      "likedBy": [],
+      "confidence": 95,
       "summary": "AI analyzed the visual indicators for this water leakage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Basement structural damping and immense clean water waste.",
       "responsibleAuthority": "Hyderabad Metropolitan Water Supply and Sewerage Board (HMWS&SB)",
@@ -2940,11 +2905,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-07-01T12:58:57.865Z",
-      "updatedAt": "2026-07-03T08:10:57.865Z",
+      "createdAt": "2026-07-21T08:20:16.953Z",
+      "updatedAt": "2026-07-23T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 96,
+      "verificationConfidence": 94,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -2953,21 +2918,21 @@
       "comments": [
         {
           "id": "comm_rep_23_0",
-          "userId": "user_citizen_gachibowli_3",
-          "userName": "Sneha Paul",
-          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Completely unacceptable. It's right near a school zone as well.",
-          "createdAt": "2026-07-08T20:51:46.813Z"
-        },
-        {
-          "id": "comm_rep_23_1",
           "userId": "user_citizen_gachibowli_2",
           "userName": "Rohit Sharma",
           "userAvatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "This is extremely hazardous! I had a near-miss here last night.",
-          "createdAt": "2026-07-09T00:51:46.813Z"
+          "text": "Absolutely correct. The street is completely dark here after hours.",
+          "createdAt": "2026-08-04T09:56:47.131Z"
+        },
+        {
+          "id": "comm_rep_23_1",
+          "userId": "user_citizen_gachibowli_1",
+          "userName": "Manisha Roy",
+          "userAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Absolute nightmare during traffic hours. Vehicles swerve to avoid this.",
+          "createdAt": "2026-08-04T13:56:47.131Z"
         },
         {
           "id": "comm_rep_23_2",
@@ -2975,8 +2940,8 @@
           "userName": "Suresh Goud",
           "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "We need immediate response from the municipal engineering team on this.",
-          "createdAt": "2026-07-09T04:51:46.813Z"
+          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
+          "createdAt": "2026-08-04T17:56:47.131Z"
         },
         {
           "id": "comm_rep_23_3",
@@ -2984,8 +2949,8 @@
           "userName": "Aarav Sharma",
           "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Glad to confirm the site has been inspected and fully restored. Case closed!",
-          "createdAt": "2026-07-09T08:51:46.813Z"
+          "text": "Excellent documentation. I am tagging the zonal commissioner to prioritize resolution.",
+          "createdAt": "2026-08-04T21:56:47.131Z"
         }
       ],
       "updates": [
@@ -2993,7 +2958,7 @@
           "id": "upd_rep_23_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Rohit Sharma. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-01T12:58:57.865Z",
+          "timestamp": "2026-07-21T08:20:16.953Z",
           "actorName": "Rohit Sharma",
           "actorRole": "Citizen"
         },
@@ -3001,12 +2966,11 @@
           "id": "upd_rep_23_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Aarav Sharma promoted ticket.",
-          "timestamp": "2026-07-02T17:46:57.865Z",
+          "timestamp": "2026-07-22T13:08:16.953Z",
           "actorName": "Aarav Sharma",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_24",
@@ -3026,12 +2990,12 @@
       "severity": "High",
       "priority": "High",
       "status": "Reported",
-      "verificationCount": 2,
+      "verificationCount": 1,
       "confirmedBy": [
-        "user_citizen_gachibowli_0",
-        "user_citizen_gachibowli_1"
+        "user_citizen_gachibowli_0"
       ],
       "resolvedBy": [],
+      "likedBy": [],
       "confidence": 93,
       "summary": "AI analyzed the visual indicators for this waste management report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Bacterial infections, stray animal bite risks, and severe toxic stench.",
@@ -3042,11 +3006,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-07-04T12:58:57.865Z",
-      "updatedAt": "2026-07-06T08:10:57.865Z",
+      "createdAt": "2026-07-24T08:20:16.953Z",
+      "updatedAt": "2026-07-26T03:32:16.953Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 94,
+      "verificationConfidence": 98,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -3059,8 +3023,8 @@
           "userName": "Sneha Paul",
           "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
-          "createdAt": "2026-07-13T20:21:35.882Z"
+          "text": "I live nearby and can confirm this is indeed a major issue.",
+          "createdAt": "2026-08-03T08:56:52.240Z"
         },
         {
           "id": "comm_rep_24_1",
@@ -3068,17 +3032,35 @@
           "userName": "Manisha Roy",
           "userAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Can someone coordinate with the welfare association for a temporary cover?",
-          "createdAt": "2026-07-14T00:21:35.882Z"
+          "text": "Completely unacceptable. It's right near a school zone as well.",
+          "createdAt": "2026-08-03T12:56:52.240Z"
         },
         {
           "id": "comm_rep_24_2",
+          "userId": "user_citizen_gachibowli_0",
+          "userName": "Suresh Goud",
+          "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Completely unacceptable. It's right near a school zone as well.",
+          "createdAt": "2026-08-03T16:56:52.240Z"
+        },
+        {
+          "id": "comm_rep_24_3",
+          "userId": "user_citizen_gachibowli_3",
+          "userName": "Sneha Paul",
+          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Can someone coordinate with the welfare association for a temporary cover?",
+          "createdAt": "2026-08-03T20:56:52.240Z"
+        },
+        {
+          "id": "comm_rep_24_4",
           "userId": "user_coord_gcb",
           "userName": "Aarav Sharma",
           "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-14T04:21:35.882Z"
+          "text": "Thank you for reporting. Dispatched a field coordinator to document and verify.",
+          "createdAt": "2026-08-04T00:56:52.240Z"
         }
       ],
       "updates": [
@@ -3086,12 +3068,11 @@
           "id": "upd_rep_24_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Sneha Paul. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-04T12:58:57.865Z",
+          "timestamp": "2026-07-24T08:20:16.953Z",
           "actorName": "Sneha Paul",
           "actorRole": "Citizen"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_25",
@@ -3120,6 +3101,7 @@
         "user_coord_gcb"
       ],
       "resolvedBy": [],
+      "likedBy": [],
       "confidence": 93,
       "summary": "AI analyzed the visual indicators for this drainage issue report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Slippery roads, mosquito breeding pools, and toxic suds exposure.",
@@ -3130,11 +3112,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "5 Days",
-      "createdAt": "2026-07-10T12:58:57.865Z",
-      "updatedAt": "2026-07-12T08:10:57.865Z",
+      "createdAt": "2026-07-30T08:20:16.953Z",
+      "updatedAt": "2026-08-01T03:32:16.953Z",
       "isEscalated": true,
       "isHighlighted": false,
-      "verificationConfidence": 94,
+      "verificationConfidence": 95,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -3147,26 +3129,26 @@
           "userName": "Manisha Roy",
           "userAvatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Can someone coordinate with the welfare association for a temporary cover?",
-          "createdAt": "2026-07-19T08:43:24.546Z"
+          "text": "We should place a caution sign or reflective tape here to warn drivers.",
+          "createdAt": "2026-07-26T17:22:28.077Z"
         },
         {
           "id": "comm_rep_25_1",
-          "userId": "user_citizen_gachibowli_2",
-          "userName": "Rohit Sharma",
-          "userAvatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_gachibowli_0",
+          "userName": "Suresh Goud",
+          "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
-          "createdAt": "2026-07-19T12:43:24.546Z"
+          "text": "Using cold-patch asphalt here would be a quick temporary fix.",
+          "createdAt": "2026-07-26T21:22:28.077Z"
         },
         {
           "id": "comm_rep_25_2",
-          "userId": "user_citizen_gachibowli_2",
-          "userName": "Rohit Sharma",
-          "userAvatar": "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_gachibowli_3",
+          "userName": "Sneha Paul",
+          "userAvatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "We need immediate response from the municipal engineering team on this.",
-          "createdAt": "2026-07-19T16:43:24.546Z"
+          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
+          "createdAt": "2026-07-27T01:22:28.077Z"
         },
         {
           "id": "comm_rep_25_3",
@@ -3174,8 +3156,8 @@
           "userName": "Suresh Goud",
           "userAvatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
-          "createdAt": "2026-07-19T20:43:24.546Z"
+          "text": "The odor is spreading to the nearby residential street. Very unhygienic.",
+          "createdAt": "2026-07-27T05:22:28.077Z"
         },
         {
           "id": "comm_rep_25_4",
@@ -3183,8 +3165,8 @@
           "userName": "Aarav Sharma",
           "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Excellent documentation. I am tagging the zonal commissioner to prioritize resolution.",
-          "createdAt": "2026-07-20T00:43:24.546Z"
+          "text": "Glad to confirm the site has been inspected and fully restored. Case closed!",
+          "createdAt": "2026-07-27T09:22:28.077Z"
         }
       ],
       "updates": [
@@ -3192,7 +3174,7 @@
           "id": "upd_rep_25_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Suresh Goud. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-10T12:58:57.865Z",
+          "timestamp": "2026-07-30T08:20:16.953Z",
           "actorName": "Suresh Goud",
           "actorRole": "Citizen"
         },
@@ -3200,7 +3182,7 @@
           "id": "upd_rep_25_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Aarav Sharma promoted ticket.",
-          "timestamp": "2026-07-11T17:46:57.865Z",
+          "timestamp": "2026-07-31T13:08:16.953Z",
           "actorName": "Aarav Sharma",
           "actorRole": "Coordinator"
         },
@@ -3208,12 +3190,11 @@
           "id": "upd_rep_25_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-07-13T17:46:57.865Z",
+          "timestamp": "2026-08-02T13:08:16.953Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_26",
@@ -3245,7 +3226,8 @@
         "user_coord_scb",
         "user_citizen_secunderabad_0"
       ],
-      "confidence": 93,
+      "likedBy": [],
+      "confidence": 96,
       "summary": "AI analyzed the visual indicators for this road damage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Immediate vehicle skid, minor collisions, or pedestrian bone injuries.",
       "responsibleAuthority": "GHMC Road Maintenance Wing",
@@ -3255,11 +3237,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "3 Days",
-      "createdAt": "2026-06-21T12:58:57.865Z",
-      "updatedAt": "2026-06-23T08:10:57.865Z",
+      "createdAt": "2026-07-11T08:20:16.954Z",
+      "updatedAt": "2026-07-13T03:32:16.954Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 96,
+      "verificationConfidence": 97,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -3272,35 +3254,44 @@
           "userName": "Shalini Sen",
           "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
-          "createdAt": "2026-07-08T04:44:25.020Z"
+          "text": "Using cold-patch asphalt here would be a quick temporary fix.",
+          "createdAt": "2026-08-01T20:29:36.876Z"
         },
         {
           "id": "comm_rep_26_1",
-          "userId": "user_citizen_secunderabad_3",
-          "userName": "Divya Teja",
-          "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_secunderabad_0",
+          "userName": "Tarun Tej",
+          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Completely unacceptable. It's right near a school zone as well.",
-          "createdAt": "2026-07-08T08:44:25.020Z"
+          "text": "I live nearby and can confirm this is indeed a major issue.",
+          "createdAt": "2026-08-02T00:29:36.876Z"
         },
         {
           "id": "comm_rep_26_2",
+          "userId": "user_citizen_secunderabad_2",
+          "userName": "Nikhil Reddy",
+          "userAvatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "We should place a caution sign or reflective tape here to warn drivers.",
+          "createdAt": "2026-08-02T04:29:36.876Z"
+        },
+        {
+          "id": "comm_rep_26_3",
           "userId": "user_citizen_secunderabad_1",
           "userName": "Shalini Sen",
           "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "This is a game-changer for our neighborhood. Excellent work!",
-          "createdAt": "2026-07-08T12:44:25.020Z"
+          "text": "Fantastic response! Heartfelt thanks to the coordinator and team.",
+          "createdAt": "2026-08-02T08:29:36.876Z"
         },
         {
-          "id": "comm_rep_26_3",
+          "id": "comm_rep_26_4",
           "userId": "user_coord_scb",
           "userName": "Vikram Malhotra",
           "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-08T16:44:25.020Z"
+          "text": "Thank you for reporting. Dispatched a field coordinator to document and verify.",
+          "createdAt": "2026-08-02T12:29:36.876Z"
         }
       ],
       "updates": [
@@ -3308,7 +3299,7 @@
           "id": "upd_rep_26_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Tarun Tej. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-21T12:58:57.865Z",
+          "timestamp": "2026-07-11T08:20:16.954Z",
           "actorName": "Tarun Tej",
           "actorRole": "Citizen"
         },
@@ -3316,7 +3307,7 @@
           "id": "upd_rep_26_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Vikram Malhotra promoted ticket.",
-          "timestamp": "2026-06-22T17:46:57.865Z",
+          "timestamp": "2026-07-12T13:08:16.954Z",
           "actorName": "Vikram Malhotra",
           "actorRole": "Coordinator"
         },
@@ -3324,7 +3315,7 @@
           "id": "upd_rep_26_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-24T17:46:57.865Z",
+          "timestamp": "2026-07-14T13:08:16.954Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         },
@@ -3332,12 +3323,11 @@
           "id": "upd_rep_26_4",
           "status": "Resolved",
           "message": "Site repair completed. Surface leveled / lighting restored. Verified closed by ward coordinator.",
-          "timestamp": "2026-06-27T00:58:57.865Z",
+          "timestamp": "2026-07-16T20:20:16.954Z",
           "actorName": "Vikram Malhotra",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_27",
@@ -3366,7 +3356,8 @@
         "user_coord_scb"
       ],
       "resolvedBy": [],
-      "confidence": 91,
+      "likedBy": [],
+      "confidence": 94,
       "summary": "AI analyzed the visual indicators for this streetlight failure report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Assault threat, vehicular blindspot hits, and pedestrian panic.",
       "responsibleAuthority": "TSSPDCL Streetlight Operation Division",
@@ -3376,11 +3367,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-06-24T12:58:57.865Z",
-      "updatedAt": "2026-06-26T08:10:57.865Z",
+      "createdAt": "2026-07-14T08:20:16.954Z",
+      "updatedAt": "2026-07-16T03:32:16.954Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 98,
+      "verificationConfidence": 97,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -3393,35 +3384,44 @@
           "userName": "Tarun Tej",
           "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "I live nearby and can confirm this is indeed a major issue.",
-          "createdAt": "2026-07-11T03:09:23.262Z"
+          "text": "Absolute nightmare during traffic hours. Vehicles swerve to avoid this.",
+          "createdAt": "2026-08-06T03:56:20.678Z"
         },
         {
           "id": "comm_rep_27_1",
-          "userId": "user_citizen_secunderabad_2",
-          "userName": "Nikhil Reddy",
-          "userAvatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_secunderabad_1",
+          "userName": "Shalini Sen",
+          "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Verified. Let's make sure the coordinator gets GHMC attention.",
-          "createdAt": "2026-07-11T07:09:23.262Z"
+          "text": "Agreed, it's been getting worse every week. Thanks for reporting.",
+          "createdAt": "2026-08-06T07:56:20.678Z"
         },
         {
           "id": "comm_rep_27_2",
-          "userId": "user_citizen_secunderabad_2",
-          "userName": "Nikhil Reddy",
-          "userAvatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_secunderabad_1",
+          "userName": "Shalini Sen",
+          "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Yes, upvoted this. It's highly unsafe for elderly walkers.",
-          "createdAt": "2026-07-11T11:09:23.262Z"
+          "text": "Passed by this spot today, the hazard is exactly as described.",
+          "createdAt": "2026-08-06T11:56:20.678Z"
         },
         {
           "id": "comm_rep_27_3",
+          "userId": "user_citizen_secunderabad_3",
+          "userName": "Divya Teja",
+          "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "Completely unacceptable. It's right near a school zone as well.",
+          "createdAt": "2026-08-06T15:56:20.678Z"
+        },
+        {
+          "id": "comm_rep_27_4",
           "userId": "user_coord_scb",
           "userName": "Vikram Malhotra",
           "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
           "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-11T15:09:23.262Z"
+          "createdAt": "2026-08-06T19:56:20.678Z"
         }
       ],
       "updates": [
@@ -3429,7 +3429,7 @@
           "id": "upd_rep_27_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Shalini Sen. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-24T12:58:57.865Z",
+          "timestamp": "2026-07-14T08:20:16.954Z",
           "actorName": "Shalini Sen",
           "actorRole": "Citizen"
         },
@@ -3437,7 +3437,7 @@
           "id": "upd_rep_27_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Vikram Malhotra promoted ticket.",
-          "timestamp": "2026-06-25T17:46:57.865Z",
+          "timestamp": "2026-07-15T13:08:16.954Z",
           "actorName": "Vikram Malhotra",
           "actorRole": "Coordinator"
         },
@@ -3445,12 +3445,11 @@
           "id": "upd_rep_27_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-06-27T17:46:57.865Z",
+          "timestamp": "2026-07-17T13:08:16.954Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_28",
@@ -3479,7 +3478,8 @@
         "user_coord_scb"
       ],
       "resolvedBy": [],
-      "confidence": 90,
+      "likedBy": [],
+      "confidence": 96,
       "summary": "AI analyzed the visual indicators for this water leakage report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Basement structural damping and immense clean water waste.",
       "responsibleAuthority": "Hyderabad Metropolitan Water Supply and Sewerage Board (HMWS&SB)",
@@ -3489,11 +3489,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-06-30T12:58:57.865Z",
-      "updatedAt": "2026-07-02T08:10:57.865Z",
+      "createdAt": "2026-07-20T08:20:16.954Z",
+      "updatedAt": "2026-07-22T03:32:16.954Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 98,
+      "verificationConfidence": 96,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -3502,21 +3502,21 @@
       "comments": [
         {
           "id": "comm_rep_28_0",
-          "userId": "user_citizen_secunderabad_1",
-          "userName": "Shalini Sen",
-          "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Absolutely correct. The street is completely dark here after hours.",
-          "createdAt": "2026-07-10T00:48:15.380Z"
-        },
-        {
-          "id": "comm_rep_28_1",
           "userId": "user_citizen_secunderabad_2",
           "userName": "Nikhil Reddy",
           "userAvatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Yes, upvoted this. It's highly unsafe for elderly walkers.",
-          "createdAt": "2026-07-10T04:48:15.380Z"
+          "text": "This is extremely hazardous! I had a near-miss here last night.",
+          "createdAt": "2026-08-07T12:59:36.867Z"
+        },
+        {
+          "id": "comm_rep_28_1",
+          "userId": "user_citizen_secunderabad_1",
+          "userName": "Shalini Sen",
+          "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
+          "userBadge": "Civic Reporter",
+          "text": "This is extremely hazardous! I had a near-miss here last night.",
+          "createdAt": "2026-08-07T16:59:36.867Z"
         },
         {
           "id": "comm_rep_28_2",
@@ -3524,26 +3524,17 @@
           "userName": "Tarun Tej",
           "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "The ward coordinator should address this immediately in the next assembly.",
-          "createdAt": "2026-07-10T08:48:15.380Z"
+          "text": "Agreed, it's been getting worse every week. Thanks for reporting.",
+          "createdAt": "2026-08-07T20:59:36.867Z"
         },
         {
           "id": "comm_rep_28_3",
-          "userId": "user_citizen_secunderabad_0",
-          "userName": "Tarun Tej",
-          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "We need immediate response from the municipal engineering team on this.",
-          "createdAt": "2026-07-10T12:48:15.380Z"
-        },
-        {
-          "id": "comm_rep_28_4",
           "userId": "user_coord_scb",
           "userName": "Vikram Malhotra",
           "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "I have officially registered this under priority ticket with GHMC ward office. Standing by.",
-          "createdAt": "2026-07-10T16:48:15.380Z"
+          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
+          "createdAt": "2026-08-08T00:59:36.867Z"
         }
       ],
       "updates": [
@@ -3551,7 +3542,7 @@
           "id": "upd_rep_28_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Nikhil Reddy. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-06-30T12:58:57.865Z",
+          "timestamp": "2026-07-20T08:20:16.954Z",
           "actorName": "Nikhil Reddy",
           "actorRole": "Citizen"
         },
@@ -3559,12 +3550,11 @@
           "id": "upd_rep_28_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Vikram Malhotra promoted ticket.",
-          "timestamp": "2026-07-01T17:46:57.865Z",
+          "timestamp": "2026-07-21T13:08:16.954Z",
           "actorName": "Vikram Malhotra",
           "actorRole": "Coordinator"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_29",
@@ -3584,12 +3574,12 @@
       "severity": "High",
       "priority": "High",
       "status": "Reported",
-      "verificationCount": 2,
+      "verificationCount": 1,
       "confirmedBy": [
-        "user_citizen_secunderabad_0",
-        "user_citizen_secunderabad_1"
+        "user_citizen_secunderabad_0"
       ],
       "resolvedBy": [],
+      "likedBy": [],
       "confidence": 94,
       "summary": "AI analyzed the visual indicators for this waste management report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Bacterial infections, stray animal bite risks, and severe toxic stench.",
@@ -3600,11 +3590,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "1 Week",
-      "createdAt": "2026-07-06T12:58:57.865Z",
-      "updatedAt": "2026-07-08T08:10:57.865Z",
+      "createdAt": "2026-07-26T08:20:16.954Z",
+      "updatedAt": "2026-07-28T03:32:16.954Z",
       "isEscalated": false,
       "isHighlighted": false,
-      "verificationConfidence": 95,
+      "verificationConfidence": 97,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "High",
@@ -3617,26 +3607,26 @@
           "userName": "Tarun Tej",
           "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "This is extremely hazardous! I had a near-miss here last night.",
-          "createdAt": "2026-07-08T03:57:32.765Z"
+          "text": "We need immediate response from the municipal engineering team on this.",
+          "createdAt": "2026-08-02T16:00:52.854Z"
         },
         {
           "id": "comm_rep_29_1",
-          "userId": "user_citizen_secunderabad_0",
-          "userName": "Tarun Tej",
-          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_secunderabad_3",
+          "userName": "Divya Teja",
+          "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Passed by this spot today, the hazard is exactly as described.",
-          "createdAt": "2026-07-08T07:57:32.765Z"
+          "text": "Completely unacceptable. It's right near a school zone as well.",
+          "createdAt": "2026-08-02T20:00:52.854Z"
         },
         {
           "id": "comm_rep_29_2",
-          "userId": "user_citizen_secunderabad_1",
-          "userName": "Shalini Sen",
-          "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_secunderabad_2",
+          "userName": "Nikhil Reddy",
+          "userAvatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Volunteers should put some barricade branches to block this spot.",
-          "createdAt": "2026-07-08T11:57:32.765Z"
+          "text": "This is extremely hazardous! I had a near-miss here last night.",
+          "createdAt": "2026-08-03T00:00:52.854Z"
         },
         {
           "id": "comm_rep_29_3",
@@ -3644,8 +3634,8 @@
           "userName": "Vikram Malhotra",
           "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-08T15:57:32.765Z"
+          "text": "I have officially registered this under priority ticket with GHMC ward office. Standing by.",
+          "createdAt": "2026-08-03T04:00:52.854Z"
         }
       ],
       "updates": [
@@ -3653,12 +3643,11 @@
           "id": "upd_rep_29_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Divya Teja. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-06T12:58:57.865Z",
+          "timestamp": "2026-07-26T08:20:16.954Z",
           "actorName": "Divya Teja",
           "actorRole": "Citizen"
         }
-      ],
-      "likedBy": []
+      ]
     },
     {
       "id": "rep_30",
@@ -3687,7 +3676,8 @@
         "user_coord_scb"
       ],
       "resolvedBy": [],
-      "confidence": 90,
+      "likedBy": [],
+      "confidence": 97,
       "summary": "AI analyzed the visual indicators for this drainage issue report. Diagnostic metrics confirm high alignment with standard municipal guidelines and public safety codes.",
       "safetyRisks": "Slippery roads, mosquito breeding pools, and toxic suds exposure.",
       "responsibleAuthority": "HMWS&SB Sewerage Operations",
@@ -3697,11 +3687,11 @@
         "Direct community monitors to log real-time resolution updates."
       ],
       "estimatedTimeline": "5 Days",
-      "createdAt": "2026-07-09T12:58:57.865Z",
-      "updatedAt": "2026-07-11T08:10:57.865Z",
+      "createdAt": "2026-07-29T08:20:16.954Z",
+      "updatedAt": "2026-07-31T03:32:16.954Z",
       "isEscalated": true,
       "isHighlighted": false,
-      "verificationConfidence": 96,
+      "verificationConfidence": 98,
       "evidenceStrength": "High",
       "verificationReliability": "Excellent",
       "riskLevel": "Critical",
@@ -3714,17 +3704,17 @@
           "userName": "Shalini Sen",
           "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Agreed, it's been getting worse every week. Thanks for reporting.",
-          "createdAt": "2026-07-14T23:05:57.471Z"
+          "text": "We should place a caution sign or reflective tape here to warn drivers.",
+          "createdAt": "2026-08-07T07:56:59.586Z"
         },
         {
           "id": "comm_rep_30_1",
-          "userId": "user_citizen_secunderabad_0",
-          "userName": "Tarun Tej",
-          "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
+          "userId": "user_citizen_secunderabad_3",
+          "userName": "Divya Teja",
+          "userAvatar": "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "Confirming this. My neighbor's vehicle got damaged here yesterday.",
-          "createdAt": "2026-07-15T03:05:57.471Z"
+          "text": "The ward coordinator should address this immediately in the next assembly.",
+          "createdAt": "2026-08-07T11:56:59.586Z"
         },
         {
           "id": "comm_rep_30_2",
@@ -3732,26 +3722,17 @@
           "userName": "Tarun Tej",
           "userAvatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150",
           "userBadge": "Civic Reporter",
-          "text": "This is extremely hazardous! I had a near-miss here last night.",
-          "createdAt": "2026-07-15T07:05:57.471Z"
+          "text": "Let's escalate this on the official GHMC twitter handle with this ticket link.",
+          "createdAt": "2026-08-07T15:56:59.586Z"
         },
         {
           "id": "comm_rep_30_3",
-          "userId": "user_citizen_secunderabad_1",
-          "userName": "Shalini Sen",
-          "userAvatar": "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&q=80&w=150",
-          "userBadge": "Civic Reporter",
-          "text": "Volunteers should put some barricade branches to block this spot.",
-          "createdAt": "2026-07-15T11:05:57.471Z"
-        },
-        {
-          "id": "comm_rep_30_4",
           "userId": "user_coord_scb",
           "userName": "Vikram Malhotra",
           "userAvatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&q=80&w=150",
           "userBadge": "JanSetu Champion",
-          "text": "Added this to our high-priority ward assembly agenda for immediate resource allocation.",
-          "createdAt": "2026-07-15T15:05:57.471Z"
+          "text": "I have officially registered this under priority ticket with GHMC ward office. Standing by.",
+          "createdAt": "2026-08-07T19:56:59.586Z"
         }
       ],
       "updates": [
@@ -3759,7 +3740,7 @@
           "id": "upd_rep_30_1",
           "status": "Reported",
           "message": "Civic defect logged by citizen reporter Tarun Tej. Vision AI scan confirmed high alignment.",
-          "timestamp": "2026-07-09T12:58:57.865Z",
+          "timestamp": "2026-07-29T08:20:16.954Z",
           "actorName": "Tarun Tej",
           "actorRole": "Citizen"
         },
@@ -3767,7 +3748,7 @@
           "id": "upd_rep_30_2",
           "status": "Verified",
           "message": "Verified by community consensus upvotes. Zonal coordinator Vikram Malhotra promoted ticket.",
-          "timestamp": "2026-07-10T17:46:57.865Z",
+          "timestamp": "2026-07-30T13:08:16.954Z",
           "actorName": "Vikram Malhotra",
           "actorRole": "Coordinator"
         },
@@ -3775,12 +3756,11 @@
           "id": "upd_rep_30_3",
           "status": "In Progress",
           "message": "Work order dispatched to municipal department. Site inspection and staging active.",
-          "timestamp": "2026-07-12T17:46:57.865Z",
+          "timestamp": "2026-08-01T13:08:16.954Z",
           "actorName": "GHMC Contractor Team",
           "actorRole": "Authority"
         }
-      ],
-      "likedBy": []
+      ]
     }
   ],
   "communities": [
@@ -3796,13 +3776,13 @@
           "id": "ann_old_bowenpally_1",
           "title": "Pre-Monsoon Drainage Clear Out Session",
           "text": "We are meeting with HMWS&SB engineering units this Thursday at 10 AM. Please make sure our active drainage reports are heavily upvoted.",
-          "date": "2026-07-17"
+          "date": "2026-08-06"
         },
         {
           "id": "ann_old_bowenpally_2",
           "title": "Pothole Safety Coning Volunteering",
           "text": "Help us place caution safety signs around active potholes this Saturday at 8 AM near the main transit corridors. Safety cones will be supplied.",
-          "date": "2026-07-14"
+          "date": "2026-08-03"
         }
       ]
     },
@@ -3818,13 +3798,13 @@
           "id": "ann_new_bowenpally_1",
           "title": "Pre-Monsoon Drainage Clear Out Session",
           "text": "We are meeting with HMWS&SB engineering units this Thursday at 10 AM. Please make sure our active drainage reports are heavily upvoted.",
-          "date": "2026-07-17"
+          "date": "2026-08-06"
         },
         {
           "id": "ann_new_bowenpally_2",
           "title": "Pothole Safety Coning Volunteering",
           "text": "Help us place caution safety signs around active potholes this Saturday at 8 AM near the main transit corridors. Safety cones will be supplied.",
-          "date": "2026-07-14"
+          "date": "2026-08-03"
         }
       ]
     },
@@ -3840,13 +3820,13 @@
           "id": "ann_kukatpally_1",
           "title": "Pre-Monsoon Drainage Clear Out Session",
           "text": "We are meeting with HMWS&SB engineering units this Thursday at 10 AM. Please make sure our active drainage reports are heavily upvoted.",
-          "date": "2026-07-17"
+          "date": "2026-08-06"
         },
         {
           "id": "ann_kukatpally_2",
           "title": "Pothole Safety Coning Volunteering",
           "text": "Help us place caution safety signs around active potholes this Saturday at 8 AM near the main transit corridors. Safety cones will be supplied.",
-          "date": "2026-07-14"
+          "date": "2026-08-03"
         }
       ]
     },
@@ -3862,13 +3842,13 @@
           "id": "ann_madhapur_1",
           "title": "Pre-Monsoon Drainage Clear Out Session",
           "text": "We are meeting with HMWS&SB engineering units this Thursday at 10 AM. Please make sure our active drainage reports are heavily upvoted.",
-          "date": "2026-07-17"
+          "date": "2026-08-06"
         },
         {
           "id": "ann_madhapur_2",
           "title": "Pothole Safety Coning Volunteering",
           "text": "Help us place caution safety signs around active potholes this Saturday at 8 AM near the main transit corridors. Safety cones will be supplied.",
-          "date": "2026-07-14"
+          "date": "2026-08-03"
         }
       ]
     },
@@ -3884,13 +3864,13 @@
           "id": "ann_gachibowli_1",
           "title": "Pre-Monsoon Drainage Clear Out Session",
           "text": "We are meeting with HMWS&SB engineering units this Thursday at 10 AM. Please make sure our active drainage reports are heavily upvoted.",
-          "date": "2026-07-17"
+          "date": "2026-08-06"
         },
         {
           "id": "ann_gachibowli_2",
           "title": "Pothole Safety Coning Volunteering",
           "text": "Help us place caution safety signs around active potholes this Saturday at 8 AM near the main transit corridors. Safety cones will be supplied.",
-          "date": "2026-07-14"
+          "date": "2026-08-03"
         }
       ]
     },
@@ -3906,13 +3886,13 @@
           "id": "ann_secunderabad_1",
           "title": "Pre-Monsoon Drainage Clear Out Session",
           "text": "We are meeting with HMWS&SB engineering units this Thursday at 10 AM. Please make sure our active drainage reports are heavily upvoted.",
-          "date": "2026-07-17"
+          "date": "2026-08-06"
         },
         {
           "id": "ann_secunderabad_2",
           "title": "Pothole Safety Coning Volunteering",
           "text": "Help us place caution safety signs around active potholes this Saturday at 8 AM near the main transit corridors. Safety cones will be supplied.",
-          "date": "2026-07-14"
+          "date": "2026-08-03"
         }
       ]
     }
@@ -3925,8 +3905,8 @@
       "highRiskAreas": "Near central market avenues and colony entrance borders inside Old Bowenpally.",
       "recentTrends": "Citizen reporting volume remains consistent. Consensus verification speed has improved by 35%.",
       "summaryText": "Hyperlocal scan of Old Bowenpally indicates urgent road patching requirements and sewer desilting. Safety levels are highly correlated with infrastructure integrity.",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
-      "healthScore": 91,
+      "generatedAt": "2026-08-08T08:20:16.954Z",
+      "healthScore": 85,
       "healthScoreExplanation": "Based on active response pipelines, coordinator responsiveness, and high consensus verification reliability.",
       "totalIssuesCount": 5,
       "activeIssuesCount": 4,
@@ -3946,8 +3926,8 @@
       "highRiskAreas": "Near central market avenues and colony entrance borders inside New Bowenpally.",
       "recentTrends": "Citizen reporting volume remains consistent. Consensus verification speed has improved by 35%.",
       "summaryText": "Hyperlocal scan of New Bowenpally indicates urgent road patching requirements and sewer desilting. Safety levels are highly correlated with infrastructure integrity.",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
-      "healthScore": 86,
+      "generatedAt": "2026-08-08T08:20:16.954Z",
+      "healthScore": 92,
       "healthScoreExplanation": "Based on active response pipelines, coordinator responsiveness, and high consensus verification reliability.",
       "totalIssuesCount": 5,
       "activeIssuesCount": 4,
@@ -3967,8 +3947,8 @@
       "highRiskAreas": "Near central market avenues and colony entrance borders inside Kukatpally.",
       "recentTrends": "Citizen reporting volume remains consistent. Consensus verification speed has improved by 35%.",
       "summaryText": "Hyperlocal scan of Kukatpally indicates urgent road patching requirements and sewer desilting. Safety levels are highly correlated with infrastructure integrity.",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
-      "healthScore": 88,
+      "generatedAt": "2026-08-08T08:20:16.954Z",
+      "healthScore": 87,
       "healthScoreExplanation": "Based on active response pipelines, coordinator responsiveness, and high consensus verification reliability.",
       "totalIssuesCount": 5,
       "activeIssuesCount": 4,
@@ -3988,8 +3968,8 @@
       "highRiskAreas": "Near central market avenues and colony entrance borders inside Madhapur.",
       "recentTrends": "Citizen reporting volume remains consistent. Consensus verification speed has improved by 35%.",
       "summaryText": "Hyperlocal scan of Madhapur indicates urgent road patching requirements and sewer desilting. Safety levels are highly correlated with infrastructure integrity.",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
-      "healthScore": 82,
+      "generatedAt": "2026-08-08T08:20:16.954Z",
+      "healthScore": 84,
       "healthScoreExplanation": "Based on active response pipelines, coordinator responsiveness, and high consensus verification reliability.",
       "totalIssuesCount": 5,
       "activeIssuesCount": 4,
@@ -4009,8 +3989,8 @@
       "highRiskAreas": "Near central market avenues and colony entrance borders inside Gachibowli.",
       "recentTrends": "Citizen reporting volume remains consistent. Consensus verification speed has improved by 35%.",
       "summaryText": "Hyperlocal scan of Gachibowli indicates urgent road patching requirements and sewer desilting. Safety levels are highly correlated with infrastructure integrity.",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
-      "healthScore": 82,
+      "generatedAt": "2026-08-08T08:20:16.954Z",
+      "healthScore": 90,
       "healthScoreExplanation": "Based on active response pipelines, coordinator responsiveness, and high consensus verification reliability.",
       "totalIssuesCount": 5,
       "activeIssuesCount": 4,
@@ -4030,8 +4010,8 @@
       "highRiskAreas": "Near central market avenues and colony entrance borders inside Secunderabad.",
       "recentTrends": "Citizen reporting volume remains consistent. Consensus verification speed has improved by 35%.",
       "summaryText": "Hyperlocal scan of Secunderabad indicates urgent road patching requirements and sewer desilting. Safety levels are highly correlated with infrastructure integrity.",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
-      "healthScore": 84,
+      "generatedAt": "2026-08-08T08:20:16.954Z",
+      "healthScore": 85,
       "healthScoreExplanation": "Based on active response pipelines, coordinator responsiveness, and high consensus verification reliability.",
       "totalIssuesCount": 5,
       "activeIssuesCount": 4,
@@ -4048,96 +4028,9 @@
   "predictedInsights": {
     "Old Bowenpally": {
       "communityId": "Old Bowenpally",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
       "predictionSummary": "Waterlogging indexes are modeled high for the underpass junction and sewer points during heavy monsoons.",
-      "riskScore": 70,
-      "predictedIssues": [
-        "Drainage Issue",
-        "Road Damage"
-      ],
-      "hotspotLocations": [
-        "Underpass Entrance",
-        "Main Crossing Sector"
-      ],
-      "preventiveActions": [
-        "Silt clearouts of sewer pipelines near shopping avenues.",
-        "Secure tar coatings on existing minor asphalt cracks.",
-        "Desilt stormwater catch basins of plastic blockage."
-      ],
-      "recommendedAuthorities": [
-        "HMWS&SB Sewerage Operations",
-        "GHMC Ward Road Engineering"
-      ],
-      "confidenceScore": 91,
-      "issueGrowthTrend": "Increasing",
-      "predictedNewIssuesCount": 3,
-      "seasonalRiskIndicators": "Monsoon forecasts project drainage infrastructure will operate at 125% capacity next week.",
-      "infrastructureRiskLevel": "High",
-      "explanation": "GIS contour modeling shows sewage backup risk is high if stormwater drains are blocked by surface plastic litter. Proactive clearouts reduce risks by 80%."
-    },
-    "New Bowenpally": {
-      "communityId": "New Bowenpally",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
-      "predictionSummary": "Waterlogging indexes are modeled high for the underpass junction and sewer points during heavy monsoons.",
-      "riskScore": 66,
-      "predictedIssues": [
-        "Drainage Issue",
-        "Road Damage"
-      ],
-      "hotspotLocations": [
-        "Underpass Entrance",
-        "Main Crossing Sector"
-      ],
-      "preventiveActions": [
-        "Silt clearouts of sewer pipelines near shopping avenues.",
-        "Secure tar coatings on existing minor asphalt cracks.",
-        "Desilt stormwater catch basins of plastic blockage."
-      ],
-      "recommendedAuthorities": [
-        "HMWS&SB Sewerage Operations",
-        "GHMC Ward Road Engineering"
-      ],
-      "confidenceScore": 87,
-      "issueGrowthTrend": "Increasing",
-      "predictedNewIssuesCount": 3,
-      "seasonalRiskIndicators": "Monsoon forecasts project drainage infrastructure will operate at 125% capacity next week.",
-      "infrastructureRiskLevel": "High",
-      "explanation": "GIS contour modeling shows sewage backup risk is high if stormwater drains are blocked by surface plastic litter. Proactive clearouts reduce risks by 80%."
-    },
-    "Kukatpally": {
-      "communityId": "Kukatpally",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
-      "predictionSummary": "Waterlogging indexes are modeled high for the underpass junction and sewer points during heavy monsoons.",
-      "riskScore": 84,
-      "predictedIssues": [
-        "Drainage Issue",
-        "Road Damage"
-      ],
-      "hotspotLocations": [
-        "Underpass Entrance",
-        "Main Crossing Sector"
-      ],
-      "preventiveActions": [
-        "Silt clearouts of sewer pipelines near shopping avenues.",
-        "Secure tar coatings on existing minor asphalt cracks.",
-        "Desilt stormwater catch basins of plastic blockage."
-      ],
-      "recommendedAuthorities": [
-        "HMWS&SB Sewerage Operations",
-        "GHMC Ward Road Engineering"
-      ],
-      "confidenceScore": 89,
-      "issueGrowthTrend": "Increasing",
-      "predictedNewIssuesCount": 3,
-      "seasonalRiskIndicators": "Monsoon forecasts project drainage infrastructure will operate at 125% capacity next week.",
-      "infrastructureRiskLevel": "High",
-      "explanation": "GIS contour modeling shows sewage backup risk is high if stormwater drains are blocked by surface plastic litter. Proactive clearouts reduce risks by 80%."
-    },
-    "Madhapur": {
-      "communityId": "Madhapur",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
-      "predictionSummary": "Waterlogging indexes are modeled high for the underpass junction and sewer points during heavy monsoons.",
-      "riskScore": 77,
+      "riskScore": 83,
       "predictedIssues": [
         "Drainage Issue",
         "Road Damage"
@@ -4162,11 +4055,11 @@
       "infrastructureRiskLevel": "High",
       "explanation": "GIS contour modeling shows sewage backup risk is high if stormwater drains are blocked by surface plastic litter. Proactive clearouts reduce risks by 80%."
     },
-    "Gachibowli": {
-      "communityId": "Gachibowli",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
+    "New Bowenpally": {
+      "communityId": "New Bowenpally",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
       "predictionSummary": "Waterlogging indexes are modeled high for the underpass junction and sewer points during heavy monsoons.",
-      "riskScore": 73,
+      "riskScore": 66,
       "predictedIssues": [
         "Drainage Issue",
         "Road Damage"
@@ -4184,7 +4077,94 @@
         "HMWS&SB Sewerage Operations",
         "GHMC Ward Road Engineering"
       ],
-      "confidenceScore": 94,
+      "confidenceScore": 90,
+      "issueGrowthTrend": "Increasing",
+      "predictedNewIssuesCount": 3,
+      "seasonalRiskIndicators": "Monsoon forecasts project drainage infrastructure will operate at 125% capacity next week.",
+      "infrastructureRiskLevel": "High",
+      "explanation": "GIS contour modeling shows sewage backup risk is high if stormwater drains are blocked by surface plastic litter. Proactive clearouts reduce risks by 80%."
+    },
+    "Kukatpally": {
+      "communityId": "Kukatpally",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
+      "predictionSummary": "Waterlogging indexes are modeled high for the underpass junction and sewer points during heavy monsoons.",
+      "riskScore": 81,
+      "predictedIssues": [
+        "Drainage Issue",
+        "Road Damage"
+      ],
+      "hotspotLocations": [
+        "Underpass Entrance",
+        "Main Crossing Sector"
+      ],
+      "preventiveActions": [
+        "Silt clearouts of sewer pipelines near shopping avenues.",
+        "Secure tar coatings on existing minor asphalt cracks.",
+        "Desilt stormwater catch basins of plastic blockage."
+      ],
+      "recommendedAuthorities": [
+        "HMWS&SB Sewerage Operations",
+        "GHMC Ward Road Engineering"
+      ],
+      "confidenceScore": 93,
+      "issueGrowthTrend": "Increasing",
+      "predictedNewIssuesCount": 3,
+      "seasonalRiskIndicators": "Monsoon forecasts project drainage infrastructure will operate at 125% capacity next week.",
+      "infrastructureRiskLevel": "High",
+      "explanation": "GIS contour modeling shows sewage backup risk is high if stormwater drains are blocked by surface plastic litter. Proactive clearouts reduce risks by 80%."
+    },
+    "Madhapur": {
+      "communityId": "Madhapur",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
+      "predictionSummary": "Waterlogging indexes are modeled high for the underpass junction and sewer points during heavy monsoons.",
+      "riskScore": 75,
+      "predictedIssues": [
+        "Drainage Issue",
+        "Road Damage"
+      ],
+      "hotspotLocations": [
+        "Underpass Entrance",
+        "Main Crossing Sector"
+      ],
+      "preventiveActions": [
+        "Silt clearouts of sewer pipelines near shopping avenues.",
+        "Secure tar coatings on existing minor asphalt cracks.",
+        "Desilt stormwater catch basins of plastic blockage."
+      ],
+      "recommendedAuthorities": [
+        "HMWS&SB Sewerage Operations",
+        "GHMC Ward Road Engineering"
+      ],
+      "confidenceScore": 89,
+      "issueGrowthTrend": "Increasing",
+      "predictedNewIssuesCount": 3,
+      "seasonalRiskIndicators": "Monsoon forecasts project drainage infrastructure will operate at 125% capacity next week.",
+      "infrastructureRiskLevel": "High",
+      "explanation": "GIS contour modeling shows sewage backup risk is high if stormwater drains are blocked by surface plastic litter. Proactive clearouts reduce risks by 80%."
+    },
+    "Gachibowli": {
+      "communityId": "Gachibowli",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
+      "predictionSummary": "Waterlogging indexes are modeled high for the underpass junction and sewer points during heavy monsoons.",
+      "riskScore": 70,
+      "predictedIssues": [
+        "Drainage Issue",
+        "Road Damage"
+      ],
+      "hotspotLocations": [
+        "Underpass Entrance",
+        "Main Crossing Sector"
+      ],
+      "preventiveActions": [
+        "Silt clearouts of sewer pipelines near shopping avenues.",
+        "Secure tar coatings on existing minor asphalt cracks.",
+        "Desilt stormwater catch basins of plastic blockage."
+      ],
+      "recommendedAuthorities": [
+        "HMWS&SB Sewerage Operations",
+        "GHMC Ward Road Engineering"
+      ],
+      "confidenceScore": 90,
       "issueGrowthTrend": "Increasing",
       "predictedNewIssuesCount": 3,
       "seasonalRiskIndicators": "Monsoon forecasts project drainage infrastructure will operate at 125% capacity next week.",
@@ -4193,9 +4173,9 @@
     },
     "Secunderabad": {
       "communityId": "Secunderabad",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
       "predictionSummary": "Waterlogging indexes are modeled high for the underpass junction and sewer points during heavy monsoons.",
-      "riskScore": 83,
+      "riskScore": 81,
       "predictedIssues": [
         "Drainage Issue",
         "Road Damage"
@@ -4213,7 +4193,7 @@
         "HMWS&SB Sewerage Operations",
         "GHMC Ward Road Engineering"
       ],
-      "confidenceScore": 86,
+      "confidenceScore": 88,
       "issueGrowthTrend": "Increasing",
       "predictedNewIssuesCount": 3,
       "seasonalRiskIndicators": "Monsoon forecasts project drainage infrastructure will operate at 125% capacity next week.",
@@ -4229,7 +4209,7 @@
         "Secure tar coatings on existing minor asphalt cracks.": "Pending",
         "Desilt stormwater catch basins of plastic blockage.": "Completed"
       },
-      "updatedAt": "2026-07-19T12:58:57.865Z"
+      "updatedAt": "2026-08-08T08:20:16.954Z"
     },
     "New Bowenpally": {
       "communityId": "New Bowenpally",
@@ -4238,7 +4218,7 @@
         "Secure tar coatings on existing minor asphalt cracks.": "Pending",
         "Desilt stormwater catch basins of plastic blockage.": "Completed"
       },
-      "updatedAt": "2026-07-19T12:58:57.865Z"
+      "updatedAt": "2026-08-08T08:20:16.954Z"
     },
     "Kukatpally": {
       "communityId": "Kukatpally",
@@ -4247,7 +4227,7 @@
         "Secure tar coatings on existing minor asphalt cracks.": "Pending",
         "Desilt stormwater catch basins of plastic blockage.": "Completed"
       },
-      "updatedAt": "2026-07-19T12:58:57.865Z"
+      "updatedAt": "2026-08-08T08:20:16.954Z"
     },
     "Madhapur": {
       "communityId": "Madhapur",
@@ -4256,7 +4236,7 @@
         "Secure tar coatings on existing minor asphalt cracks.": "Pending",
         "Desilt stormwater catch basins of plastic blockage.": "Completed"
       },
-      "updatedAt": "2026-07-19T12:58:57.865Z"
+      "updatedAt": "2026-08-08T08:20:16.954Z"
     },
     "Gachibowli": {
       "communityId": "Gachibowli",
@@ -4265,7 +4245,7 @@
         "Secure tar coatings on existing minor asphalt cracks.": "Pending",
         "Desilt stormwater catch basins of plastic blockage.": "Completed"
       },
-      "updatedAt": "2026-07-19T12:58:57.865Z"
+      "updatedAt": "2026-08-08T08:20:16.954Z"
     },
     "Secunderabad": {
       "communityId": "Secunderabad",
@@ -4274,19 +4254,19 @@
         "Secure tar coatings on existing minor asphalt cracks.": "Pending",
         "Desilt stormwater catch basins of plastic blockage.": "Completed"
       },
-      "updatedAt": "2026-07-19T12:58:57.865Z"
+      "updatedAt": "2026-08-08T08:20:16.954Z"
     }
   },
   "coordinatorInsights": {
     "Old Bowenpally": {
       "communityId": "Old Bowenpally",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
       "generatedBulletins": [
         {
           "title": "Heavy Rainfall and Waterlogging Warning",
           "content": "Water levels at the underpass are projected to rise. Please log any fresh drainage blocks instantly and avoid the low terrain segments after 6 PM.",
           "priority": "High",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "weeklyReports": [
@@ -4294,7 +4274,7 @@
           "totalReports": 5,
           "resolvedReports": 1,
           "activeReports": 4,
-          "communityHealthScore": 91,
+          "communityHealthScore": 85,
           "trendAnalysis": "Neighborhood volunteer channels are highly active. Street coning efforts have significantly mitigated evening scooter slips near main avenues.",
           "topConcerns": [
             "Deep road crater paving degradation",
@@ -4312,7 +4292,7 @@
             "Clean blockages in underpass storm drains"
           ],
           "fullReportText": "CIVIC ACTION REPORT - OLD BOWENPALLY\n\nWe have logged 5 high-fidelity reports matching key defect categories...",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "escalationSuggestions": [
@@ -4339,13 +4319,13 @@
     },
     "New Bowenpally": {
       "communityId": "New Bowenpally",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
       "generatedBulletins": [
         {
           "title": "Heavy Rainfall and Waterlogging Warning",
           "content": "Water levels at the underpass are projected to rise. Please log any fresh drainage blocks instantly and avoid the low terrain segments after 6 PM.",
           "priority": "High",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "weeklyReports": [
@@ -4353,7 +4333,7 @@
           "totalReports": 5,
           "resolvedReports": 1,
           "activeReports": 4,
-          "communityHealthScore": 86,
+          "communityHealthScore": 92,
           "trendAnalysis": "Neighborhood volunteer channels are highly active. Street coning efforts have significantly mitigated evening scooter slips near main avenues.",
           "topConcerns": [
             "Deep road crater paving degradation",
@@ -4371,7 +4351,7 @@
             "Clean blockages in underpass storm drains"
           ],
           "fullReportText": "CIVIC ACTION REPORT - NEW BOWENPALLY\n\nWe have logged 5 high-fidelity reports matching key defect categories...",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "escalationSuggestions": [
@@ -4398,13 +4378,13 @@
     },
     "Kukatpally": {
       "communityId": "Kukatpally",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
       "generatedBulletins": [
         {
           "title": "Heavy Rainfall and Waterlogging Warning",
           "content": "Water levels at the underpass are projected to rise. Please log any fresh drainage blocks instantly and avoid the low terrain segments after 6 PM.",
           "priority": "High",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "weeklyReports": [
@@ -4412,7 +4392,7 @@
           "totalReports": 5,
           "resolvedReports": 1,
           "activeReports": 4,
-          "communityHealthScore": 88,
+          "communityHealthScore": 87,
           "trendAnalysis": "Neighborhood volunteer channels are highly active. Street coning efforts have significantly mitigated evening scooter slips near main avenues.",
           "topConcerns": [
             "Deep road crater paving degradation",
@@ -4430,7 +4410,7 @@
             "Clean blockages in underpass storm drains"
           ],
           "fullReportText": "CIVIC ACTION REPORT - KUKATPALLY\n\nWe have logged 5 high-fidelity reports matching key defect categories...",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "escalationSuggestions": [
@@ -4457,13 +4437,13 @@
     },
     "Madhapur": {
       "communityId": "Madhapur",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
       "generatedBulletins": [
         {
           "title": "Heavy Rainfall and Waterlogging Warning",
           "content": "Water levels at the underpass are projected to rise. Please log any fresh drainage blocks instantly and avoid the low terrain segments after 6 PM.",
           "priority": "High",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "weeklyReports": [
@@ -4471,7 +4451,7 @@
           "totalReports": 5,
           "resolvedReports": 1,
           "activeReports": 4,
-          "communityHealthScore": 82,
+          "communityHealthScore": 84,
           "trendAnalysis": "Neighborhood volunteer channels are highly active. Street coning efforts have significantly mitigated evening scooter slips near main avenues.",
           "topConcerns": [
             "Deep road crater paving degradation",
@@ -4489,7 +4469,7 @@
             "Clean blockages in underpass storm drains"
           ],
           "fullReportText": "CIVIC ACTION REPORT - MADHAPUR\n\nWe have logged 5 high-fidelity reports matching key defect categories...",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "escalationSuggestions": [
@@ -4516,13 +4496,13 @@
     },
     "Gachibowli": {
       "communityId": "Gachibowli",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
       "generatedBulletins": [
         {
           "title": "Heavy Rainfall and Waterlogging Warning",
           "content": "Water levels at the underpass are projected to rise. Please log any fresh drainage blocks instantly and avoid the low terrain segments after 6 PM.",
           "priority": "High",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "weeklyReports": [
@@ -4530,7 +4510,7 @@
           "totalReports": 5,
           "resolvedReports": 1,
           "activeReports": 4,
-          "communityHealthScore": 82,
+          "communityHealthScore": 90,
           "trendAnalysis": "Neighborhood volunteer channels are highly active. Street coning efforts have significantly mitigated evening scooter slips near main avenues.",
           "topConcerns": [
             "Deep road crater paving degradation",
@@ -4548,7 +4528,7 @@
             "Clean blockages in underpass storm drains"
           ],
           "fullReportText": "CIVIC ACTION REPORT - GACHIBOWLI\n\nWe have logged 5 high-fidelity reports matching key defect categories...",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "escalationSuggestions": [
@@ -4575,13 +4555,13 @@
     },
     "Secunderabad": {
       "communityId": "Secunderabad",
-      "generatedAt": "2026-07-19T12:58:57.865Z",
+      "generatedAt": "2026-08-08T08:20:16.954Z",
       "generatedBulletins": [
         {
           "title": "Heavy Rainfall and Waterlogging Warning",
           "content": "Water levels at the underpass are projected to rise. Please log any fresh drainage blocks instantly and avoid the low terrain segments after 6 PM.",
           "priority": "High",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "weeklyReports": [
@@ -4589,7 +4569,7 @@
           "totalReports": 5,
           "resolvedReports": 1,
           "activeReports": 4,
-          "communityHealthScore": 84,
+          "communityHealthScore": 85,
           "trendAnalysis": "Neighborhood volunteer channels are highly active. Street coning efforts have significantly mitigated evening scooter slips near main avenues.",
           "topConcerns": [
             "Deep road crater paving degradation",
@@ -4607,7 +4587,7 @@
             "Clean blockages in underpass storm drains"
           ],
           "fullReportText": "CIVIC ACTION REPORT - SECUNDERABAD\n\nWe have logged 5 high-fidelity reports matching key defect categories...",
-          "generatedAt": "2026-07-19T12:58:57.865Z"
+          "generatedAt": "2026-08-08T08:20:16.954Z"
         }
       ],
       "escalationSuggestions": [

@@ -13,17 +13,6 @@ export interface UserProfile {
   mobile?: string;
   location?: string;
   password?: string;
-  campus?: string;
-  role?: 'Student' | 'Faculty' | 'Staff' | 'Campus Admin';
-  rollNumber?: string;
-  accommodation?: 'Day Scholar' | 'Hosteller';
-  hostelBlockName?: string;
-  
-  // Phase 3 properties
-  uid?: string;
-  profilePhoto?: string;
-  createdAt?: string;
-  lastLogin?: string;
 }
 
 export interface CampusNotification {
@@ -31,19 +20,16 @@ export interface CampusNotification {
   type: 'STATUS_UPDATE' | 'COMMENT' | 'VERIFICATION' | 'ADMIN_MESSAGE' | 'SYSTEM' | 'ANNOUNCEMENT' | 'NEW_REPORT' | 'NEW_SUPPORT' | 'DISCUSSION_ACTIVITY';
   title: string;
   message: string;
-  studentName?: string;
   category?: string;
-  campusZone?: string;
   reportId?: string;
   issueId?: string;
   issueTitle?: string;
   status?: string;
   createdBy: string;
   userId?: string;
-  campus: string;
+  community?: string;
   isRead: boolean;
   createdAt: string;
-  actionUrl?: string;
 }
 
 export interface TimelineUpdate {
@@ -78,18 +64,15 @@ export interface IssueReport {
   media?: string;
   locationName: string;
   locationCoords: { lat: number; lng: number };
-  community: string; // e.g. "MRECW"
-  category: 'Road Damage' | 'Water Leakage' | 'Waste Management' | 'Streetlight Failure' | 'Drainage Issue' | 'Public Safety Concern' |
-            'Washroom & Hygiene' | 'Electricity & Lighting' | 'Wi-Fi & Internet' | 'Classroom Maintenance' | 'Hostel Issues' | 
-            'Canteen & Food Quality' | 'Transport & Parking' | 'Library Facilities' | 'Safety & Security' | 'Cleanliness & Housekeeping' | 'Other';
-  campusZone?: string;
-  specificLocationDetails?: string;
+  community: string; // e.g. "Old Bowenpally"
+  category: 'Road Damage' | 'Water Leakage' | 'Waste Management' | 'Streetlight Failure' | 'Drainage Issue' | 'Public Safety Concern';
   severity: 'Critical' | 'High' | 'Medium' | 'Low';
   priority: 'Critical' | 'High' | 'Medium' | 'Low';
   status: 'Reported' | 'Verified' | 'In Progress' | 'Resolved';
   verificationCount: number;
   confirmedBy: string[]; // List of userIds who confirmed
   resolvedBy: string[]; // List of userIds who verified as resolved
+  likedBy: string[]; // List of userIds who liked
   confidence: number; // confidence score (0-100)
   summary: string; // AI generated summary
   safetyRisks: string; // AI identified safety risks
@@ -109,7 +92,6 @@ export interface IssueReport {
   riskLevel?: string;
   consequencesIfIgnored?: string;
   justification?: string;
-  likedBy?: string[];
 }
 
 export interface CommunityInfo {
