@@ -15,6 +15,23 @@ export interface UserProfile {
   password?: string;
 }
 
+export interface CampusNotification {
+  id: string;
+  type: 'STATUS_UPDATE' | 'COMMENT' | 'VERIFICATION' | 'ADMIN_MESSAGE' | 'SYSTEM' | 'ANNOUNCEMENT' | 'NEW_REPORT' | 'NEW_SUPPORT' | 'DISCUSSION_ACTIVITY';
+  title: string;
+  message: string;
+  category?: string;
+  reportId?: string;
+  issueId?: string;
+  issueTitle?: string;
+  status?: string;
+  createdBy: string;
+  userId?: string;
+  community?: string;
+  isRead: boolean;
+  createdAt: string;
+}
+
 export interface TimelineUpdate {
   id: string;
   status: string;
@@ -55,6 +72,7 @@ export interface IssueReport {
   verificationCount: number;
   confirmedBy: string[]; // List of userIds who confirmed
   resolvedBy: string[]; // List of userIds who verified as resolved
+  likedBy: string[]; // List of userIds who liked
   confidence: number; // confidence score (0-100)
   summary: string; // AI generated summary
   safetyRisks: string; // AI identified safety risks

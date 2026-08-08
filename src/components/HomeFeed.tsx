@@ -19,7 +19,8 @@ import {
   Share2,
   MapPin,
   ChevronRight,
-  Shield
+  Shield,
+  Trash2
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { IssueReport, Comment } from "../types";
@@ -33,6 +34,8 @@ interface HomeFeedProps {
   onVerify: (reportId: string, type: 'confirm' | 'resolve') => void;
   onComment: (reportId: string, text: string) => void;
   onAddUpdate: (reportId: string, status: string, message: string) => void;
+  onToggleLike: (reportId: string) => void;
+  onDeleteReport: (reportId: string) => void;
   isLoading?: boolean;
 }
 
@@ -45,6 +48,8 @@ export default function HomeFeed({
   onVerify,
   onComment,
   onAddUpdate,
+  onToggleLike,
+  onDeleteReport,
   isLoading = false
 }: HomeFeedProps) {
   const [activeFilter, setActiveFilter] = useState<string>("All");
@@ -57,16 +62,6 @@ export default function HomeFeed({
   const [aiSummaries, setAiSummaries] = useState<Record<string, any>>({});
   const [loadingAiSummary, setLoadingAiSummary] = useState<Record<string, boolean>>({});
   const [copiedReportId, setCopiedReportId] = useState<string | null>(null);
-
-  // Local storage based Like tracking for real-time engagement response
-  const [userLikes, setUserLikes] = useState<Record<string, boolean>>(() => {
-    try {
-      const saved = localStorage.getItem("jansetu_user_likes");
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
 
   // Coordinator form states
   const [showCoordinatorForm, setShowCoordinatorForm] = useState<Record<string, boolean>>({});
@@ -133,13 +128,7 @@ export default function HomeFeed({
   };
 
   const handleToggleLike = (reportId: string) => {
-    const nextLikes = { ...userLikes, [reportId]: !userLikes[reportId] };
-    setUserLikes(nextLikes);
-    try {
-      localStorage.setItem("jansetu_user_likes", JSON.stringify(nextLikes));
-    } catch (e) {
-      console.error("Failed to save local likes state:", e);
-    }
+    onToggleLike(reportId);
   };
 
   const handleCommentClick = (reportId: string) => {
@@ -335,10 +324,9 @@ export default function HomeFeed({
               ? `${report.description.slice(0, 140)}...` 
               : report.description;
 
-            // Stable deterministic baseline counts + local user modifications
-            const baseLikes = (report.confirmedBy.length * 2) + (report.title.length % 5) + 3;
-            const isLiked = !!userLikes[report.id];
-            const likesCount = baseLikes + (isLiked ? 1 : 0);
+            const likedBy = report.likedBy || [];
+            const isLiked = likedBy.includes(currentUserId);
+            const likesCount = likedBy.length;
             
             return (
               <div 
@@ -380,10 +368,27 @@ export default function HomeFeed({
                     </div>
                   </div>
 
-                  {/* Status Badge */}
-                  <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-3xs border ${getStatusStyle(report.status)}`}>
-                    {report.status}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {/* Delete button (Visible to original Reporter or Admin) */}
+                    {(report.reporterId === currentUserId || isCoordinator) && (
+                      <button
+                        id={`delete-btn-${report.id}`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          if (window.confirm("Are you sure you want to delete this issue? This action cannot be undone.")) {
+                            onDeleteReport(report.id);
+                          }
+                        }}
+                        title="Delete Issue"
+                        className="p-1.5 text-slate-400 hover:text-rose-600 transition-colors bg-slate-50 hover:bg-rose-50 border border-slate-200 rounded-lg cursor-pointer flex items-center justify-center"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                    <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-3xs border ${getStatusStyle(report.status)}`}>
+                      {report.status}
+                    </span>
+                  </div>
                 </div>
 
                 {/* 2. Issue Title & Short Description */}
@@ -506,11 +511,14 @@ export default function HomeFeed({
                     <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 font-mono">JanSetu AI layer & Updates</span>
                   </div>
                   <button
-                    onClick={() => toggleReportExpand(report.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      window.location.hash = `#/issue/${report.id}`;
+                    }}
                     className="text-[11px] text-emerald-700 font-bold flex items-center gap-1 hover:text-emerald-850 hover:bg-emerald-100/60 transition-all duration-200 cursor-pointer bg-emerald-50/80 px-3 py-1.5 rounded-xl border border-emerald-100/40 shadow-3xs"
                   >
-                    <span>{isExpanded ? "Hide Details" : "View Details"}</span>
-                    <ChevronRight className={`w-3.5 h-3.5 transition-transform duration-250 ${isExpanded ? "rotate-90" : ""}`} />
+                    <span>View Details</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
@@ -858,7 +866,10 @@ export default function HomeFeed({
                   {/* Like Button */}
                   <button
                     id={`like-btn-${report.id}`}
-                    onClick={() => handleToggleLike(report.id)}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleToggleLike(report.id);
+                    }}
                     className={`py-3.5 flex flex-col items-center justify-center gap-1 hover:bg-slate-50 transition-colors cursor-pointer ${
                       isLiked ? "text-rose-600 font-bold" : "text-slate-500 hover:text-slate-700"
                     }`}
@@ -867,17 +878,19 @@ export default function HomeFeed({
                     <span className="text-[10px] uppercase tracking-wider font-extrabold">Like</span>
                   </button>
 
-                  {/* Verify Button */}
-                  <button
-                    id={`verify-btn-${report.id}`}
-                    onClick={() => onVerify(report.id, "confirm")}
-                    disabled={report.confirmedBy.includes(currentUserId)}
-                    className={`py-3.5 flex flex-col items-center justify-center gap-1 hover:bg-slate-50 transition-colors cursor-pointer ${
-                      report.confirmedBy.includes(currentUserId)
-                        ? "text-emerald-600 font-bold bg-emerald-50/10 cursor-not-allowed"
-                        : "text-slate-500 hover:text-slate-700"
-                    }`}
-                  >
+                   {/* Verify Button */}
+                   <button
+                     id={`verify-btn-${report.id}`}
+                     onClick={(e) => {
+                       e.stopPropagation();
+                       onVerify(report.id, "confirm");
+                     }}
+                     className={`py-3.5 flex flex-col items-center justify-center gap-1 hover:bg-slate-50 transition-colors cursor-pointer ${
+                       report.confirmedBy.includes(currentUserId)
+                         ? "text-emerald-600 font-bold bg-emerald-50/10"
+                         : "text-slate-500 hover:text-slate-700"
+                     }`}
+                   >
                     <CheckCircle2 className={`w-4 h-4 transition-transform duration-200 active:scale-125 ${report.confirmedBy.includes(currentUserId) ? "fill-emerald-500 text-emerald-600" : ""}`} />
                     <span className="text-[10px] uppercase tracking-wider font-extrabold">
                       {report.confirmedBy.includes(currentUserId) ? "Verified" : "Verify"}

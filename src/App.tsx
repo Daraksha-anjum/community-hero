@@ -25,15 +25,49 @@ import CommunitiesScreen from "./components/CommunitiesScreen";
 import ProfileScreen from "./components/ProfileScreen";
 import AuthScreen from "./components/AuthScreen";
 import CommunityDiscussionSheet from "./components/CommunityDiscussionSheet";
-import { IssueReport, UserProfile, Comment, TimelineUpdate } from "./types";
+import { IssueReport, UserProfile, Comment, TimelineUpdate, CampusNotification, DiscussionMessage } from "./types";
+import NotificationCenter from "./components/NotificationCenter";
+import IssueDetailsScreen from "./components/IssueDetailsScreen";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth, db } from "./lib/firebase";
-import { doc, getDoc, getDocs, setDoc, updateDoc, collection, onSnapshot, query, where, addDoc } from "firebase/firestore";
+import { doc, getDoc, getDocs, setDoc, updateDoc, collection, onSnapshot, query, where, addDoc, arrayUnion, arrayRemove, orderBy, deleteDoc } from "firebase/firestore";
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>("feed");
+  const [activeIssueId, setActiveIssueId] = useState<string | null>(null);
   const [selectedCommunity, setSelectedCommunity] = useState<string>("Old Bowenpally");
   const [isDiscussionOpen, setIsDiscussionOpen] = useState(false);
+
+  // Synchronize activeTab and activeIssueId with window.location.hash
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash;
+      if (hash.startsWith("#/issue/")) {
+        const issueId = hash.replace("#/issue/", "");
+        setActiveIssueId(issueId);
+        setActiveTab("issue-details");
+      } else {
+        const tab = hash.replace("#/", "");
+        if (["feed", "map", "report", "community", "profile"].includes(tab)) {
+          setActiveTab(tab);
+        } else {
+          setActiveTab("feed");
+        }
+        setActiveIssueId(null);
+      }
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+    handleHashChange(); // parse initial hash on load
+
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
+
+  // Wrapper function for setting tab to also update location hash
+  const handleTabChange = (tab: string) => {
+    window.location.hash = `#/${tab}`;
+    setActiveTab(tab);
+  };
 
   // Helper to trigger background insights refresh whenever reports are created or updated
   const triggerInsightsRefresh = async (communityName: string) => {
@@ -77,6 +111,14 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
   const [isReportsLoading, setIsReportsLoading] = useState(true);
+
+  // Notification States
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [notifications, setNotifications] = useState<CampusNotification[]>([]);
+
+  // Discussion Chat States
+  const [discussionMessages, setDiscussionMessages] = useState<DiscussionMessage[]>([]);
+  const [discussionLastRead, setDiscussionLastRead] = useState<string>("");
 
   // Auto-login check on mount with resilient cache/API fallbacks
   useEffect(() => {
@@ -207,6 +249,80 @@ export default function App() {
     });
     return () => unsubscribe();
   }, []);
+
+  // Subscribe to user-private notifications in real-time
+  useEffect(() => {
+    if (!currentUser?.id) {
+      setNotifications([]);
+      return;
+    }
+    
+    // Core requirement: notification.userId === currentUser.id
+    const q = query(
+      collection(db, "notifications"),
+      where("userId", "==", currentUser.id)
+    );
+    
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const notifs: CampusNotification[] = [];
+      snapshot.forEach((doc) => {
+        notifs.push({ id: doc.id, ...doc.data() } as CampusNotification);
+      });
+      // Sort notifications by createdAt descending (newest first)
+      notifs.sort((a, b) => new Date(b.createdAt || "").getTime() - new Date(a.createdAt || "").getTime());
+      setNotifications(notifs);
+    }, (err) => {
+      console.error("Failed to subscribe to notifications:", err);
+    });
+    
+    return () => unsubscribe();
+  }, [currentUser]);
+
+  // Subscribe to community discussion messages in real-time
+  useEffect(() => {
+    if (!currentUser?.id || !selectedCommunity) {
+      setDiscussionMessages([]);
+      return;
+    }
+
+    const msgsCol = collection(db, "communityDiscussions", selectedCommunity, "messages");
+    const q = query(msgsCol, orderBy("timestamp", "asc"));
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const list: DiscussionMessage[] = [];
+      snapshot.docs.forEach((docSnap) => {
+        list.push({ id: docSnap.id, ...docSnap.data() } as DiscussionMessage);
+      });
+      setDiscussionMessages(list);
+    }, (err) => {
+      console.error("Failed to subscribe to discussion messages:", err);
+    });
+
+    return () => unsubscribe();
+  }, [currentUser, selectedCommunity]);
+
+  // Sync last read discussion timestamp with localStorage
+  useEffect(() => {
+    if (!currentUser?.id || !selectedCommunity) return;
+
+    if (isDiscussionOpen) {
+      const now = new Date().toISOString();
+      localStorage.setItem(`jansetu_discussion_last_read_${currentUser.id}_${selectedCommunity}`, now);
+      setDiscussionLastRead(now);
+    } else {
+      const val = localStorage.getItem(`jansetu_discussion_last_read_${currentUser.id}_${selectedCommunity}`) || "";
+      setDiscussionLastRead(val);
+    }
+  }, [isDiscussionOpen, selectedCommunity, currentUser]);
+
+  // Keep lastRead updated when new messages arrive while discussion sheet is open
+  useEffect(() => {
+    if (isDiscussionOpen && currentUser?.id && selectedCommunity && discussionMessages.length > 0) {
+      const now = new Date().toISOString();
+      localStorage.setItem(`jansetu_discussion_last_read_${currentUser.id}_${selectedCommunity}`, now);
+      setDiscussionLastRead(now);
+    }
+  }, [isDiscussionOpen, discussionMessages, currentUser, selectedCommunity]);
 
   // Fetch reports from Express API fallback
   const fetchReportsFromAPI = async (communityName: string) => {
@@ -406,6 +522,29 @@ export default function App() {
     setActiveTab("feed");
   };
 
+  // Handler: Toggle Like on report
+  const handleToggleLike = async (reportId: string) => {
+    if (!currentUser?.id) return;
+    try {
+      const reportRef = doc(db, "reports", reportId);
+      const reportSnap = await getDoc(reportRef);
+      if (reportSnap.exists()) {
+        const reportData = reportSnap.data() as IssueReport;
+        const likedBy = reportData.likedBy || [];
+        const hasLiked = likedBy.includes(currentUser.id);
+        
+        await updateDoc(reportRef, {
+          likedBy: hasLiked 
+            ? arrayRemove(currentUser.id) 
+            : arrayUnion(currentUser.id),
+          updatedAt: new Date().toISOString()
+        });
+      }
+    } catch (e) {
+      console.error("Failed to toggle like:", e);
+    }
+  };
+
   // Handler: Upvote / Verify report
   const handleVerify = async (reportId: string, type: 'confirm' | 'resolve') => {
     if (!currentUser?.id) return;
@@ -418,13 +557,19 @@ export default function App() {
         let confirmedBy = reportData.confirmedBy || [];
         let resolvedBy = reportData.resolvedBy || [];
         let status = reportData.status;
-        let verificationCount = reportData.verificationCount || 0;
+        let isToggledOff = false;
         
         if (type === 'confirm') {
-          if (!confirmedBy.includes(currentUser.id)) {
+          const hasConfirmed = confirmedBy.includes(currentUser.id);
+          if (hasConfirmed) {
+            confirmedBy = confirmedBy.filter(uid => uid !== currentUser.id);
+            isToggledOff = true;
+            if (confirmedBy.length < 3 && status === 'Verified') {
+              status = 'Reported';
+            }
+          } else {
             confirmedBy.push(currentUser.id);
-            verificationCount = confirmedBy.length;
-            if (verificationCount >= 3 && status === 'Reported') {
+            if (confirmedBy.length >= 3 && status === 'Reported') {
               status = 'Verified';
             }
           }
@@ -436,6 +581,8 @@ export default function App() {
             }
           }
         }
+        
+        const verificationCount = confirmedBy.length;
         
         await updateDoc(reportRef, {
           confirmedBy,
@@ -450,11 +597,22 @@ export default function App() {
         const userSnap = await getDoc(userRef);
         if (userSnap.exists()) {
           const userData = userSnap.data() as UserProfile;
-          await updateDoc(userRef, {
-            verificationsCount: (userData.verificationsCount || 0) + 1,
-            reputationPoints: (userData.reputationPoints || 0) + 5,
-            communityContributionsCount: (userData.communityContributionsCount || 0) + 1
-          });
+          if (type === 'confirm') {
+            const diff = isToggledOff ? -1 : 1;
+            await updateDoc(userRef, {
+              verificationsCount: Math.max(0, (userData.verificationsCount || 0) + diff),
+              reputationPoints: Math.max(0, (userData.reputationPoints || 0) + (diff * 5)),
+              communityContributionsCount: Math.max(0, (userData.communityContributionsCount || 0) + diff)
+            });
+          } else if (type === 'resolve') {
+            if (!reportData.resolvedBy.includes(currentUser.id)) {
+              await updateDoc(userRef, {
+                verificationsCount: (userData.verificationsCount || 0) + 1,
+                reputationPoints: (userData.reputationPoints || 0) + 20, // +20 points for resolving!
+                communityContributionsCount: (userData.communityContributionsCount || 0) + 1
+              });
+            }
+          }
           fetchProfile();
         }
 
@@ -544,6 +702,7 @@ export default function App() {
         verificationCount: 0,
         confirmedBy: [],
         resolvedBy: [],
+        likedBy: [],
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
@@ -590,14 +749,44 @@ export default function App() {
       // Trigger background insights refresh
       triggerInsightsRefresh(reportData.community || selectedCommunity);
       
-      setActiveTab("feed");
+      handleTabChange("feed");
     } catch (e) {
       console.error("Report posting failed", e);
     }
   };
 
+  // Handler: Delete issue/report
+  const handleDeleteReport = async (reportId: string) => {
+    if (!currentUser?.id) return;
+    try {
+      const reportRef = doc(db, "reports", reportId);
+      const reportSnap = await getDoc(reportRef);
+      if (!reportSnap.exists()) return;
+      
+      const reportData = reportSnap.data() as IssueReport;
+      
+      // Perform security check
+      const isReporter = reportData.reporterId === currentUser.id;
+      const isAdmin = currentUser.isCoordinator;
+      
+      if (!isReporter && !isAdmin) {
+        alert("Permission denied. You are not authorized to delete this issue.");
+        return;
+      }
+      
+      await deleteDoc(reportRef);
+      console.log(`Successfully deleted report document: ${reportId}`);
+      
+      // Update UI by manually triggering a fetch or let onSnapshot trigger it
+      fetchReports();
+    } catch (e) {
+      console.error("Failed to delete report:", e);
+      alert("Failed to delete issue. You may not have sufficient permissions.");
+    }
+  };
+
   const handleJumpToIssue = (reportId: string) => {
-    setActiveTab("feed");
+    window.location.hash = `#/issue/${reportId}`;
   };
 
   const handleCommunityChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -792,6 +981,32 @@ export default function App() {
               <ChevronDown className="w-3 h-3 text-slate-400 absolute right-2.5 pointer-events-none" />
             </div>
 
+            {/* Notification Bell Button */}
+            {currentUser && (() => {
+              const unreadCount = notifications.filter(n => !n.isRead).length;
+              return (
+                <button
+                  id="header-notif-btn"
+                  onClick={() => setIsNotifOpen(true)}
+                  title="Notifications Center"
+                  className="p-1 text-slate-400 hover:text-emerald-600 transition-colors bg-slate-50 hover:bg-emerald-50 border border-slate-200 rounded-lg cursor-pointer"
+                >
+                  <div className="relative flex items-center justify-center">
+                    <Bell className="w-3.5 h-3.5" />
+                    {unreadCount > 0 && (
+                      <span 
+                        className={`absolute -top-1 -right-1 bg-rose-500 text-white font-extrabold text-[8px] rounded-full flex items-center justify-center border border-white shadow-xs leading-none shrink-0 ${
+                          unreadCount >= 10 ? "px-1.5 min-w-[15px] h-[15px]" : "w-4 h-4"
+                        }`}
+                      >
+                        {unreadCount >= 10 ? "10+" : unreadCount}
+                      </span>
+                    )}
+                  </div>
+                </button>
+              );
+            })()}
+
             {/* Logout button */}
             <button
               id="header-logout-btn"
@@ -817,6 +1032,8 @@ export default function App() {
                 onVerify={handleVerify}
                 onComment={handleComment}
                 onAddUpdate={handleAddUpdate}
+                onToggleLike={handleToggleLike}
+                onDeleteReport={handleDeleteReport}
                 isLoading={isReportsLoading}
               />
             )}
@@ -835,7 +1052,7 @@ export default function App() {
                 selectedCommunity={selectedCommunity}
                 communities={communities}
                 onSubmitReport={handleSubmitReport}
-                onCancel={() => setActiveTab("feed")}
+                onCancel={() => handleTabChange("feed")}
               />
             )}
 
@@ -855,24 +1072,53 @@ export default function App() {
                 onLogout={handleLogout}
               />
             )}
+
+            {activeTab === "issue-details" && activeIssueId && (
+              <IssueDetailsScreen 
+                issueId={activeIssueId}
+                reports={reports}
+                currentUser={currentUser}
+                onBack={() => handleTabChange("feed")}
+                onVerify={handleVerify}
+                onComment={handleComment}
+                onAddUpdate={handleAddUpdate}
+                onToggleLike={handleToggleLike}
+                onDeleteReport={handleDeleteReport}
+              />
+            )}
           </>
         </main>
 
         {/* Floating Discussion Button */}
-        {currentUser && (
-          <button
-            id="floating-discussion-btn"
-            onClick={() => setIsDiscussionOpen(true)}
-            className="absolute bottom-[72px] right-4 z-40 bg-emerald-600 text-white p-3.5 rounded-full shadow-[0_8px_20px_rgba(16,185,129,0.35)] hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center border border-emerald-500/10"
-            title="Open Community Discussion"
-          >
-            <MessageSquare className="w-5 h-5" />
-            <span className="absolute top-0 right-0 flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
-            </span>
-          </button>
-        )}
+        {currentUser && (() => {
+          const unreadMessagesCount = discussionMessages.filter((msg) => {
+            if (msg.senderId === currentUser.id) return false;
+            if (!discussionLastRead) return true;
+            return new Date(msg.timestamp).getTime() > new Date(discussionLastRead).getTime();
+          }).length;
+
+          return (
+            <div className="absolute bottom-[72px] right-4 z-40">
+              <button
+                id="floating-discussion-btn"
+                onClick={() => setIsDiscussionOpen(true)}
+                className="bg-emerald-600 text-white p-3.5 rounded-full shadow-[0_8px_20px_rgba(16,185,129,0.35)] hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer flex items-center justify-center border border-emerald-500/10 relative"
+                title="Open Community Discussion"
+              >
+                <MessageSquare className="w-5 h-5" />
+                {unreadMessagesCount > 0 && (
+                  <span 
+                    className={`absolute -top-1 -right-1 bg-rose-500 text-white font-extrabold text-[8px] rounded-full flex items-center justify-center border border-white shadow-xs leading-none shrink-0 ${
+                      unreadMessagesCount >= 10 ? "px-1.5 min-w-[15px] h-[15px]" : "w-4 h-4"
+                    }`}
+                  >
+                    {unreadMessagesCount >= 10 ? "10+" : unreadMessagesCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          );
+        })()}
 
         {/* Community Discussion Sheet */}
         {currentUser && (
@@ -884,8 +1130,22 @@ export default function App() {
           />
         )}
 
+        {/* Notification Center Overlay */}
+        <NotificationCenter
+          isOpen={isNotifOpen}
+          onClose={() => setIsNotifOpen(false)}
+          notifications={notifications}
+          onViewReport={(reportId) => {
+            handleJumpToIssue(reportId);
+            setTimeout(() => {
+              const el = document.getElementById(`report-card-${reportId}`);
+              if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 300);
+          }}
+        />
+
         {/* Bottom Tabbed Navigation */}
-        <Navigation activeTab={activeTab} setActiveTab={setActiveTab} />
+        <Navigation activeTab={activeTab} setActiveTab={handleTabChange} />
 
       </div>
 

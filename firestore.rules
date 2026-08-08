@@ -56,14 +56,17 @@ service cloud.firestore {
          request.resource.data.reporterId == resource.data.reporterId &&
          request.resource.data.createdAt == resource.data.createdAt) ||
         (
-          // Upvote / Verify update: only confirmedBy, verificationCount, or resolvedBy are changed by standard citizens
-          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmedBy', 'verificationCount', 'resolvedBy', 'status']) &&
+          // Upvote / Verify / Like update: only confirmedBy, verificationCount, resolvedBy, status, or likedBy are changed by standard citizens
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['confirmedBy', 'verificationCount', 'resolvedBy', 'status', 'likedBy']) &&
           // Standard citizens cannot mark as resolved directly without coordinator/authority unless resolving is authenticated
           (request.resource.data.status != 'Resolved' || isCoordinator())
         )
       );
 
-      allow delete: if isCoordinator();
+      allow delete: if isAuthenticated() && (
+        isCoordinator() ||
+        resource.data.reporterId == request.auth.uid
+      );
 
       // Comments sub-collection
       match /comments/{commentId} {
@@ -132,6 +135,15 @@ service cloud.firestore {
       allow read: if isAuthenticated();
       allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
       allow update, delete: if isCoordinator();
+    }
+
+    // Rules for Strict User-Private Notifications
+    match /notifications/{notificationId} {
+      allow read, update, delete: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        resource.data.createdBy == request.auth.uid
+      );
+      allow create: if isAuthenticated();
     }
 
     // Rules for Community Discussions

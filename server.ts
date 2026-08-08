@@ -441,15 +441,16 @@ async function awardPoints(userId: string, points: number, type: 'report' | 'ver
     const userSnap = await firestoreGetDoc(userRef);
     if (userSnap.exists()) {
       const profile = userSnap.data();
-      let reputationPoints = (profile.reputationPoints || 0) + points;
+      let diff = points < 0 ? -1 : 1;
+      let reputationPoints = Math.max(0, (profile.reputationPoints || 0) + points);
       let reportsSubmittedCount = profile.reportsSubmittedCount || 0;
       let verificationsCount = profile.verificationsCount || 0;
-      let communityContributionsCount = (profile.communityContributionsCount || 0) + 1;
+      let communityContributionsCount = Math.max(0, (profile.communityContributionsCount || 0) + diff);
 
       if (type === 'report') {
-        reportsSubmittedCount += 1;
+        reportsSubmittedCount = Math.max(0, reportsSubmittedCount + diff);
       } else if (type === 'verify') {
-        verificationsCount += 1;
+        verificationsCount = Math.max(0, verificationsCount + diff);
       }
 
       // Recalculate badge
@@ -471,7 +472,7 @@ async function awardPoints(userId: string, points: number, type: 'report' | 'ver
         communityContributionsCount,
         badge
       }, { merge: true });
-      console.log(`[awardPoints] Successfully updated Firestore profile for ${userId} with +${points} pts.`);
+      console.log(`[awardPoints] Successfully updated Firestore profile for ${userId} with ${points} pts.`);
     }
   } catch (err) {
     console.error(`[awardPoints] Failed to update Firestore profile for ${userId}:`, err);
@@ -1076,7 +1077,24 @@ app.post("/api/reports/:id/verify", async (req, res) => {
     const isCoordinator = userProfile?.isCoordinator || false;
 
     if (type === 'confirm') {
-      if (!confirmedBy.includes(userId)) {
+      const hasConfirmed = confirmedBy.includes(userId);
+      if (hasConfirmed) {
+        confirmedBy = confirmedBy.filter((uid: string) => uid !== userId);
+        verificationCount = confirmedBy.length;
+        if (verificationCount < 3 && status === 'Verified') {
+          status = 'Reported';
+        }
+        if (verificationCount > 20) {
+          priority = "Critical";
+        } else if (verificationCount > 10) {
+          priority = "High";
+        } else if (verificationCount > 5) {
+          priority = "Medium";
+        } else {
+          priority = "Low";
+        }
+        await awardPoints(userId, -5, 'verify');
+      } else {
         confirmedBy.push(userId);
         verificationCount = confirmedBy.length;
         if (verificationCount >= 3 && status === 'Reported') {
@@ -1306,6 +1324,7 @@ app.post("/api/reports", async (req, res) => {
       verificationCount: 1,
       confirmedBy: [reporterId],
       resolvedBy: [],
+      likedBy: [],
       confidence: confidence || 90,
       summary: summary || "Issue reported and classified by community.",
       safetyRisks: safetyRisks || "None immediately identified.",
