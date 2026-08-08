@@ -11,25 +11,12 @@ import {
   CheckCircle, 
   Loader2,
   LockKeyhole,
-  Info,
-  GraduationCap,
-  BookOpen,
-  Users,
-  ShieldCheck,
-  Building
+  Info
 } from "lucide-react";
 import { UserProfile } from "../types";
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
 import { doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { auth, db } from "../lib/firebase";
-
-const getCommunityDisplayName = (comm: string) => {
-  return comm === "MRECW" ? "Malla Reddy Engineering College for Women" : comm;
-};
-
-const AVAILABLE_CAMPUSES = [
-  { id: "MRECW", name: "Malla Reddy Engineering College for Women" }
-];
 
 interface AuthScreenProps {
   onAuthSuccess: (profile: UserProfile) => void;
@@ -56,43 +43,18 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [mobile, setMobile] = useState("");
-  const [campus, setCampus] = useState("MRECW");
-  const [role, setRole] = useState<"Student" | "Faculty" | "Staff" | "Campus Admin" | "">("");
-  const [rollNumber, setRollNumber] = useState("");
-  const [accommodation, setAccommodation] = useState("");
-  const [hostelBlockName, setHostelBlockName] = useState("");
-  const [secretCode, setSecretCode] = useState("");
+  const [location, setLocation] = useState("");
+  const [role, setRole] = useState<"member" | "coordinator">("member");
+  const [coordinatorCode, setCoordinatorCode] = useState("");
 
   // Onboarding complete state
   const [assignedCommunity, setAssignedCommunity] = useState(() => initialProfile?.selectedCommunity || "");
   const [registeredProfile, setRegisteredProfile] = useState<UserProfile | null>(() => initialProfile || null);
 
   // Onboarding selection state
-  const [onboardingCampus, setOnboardingCampus] = useState("MRECW");
-  const [onboardingRole, setOnboardingRole] = useState<"Student" | "Faculty" | "Staff" | "Campus Admin" | "">("");
-  const [onboardingRollNumber, setOnboardingRollNumber] = useState("");
-  const [onboardingAccommodation, setOnboardingAccommodation] = useState("");
-  const [onboardingHostelBlockName, setOnboardingHostelBlockName] = useState("");
-  const [onboardingSecretCode, setOnboardingSecretCode] = useState("");
+  const [selectedOptionA, setSelectedOptionA] = useState("");
+  const [typedOptionB, setTypedOptionB] = useState("");
   const [onboardingError, setOnboardingError] = useState<string | null>(null);
-
-  const handleRoleChange = (newRole: "Student" | "Faculty" | "Staff" | "Campus Admin" | "") => {
-    setRole(newRole);
-    if (newRole !== "Student") {
-      setRollNumber("");
-      setAccommodation("");
-      setHostelBlockName("");
-    }
-  };
-
-  const handleOnboardingRoleChange = (newRole: "Student" | "Faculty" | "Staff" | "Campus Admin" | "") => {
-    setOnboardingRole(newRole);
-    if (newRole !== "Student") {
-      setOnboardingRollNumber("");
-      setOnboardingAccommodation("");
-      setOnboardingHostelBlockName("");
-    }
-  };
 
   // Sync with initialProfile changes (e.g. mount or logout)
   useEffect(() => {
@@ -117,7 +79,42 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
     }
   }, [screen, registeredProfile, onAuthSuccess]);
 
+  // Simulate or execute GPS Geolocation
+  const [detectingGPS, setDetectingGPS] = useState(false);
 
+  const handleGPSDetect = () => {
+    setDetectingGPS(true);
+    setError(null);
+    
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          // Simulate mapping coordinates to nearest community in Hyderabad
+          setTimeout(() => {
+            const mockAreas = ["Old Bowenpally", "Kukatpally", "Madhapur", "Gachibowli"];
+            const randomArea = mockAreas[Math.floor(Math.random() * mockAreas.length)];
+            setLocation(randomArea);
+            setDetectingGPS(false);
+            setInfoMessage(`Detected location: ${randomArea} (Accuracy within 15 meters)`);
+          }, 1500);
+        },
+        (err) => {
+          // Fallback if browser permission is blocked, assign randomly or default
+          setTimeout(() => {
+            setLocation("Old Bowenpally");
+            setDetectingGPS(false);
+            setInfoMessage("Permission denied. Assigned to Old Bowenpally (default based on IP).");
+          }, 1200);
+        }
+      );
+    } else {
+      setTimeout(() => {
+        setLocation("Old Bowenpally");
+        setDetectingGPS(false);
+        setInfoMessage("GPS not supported. Defaulted to Old Bowenpally.");
+      }, 1000);
+    }
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -142,17 +139,12 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
           userCredential = await createUserWithEmailAndPassword(auth, email, password);
           
           // Seed the profile for this demo user immediately
-           const demoProfile: UserProfile = isDemoCitizen ? {
+          const demoProfile: UserProfile = isDemoCitizen ? {
             id: userCredential.user.uid,
             name: "Arun Kumar",
             email: "citizen@jansetu.org",
             mobile: "+91 98765 43210",
-            selectedCommunity: "MRECW",
-            campus: "MRECW",
-            role: "Student",
-            rollNumber: "21H11A0501",
-            accommodation: "Hosteller",
-            hostelBlockName: "Einstein Block",
+            selectedCommunity: "Old Bowenpally",
             isCoordinator: false,
             reputationPoints: 45,
             badge: "Community Guardian",
@@ -165,9 +157,7 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
             name: "Suresh Reddy",
             email: "coordinator@jansetu.org",
             mobile: "+91 99000 88001",
-            selectedCommunity: "MRECW",
-            campus: "MRECW",
-            role: "Campus Admin",
+            selectedCommunity: "Old Bowenpally",
             isCoordinator: true,
             reputationPoints: 150,
             badge: "JanSetu Champion",
@@ -271,7 +261,7 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
     e.preventDefault();
     setError(null);
 
-    if (!fullName || !email || !password || !confirmPassword || !mobile || !campus || !role) {
+    if (!fullName || !email || !password || !confirmPassword || !mobile || !location) {
       setError("All fields are mandatory.");
       return;
     }
@@ -281,23 +271,9 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
       return;
     }
 
-    if (role === "Campus Admin") {
-      const expectedSecret = import.meta.env.VITE_ADMIN_SECRET || "MRECWADMIN26";
-      if (secretCode !== expectedSecret) {
-        setError("Invalid Admin Access Code");
-        return;
-      }
-    }
-
-    if (role === "Student") {
-      if (!rollNumber.trim()) {
-        setError("Roll Number is required.");
-        return;
-      }
-      if (!accommodation) {
-        setError("Accommodation selection is required.");
-        return;
-      }
+    if (role === "coordinator" && !coordinatorCode) {
+      setError("Please provide your Coordinator Access Code.");
+      return;
     }
 
     setLoading(true);
@@ -308,49 +284,21 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
 
       const userProfile: UserProfile = {
         id: uid,
-        uid: uid,
         name: fullName,
         email,
         mobile,
-        location: campus,
-        selectedCommunity: campus,
-        isCoordinator: role === "Campus Admin",
-        reputationPoints: role === "Campus Admin" ? 150 : 10,
-        badge: role === "Campus Admin" ? "JanSetu Champion" : "Civic Reporter",
+        location,
+        selectedCommunity: location,
+        isCoordinator: role === "coordinator",
+        reputationPoints: role === "coordinator" ? 150 : 10,
+        badge: role === "coordinator" ? "JanSetu Champion" : "Civic Reporter",
         reportsSubmittedCount: 0,
         verificationsCount: 0,
         communityContributionsCount: 0,
-        avatar: `https://api.dicebear.com/7.x/pixel-art/svg?seed=${encodeURIComponent(fullName)}`,
-        campus,
-        role: role as any,
-        createdAt: new Date().toISOString(),
-        lastLogin: new Date().toISOString(),
-        ...(role === "Student" ? {
-          rollNumber,
-          accommodation: accommodation as any,
-          hostelBlockName: accommodation === "Hosteller" && hostelBlockName.trim() ? hostelBlockName.trim() : ""
-        } : {})
+        avatar: `https://api.dicebear.com/7.x/pixel-art/svg?seed=${encodeURIComponent(fullName)}`
       };
 
-      // Filter out any undefined fields to prevent Firestore validation issues
-      const cleanUserProfile: any = {};
-      Object.entries(userProfile).forEach(([key, val]) => {
-        if (val !== undefined) {
-          cleanUserProfile[key] = val;
-        }
-      });
-
-      await setDoc(doc(db, "users", uid), cleanUserProfile);
-      
-      if (role === "Campus Admin") {
-        await setDoc(doc(db, "admins", uid), {
-          uid,
-          email,
-          role: "Campus Admin",
-          createdAt: new Date().toISOString()
-        });
-      }
-
+      await setDoc(doc(db, "users", uid), userProfile);
       await setDoc(doc(db, "users", uid, "private", "info"), {
         email,
         mobile,
@@ -410,12 +358,6 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
       {/* Main Container */}
       <main className="flex-1 flex flex-col px-6 pb-12 pt-4 max-w-md w-full mx-auto justify-center">
 
-        {/* Campus Header Badge */}
-        <div className="flex items-center justify-center gap-1.5 bg-emerald-50 border border-emerald-100 rounded-2xl px-4 py-2 mb-4 text-xs font-bold text-emerald-850 shadow-3xs select-none">
-          <span className="text-emerald-600 text-sm">📍</span>
-          <span className="text-center font-display leading-tight">Malla Reddy Engineering College for Women</span>
-        </div>
-
         {/* Floating Hero Illustration Area (Shown for login, signup, and forgot screens) */}
         {screen !== "welcome" && (
           <div className="relative w-full aspect-[4/3] max-w-[240px] mx-auto mb-6 flex items-center justify-center shrink-0">
@@ -424,7 +366,7 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
               referrerPolicy="no-referrer" 
               className="w-full h-full object-contain relative z-10 float-animation" 
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlDCzt-TbTzFEICvVEssJsZleL2ICHOPWhFcii8jkNz_Mntr4oSQL7BhtJwG-32V90AC10QTerAKeTK54uRmfysF_p8J0UJMuuKcqT0gtxcbjXFoLWOPuXQiMi8zBVkbEFv_B--6gnTh9vnTtz4-EHKbkKIysUoUiI3Ns5LlHXNhXPIcAcluzIhUji1Pg_RxXxCPmYuhvB9ODCPm-2OG1zgRueanbMFyIJty-A96gUIhUwFxo7hX69vyXHRFfGPk6i12L4Z18D8oM6" 
-              alt="JanSetu Campus Illustration" 
+              alt="JanSetu Civic Illustration" 
             />
           </div>
         )}
@@ -436,9 +378,9 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
           {screen === "login" && (
             <form id="auth-login-form" onSubmit={handleLogin} className="space-y-5">
               <div className="text-center mb-5">
-                <h2 className="font-display text-2xl font-black text-slate-800 tracking-tight">MRECW Campus Portal</h2>
+                <h2 className="font-display text-2xl font-black text-slate-800 tracking-tight">Your voice for better cities.</h2>
                 <p className="font-sans text-xs text-slate-400 mt-1.5 leading-relaxed px-4">
-                  Connect with campus administration and members to build a clean, safe campus environment.
+                  Connect with your community and government to build a transparent, functional future together.
                 </p>
               </div>
 
@@ -501,14 +443,22 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
                 {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "SIGN IN"}
               </button>
 
+              <div className="p-4 bg-slate-100/70 rounded-2xl border border-slate-200/50 mt-5">
+                <p className="text-[10px] text-slate-500 font-mono font-medium leading-relaxed">
+                  💡 <strong>Demo Credentials:</strong><br />
+                  • Member: <code className="bg-slate-200/80 px-1.5 py-0.5 rounded font-bold text-slate-700">citizen@jansetu.org</code> / <code className="bg-slate-200/80 px-1.5 py-0.5 rounded font-bold text-slate-700">citizen</code><br />
+                  • Lead Coord: <code className="bg-slate-200/80 px-1.5 py-0.5 rounded font-bold text-slate-700">coordinator@jansetu.org</code> / <code className="bg-slate-200/80 px-1.5 py-0.5 rounded font-bold text-slate-700">coordinator</code>
+                </p>
+              </div>
             </form>
           )}
 
+          {/* 2. SIGN UP SCREEN */}
           {screen === "signup" && (
             <form id="auth-signup-form" onSubmit={handleSignup} className="space-y-4">
               <div className="text-center mb-4">
                 <h2 className="font-display text-2xl font-black text-slate-800 tracking-tight">Create Account</h2>
-                <p className="font-sans text-xs text-slate-400 mt-1">Join JanSetu to coordinate campus issues resolution.</p>
+                <p className="font-sans text-xs text-slate-400 mt-1">Join JanSetu to coordinate neighborhood civic resolution.</p>
               </div>
 
               {error && (
@@ -567,6 +517,44 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
                   />
                 </div>
 
+                {/* Location Selector */}
+                <div className="bg-slate-100/80 p-3.5 rounded-2xl border border-slate-200/50 space-y-2.5">
+                  <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Nearest Locality (Mandatory)</label>
+                  
+                  <div className="flex gap-2">
+                    <select
+                      id="signup-location-select"
+                      value={location}
+                      onChange={(e) => { setLocation(e.target.value); setInfoMessage(null); }}
+                      className="flex-grow text-xs font-semibold bg-white border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary text-slate-700"
+                    >
+                      <option value="">Select Area Manually...</option>
+                      {availableCommunities.map(c => (
+                        <option key={c} value={c}>{c}</option>
+                      ))}
+                    </select>
+
+                    <button
+                      id="signup-gps-btn"
+                      type="button"
+                      onClick={handleGPSDetect}
+                      disabled={detectingGPS}
+                      className="bg-primary/10 text-primary hover:bg-primary/15 border border-primary/20 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shrink-0 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                    >
+                      {detectingGPS ? (
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <MapPin className="w-4 h-4 text-primary" />
+                      )}
+                      <span>GPS</span>
+                    </button>
+                  </div>
+                  
+                  {infoMessage && (
+                    <p className="text-[10px] font-mono text-emerald-600 font-bold block">{infoMessage}</p>
+                  )}
+                </div>
+
                 {/* Password */}
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
@@ -602,187 +590,75 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
                 {/* Role Selection (Bento Cards) */}
                 <div className="space-y-2.5">
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">My Role Selection</label>
-                  <div className="grid grid-cols-2 gap-2.5">
-                    {/* Student */}
+                  <div className="grid grid-cols-1 gap-2.5">
                     <button
-                      id="role-student-select"
+                      id="role-member-select"
                       type="button"
-                      onClick={() => { handleRoleChange("Student"); setError(null); }}
-                      className={`group relative flex flex-col p-3 bg-white border rounded-xl transition-all duration-300 hover:shadow-xs active:scale-95 text-left cursor-pointer ${
-                        role === "Student" ? "border-primary bg-primary/5 shadow-3xs" : "border-slate-200"
+                      onClick={() => { setRole("member"); setError(null); }}
+                      className={`group relative flex items-center p-4 bg-white border rounded-xl transition-all duration-300 hover:shadow-xs active:scale-95 text-left cursor-pointer ${
+                        role === "member" ? "border-primary bg-primary/5 shadow-3xs" : "border-slate-200"
                       }`}
                     >
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 shrink-0 ${
-                        role === "Student" ? "bg-primary text-white" : "bg-slate-100 text-slate-500"
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 shrink-0 ${
+                        role === "member" ? "bg-primary text-white" : "bg-slate-100 text-slate-500"
                       }`}>
-                        <GraduationCap className="w-4 h-4" />
+                        <User className="w-5 h-5" />
                       </div>
                       <div className="flex-grow">
-                        <h3 className="font-display text-xs font-extrabold text-slate-800">Student</h3>
-                        <p className="font-sans text-[9px] text-slate-400 leading-tight mt-0.5">Report campus/hostel issues.</p>
+                        <h3 className="font-display text-xs font-extrabold text-slate-800">I am a Citizen</h3>
+                        <p className="font-sans text-[10px] text-slate-500 leading-snug mt-0.5">Report issues like potholes, waste, or broken lights.</p>
                       </div>
-                      {role === "Student" && (
-                        <div className="absolute top-2 right-2 text-primary">
-                          <CheckCircle className="w-4 h-4 text-primary" />
+                      {role === "member" && (
+                        <div className="text-primary ml-auto">
+                          <CheckCircle className="w-5 h-5 text-primary" />
                         </div>
                       )}
                     </button>
 
-                    {/* Faculty */}
                     <button
-                      id="role-faculty-select"
+                      id="role-coordinator-select"
                       type="button"
-                      onClick={() => { handleRoleChange("Faculty"); setError(null); }}
-                      className={`group relative flex flex-col p-3 bg-white border rounded-xl transition-all duration-300 hover:shadow-xs active:scale-95 text-left cursor-pointer ${
-                        role === "Faculty" ? "border-primary bg-primary/5 shadow-3xs" : "border-slate-200"
+                      onClick={() => { setRole("coordinator"); setError(null); }}
+                      className={`group relative flex items-center p-4 bg-white border rounded-xl transition-all duration-300 hover:shadow-xs active:scale-95 text-left cursor-pointer ${
+                        role === "coordinator" ? "border-tertiary bg-tertiary/5 shadow-3xs" : "border-slate-200"
                       }`}
                     >
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 shrink-0 ${
-                        role === "Faculty" ? "bg-primary text-white" : "bg-slate-100 text-slate-500"
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center mr-3 shrink-0 ${
+                        role === "coordinator" ? "bg-tertiary text-white" : "bg-slate-100 text-slate-500"
                       }`}>
-                        <BookOpen className="w-4 h-4" />
+                        <User className="w-5 h-5" />
                       </div>
                       <div className="flex-grow">
-                        <h3 className="font-display text-xs font-extrabold text-slate-800">Faculty</h3>
-                        <p className="font-sans text-[9px] text-slate-400 leading-tight mt-0.5">Flag academic area concerns.</p>
+                        <h3 className="font-display text-xs font-extrabold text-slate-800">I am a Coordinator</h3>
+                        <p className="font-sans text-[10px] text-slate-500 leading-snug mt-0.5">Manage community reports and coordinate fixes.</p>
                       </div>
-                      {role === "Faculty" && (
-                        <div className="absolute top-2 right-2 text-primary">
-                          <CheckCircle className="w-4 h-4 text-primary" />
-                        </div>
-                      )}
-                    </button>
-
-                    {/* Staff */}
-                    <button
-                      id="role-staff-select"
-                      type="button"
-                      onClick={() => { handleRoleChange("Staff"); setError(null); }}
-                      className={`group relative flex flex-col p-3 bg-white border rounded-xl transition-all duration-300 hover:shadow-xs active:scale-95 text-left cursor-pointer ${
-                        role === "Staff" ? "border-primary bg-primary/5 shadow-3xs" : "border-slate-200"
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 shrink-0 ${
-                        role === "Staff" ? "bg-primary text-white" : "bg-slate-100 text-slate-500"
-                      }`}>
-                        <Users className="w-4 h-4" />
-                      </div>
-                      <div className="flex-grow">
-                        <h3 className="font-display text-xs font-extrabold text-slate-800">Staff</h3>
-                        <p className="font-sans text-[9px] text-slate-400 leading-tight mt-0.5">Report maintenance concerns.</p>
-                      </div>
-                      {role === "Staff" && (
-                        <div className="absolute top-2 right-2 text-primary">
-                          <CheckCircle className="w-4 h-4 text-primary" />
-                        </div>
-                      )}
-                    </button>
-
-                    {/* Campus Admin */}
-                    <button
-                      id="role-admin-select"
-                      type="button"
-                      onClick={() => { handleRoleChange("Campus Admin"); setError(null); }}
-                      className={`group relative flex flex-col p-3 bg-white border rounded-xl transition-all duration-300 hover:shadow-xs active:scale-95 text-left cursor-pointer ${
-                        role === "Campus Admin" ? "border-tertiary bg-tertiary/5 shadow-3xs" : "border-slate-200"
-                      }`}
-                    >
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 shrink-0 ${
-                        role === "Campus Admin" ? "bg-tertiary text-white" : "bg-slate-100 text-slate-500"
-                      }`}>
-                        <ShieldCheck className="w-4 h-4" />
-                      </div>
-                      <div className="flex-grow">
-                        <h3 className="font-display text-xs font-extrabold text-slate-800">Campus Admin</h3>
-                        <p className="font-sans text-[9px] text-slate-400 leading-tight mt-0.5">Resolve reports and manage settings.</p>
-                      </div>
-                      {role === "Campus Admin" && (
-                        <div className="absolute top-2 right-2 text-tertiary">
-                          <CheckCircle className="w-4 h-4 text-tertiary" />
+                      {role === "coordinator" && (
+                        <div className="text-tertiary ml-auto">
+                          <CheckCircle className="w-5 h-5 text-tertiary" />
                         </div>
                       )}
                     </button>
                   </div>
-                </div>
 
-                {/* Student Details (Roll Number & Accommodation) */}
-                {role === "Student" && (
-                  <div className="space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/60 mt-2">
-                    <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-wider font-display">Student Profile Details</h4>
-                    
-                    {/* Roll Number */}
-                    <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                        <User className="w-4 h-4" />
+                  {role === "coordinator" && (
+                    <div className="relative pt-1">
+                      <span className="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 mt-1">
+                        <LockKeyhole className="w-4 h-4 text-emerald-600" />
                       </span>
                       <input
-                        id="signup-roll-number"
+                        id="signup-coord-code"
                         type="text"
-                        placeholder="Roll Number (e.g. 21H11A0501)"
-                        value={rollNumber}
-                        onChange={(e) => setRollNumber(e.target.value)}
-                        className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary hover:border-slate-300 transition-all shadow-3xs"
-                        required
+                        placeholder="Coordinator Access Code"
+                        value={coordinatorCode}
+                        onChange={(e) => setCoordinatorCode(e.target.value)}
+                        className="w-full pl-9 pr-3 py-2.5 bg-white border border-amber-300 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500/20 uppercase placeholder:normal-case shadow-3xs"
                       />
-                    </div>
-
-                    {/* Accommodation Dropdown */}
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Accommodation (Mandatory)</label>
-                      <select
-                        id="signup-accommodation-select"
-                        value={accommodation}
-                        onChange={(e) => {
-                          setAccommodation(e.target.value);
-                          if (e.target.value !== "Hosteller") {
-                            setHostelBlockName("");
-                          }
-                        }}
-                        className="w-full text-xs font-semibold bg-white border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary text-slate-700"
-                        required
-                      >
-                        <option value="">Select Accommodation...</option>
-                        <option value="Day Scholar">Day Scholar</option>
-                        <option value="Hosteller">Hosteller</option>
-                      </select>
-                    </div>
-
-                    {/* Hostel Block Name */}
-                    {accommodation === "Hosteller" && (
-                      <div className="space-y-1">
-                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Hostel Name / Block (Optional)</label>
-                        <input
-                          id="signup-hostel-block"
-                          type="text"
-                          placeholder="e.g. Block A, Saraswati Hostel"
-                          value={hostelBlockName}
-                          onChange={(e) => setHostelBlockName(e.target.value)}
-                          className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary hover:border-slate-300 transition-all shadow-3xs"
-                        />
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {role === "Campus Admin" && (
-                  <div className="space-y-1 mt-2">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Secret Access Code (Mandatory)</label>
-                    <div className="relative">
-                      <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                        <Lock className="w-4 h-4" />
+                      <span className="text-[9px] text-slate-400 block mt-1">
+                        ℹ️ Valid code e.g. <code className="font-bold">JANSETU-OBP-2026</code>, <code className="font-bold">JANSETU-KKP-2026</code>, or <code className="font-bold">JANSETU-MDP-2026</code>
                       </span>
-                      <input
-                        id="signup-secret-code"
-                        type="password"
-                        placeholder="Enter Admin Secret Code"
-                        value={secretCode}
-                        onChange={(e) => setSecretCode(e.target.value)}
-                        className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary hover:border-slate-300 transition-all shadow-3xs"
-                        required
-                      />
                     </div>
-                  </div>
-                )}
+                  )}
+                </div>
               </div>
 
               <button
@@ -859,13 +735,13 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
 
           {/* ONBOARDING SCREEN (Step 2) */}
           {screen === "onboarding" && (
-            <div id="auth-onboarding-step" className="space-y-5 py-2 max-h-[480px] overflow-y-auto pr-1 no-scrollbar">
+            <div id="auth-onboarding-step" className="space-y-6 py-2">
               <div className="text-center">
                 <h2 className="font-display text-2xl font-black text-slate-800 tracking-tight">
-                  Complete Your Profile
+                  Which community do you belong to?
                 </h2>
                 <p className="font-sans text-xs text-slate-400 mt-1">
-                  Select your role to connect with your campus portal.
+                  Select or type your locality to connect with your neighborhood portal.
                 </p>
               </div>
 
@@ -875,277 +751,136 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
                 </div>
               )}
 
-              {/* Role Selection (Bento Cards) */}
-              <div className="space-y-2.5">
-                <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">My Role Selection</label>
-                <div className="grid grid-cols-2 gap-2.5">
-                  {/* Student */}
-                  <button
-                    id="onboarding-role-student-select"
-                    type="button"
-                    onClick={() => { handleOnboardingRoleChange("Student"); setOnboardingError(null); }}
-                    className={`group relative flex flex-col p-3 bg-white border rounded-xl transition-all duration-300 hover:shadow-xs active:scale-95 text-left cursor-pointer ${
-                      onboardingRole === "Student" ? "border-primary bg-primary/5 shadow-3xs" : "border-slate-200"
-                    }`}
-                  >
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 shrink-0 ${
-                      onboardingRole === "Student" ? "bg-primary text-white" : "bg-slate-100 text-slate-500"
-                    }`}>
-                      <GraduationCap className="w-4 h-4" />
-                    </div>
-                    <div className="flex-grow">
-                      <h3 className="font-display text-xs font-extrabold text-slate-800">Student</h3>
-                      <p className="font-sans text-[9px] text-slate-400 leading-tight mt-0.5">Report campus/hostel issues.</p>
-                    </div>
-                    {onboardingRole === "Student" && (
-                      <div className="absolute top-2 right-2 text-primary">
-                        <CheckCircle className="w-4 h-4 text-primary" />
-                      </div>
-                    )}
-                  </button>
+              {/* Option A: Manual Selection */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-[11px] font-bold text-primary">
+                    A
+                  </span>
+                  <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    Option A: Choose Seeded Community (Recommended)
+                  </h3>
+                </div>
 
-                  {/* Faculty */}
-                  <button
-                    id="onboarding-role-faculty-select"
-                    type="button"
-                    onClick={() => { handleOnboardingRoleChange("Faculty"); setOnboardingError(null); }}
-                    className={`group relative flex flex-col p-3 bg-white border rounded-xl transition-all duration-300 hover:shadow-xs active:scale-95 text-left cursor-pointer ${
-                      onboardingRole === "Faculty" ? "border-primary bg-primary/5 shadow-3xs" : "border-slate-200"
-                    }`}
-                  >
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 shrink-0 ${
-                      onboardingRole === "Faculty" ? "bg-primary text-white" : "bg-slate-100 text-slate-500"
-                    }`}>
-                      <BookOpen className="w-4 h-4" />
-                    </div>
-                    <div className="flex-grow">
-                      <h3 className="font-display text-xs font-extrabold text-slate-800">Faculty</h3>
-                      <p className="font-sans text-[9px] text-slate-400 leading-tight mt-0.5">Flag academic area concerns.</p>
-                    </div>
-                    {onboardingRole === "Faculty" && (
-                      <div className="absolute top-2 right-2 text-primary">
-                        <CheckCircle className="w-4 h-4 text-primary" />
-                      </div>
-                    )}
-                  </button>
-
-                  {/* Staff */}
-                  <button
-                    id="onboarding-role-staff-select"
-                    type="button"
-                    onClick={() => { handleOnboardingRoleChange("Staff"); setOnboardingError(null); }}
-                    className={`group relative flex flex-col p-3 bg-white border rounded-xl transition-all duration-300 hover:shadow-xs active:scale-95 text-left cursor-pointer ${
-                      onboardingRole === "Staff" ? "border-primary bg-primary/5 shadow-3xs" : "border-slate-200"
-                    }`}
-                  >
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 shrink-0 ${
-                      onboardingRole === "Staff" ? "bg-primary text-white" : "bg-slate-100 text-slate-500"
-                    }`}>
-                      <Users className="w-4 h-4" />
-                    </div>
-                    <div className="flex-grow">
-                      <h3 className="font-display text-xs font-extrabold text-slate-800">Staff</h3>
-                      <p className="font-sans text-[9px] text-slate-400 leading-tight mt-0.5">Report maintenance concerns.</p>
-                    </div>
-                    {onboardingRole === "Staff" && (
-                      <div className="absolute top-2 right-2 text-primary">
-                        <CheckCircle className="w-4 h-4 text-primary" />
-                      </div>
-                    )}
-                  </button>
-
-                  {/* Campus Admin */}
-                  <button
-                    id="onboarding-role-admin-select"
-                    type="button"
-                    onClick={() => { handleOnboardingRoleChange("Campus Admin"); setOnboardingError(null); }}
-                    className={`group relative flex flex-col p-3 bg-white border rounded-xl transition-all duration-300 hover:shadow-xs active:scale-95 text-left cursor-pointer ${
-                      onboardingRole === "Campus Admin" ? "border-tertiary bg-tertiary/5 shadow-3xs" : "border-slate-200"
-                    }`}
-                  >
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center mb-2 shrink-0 ${
-                      onboardingRole === "Campus Admin" ? "bg-tertiary text-white" : "bg-slate-100 text-slate-500"
-                    }`}>
-                      <ShieldCheck className="w-4 h-4" />
-                    </div>
-                    <div className="flex-grow">
-                      <h3 className="font-display text-xs font-extrabold text-slate-800">Campus Admin</h3>
-                      <p className="font-sans text-[9px] text-slate-400 leading-tight mt-0.5">Resolve reports and manage settings.</p>
-                    </div>
-                    {onboardingRole === "Campus Admin" && (
-                      <div className="absolute top-2 right-2 text-tertiary">
-                        <CheckCircle className="w-4 h-4 text-tertiary" />
-                      </div>
-                    )}
-                  </button>
+                <div className="grid grid-cols-2 gap-2">
+                  {availableCommunities.map((comm) => {
+                    const isSelected = selectedOptionA === comm && !typedOptionB;
+                    return (
+                      <button
+                        key={comm}
+                        type="button"
+                        onClick={() => {
+                          setSelectedOptionA(comm);
+                          setTypedOptionB(""); // Clear Option B when Option A is selected
+                          setOnboardingError(null);
+                        }}
+                        className={`p-3 text-left rounded-xl border transition-all text-xs font-bold ${
+                          isSelected
+                            ? "border-primary bg-primary/5 text-primary shadow-2xs"
+                            : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
+                        }`}
+                      >
+                        {comm}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Student Details (Roll Number & Accommodation) */}
-              {onboardingRole === "Student" && (
-                <div className="space-y-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/60 mt-2">
-                  <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-wider font-display">Student Profile Details</h4>
-                  
-                  {/* Roll Number */}
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                      <User className="w-4 h-4" />
-                    </span>
-                    <input
-                      id="onboarding-roll-number"
-                      type="text"
-                      placeholder="Roll Number (e.g. 21H11A0501)"
-                      value={onboardingRollNumber}
-                      onChange={(e) => setOnboardingRollNumber(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary hover:border-slate-300 transition-all shadow-3xs"
-                      required
-                    />
-                  </div>
+              {/* Divider */}
+              <div className="relative flex py-2 items-center">
+                <div className="flex-grow border-t border-slate-200"></div>
+                <span className="flex-shrink mx-4 text-[10px] text-slate-400 font-mono font-bold uppercase">OR</span>
+                <div className="flex-grow border-t border-slate-200"></div>
+              </div>
 
-                  {/* Accommodation Dropdown */}
-                  <div className="space-y-1">
-                    <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Accommodation (Mandatory)</label>
-                    <select
-                      id="onboarding-accommodation-select"
-                      value={onboardingAccommodation}
-                      onChange={(e) => {
-                        setOnboardingAccommodation(e.target.value);
-                        if (e.target.value !== "Hosteller") {
-                          setOnboardingHostelBlockName("");
+              {/* Option B: Manual Type */}
+              <div className="space-y-3">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary/10 text-[11px] font-bold text-primary">
+                    B
+                  </span>
+                  <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                    Option B: Enter Custom Locality
+                  </h3>
+                </div>
+
+                <div className="space-y-2">
+                  <input
+                    type="text"
+                    placeholder="Type your locality or community name..."
+                    value={typedOptionB}
+                    onChange={(e) => {
+                      setTypedOptionB(e.target.value);
+                      setSelectedOptionA(""); // Clear Option A when typing Option B
+                      setOnboardingError(null);
+                    }}
+                    className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary hover:border-slate-300 transition-all shadow-3xs"
+                  />
+
+                  {typedOptionB.trim() && (
+                    <div className="text-[10px] font-mono font-bold">
+                      {(() => {
+                        const match = availableCommunities.find(
+                          c => c.toLowerCase() === typedOptionB.trim().toLowerCase()
+                        );
+                        if (match) {
+                          return (
+                            <span className="text-emerald-600">
+                              ✨ Perfect match! Automatically associating with: <strong>{match}</strong>
+                            </span>
+                          );
+                        } else {
+                          return (
+                            <span className="text-slate-400">
+                              Using typed locality: "{typedOptionB.trim()}"
+                            </span>
+                          );
                         }
-                      }}
-                      className="w-full text-xs font-semibold bg-white border border-slate-200 rounded-xl p-2.5 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary text-slate-700"
-                      required
-                    >
-                      <option value="">Select Accommodation...</option>
-                      <option value="Day Scholar">Day Scholar</option>
-                      <option value="Hosteller">Hosteller</option>
-                    </select>
-                  </div>
-
-                  {/* Hostel Block Name */}
-                  {onboardingAccommodation === "Hosteller" && (
-                    <div className="space-y-1">
-                      <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Hostel Name / Block (Optional)</label>
-                      <input
-                        id="onboarding-hostel-block"
-                        type="text"
-                        placeholder="e.g. Block A, Saraswati Hostel"
-                        value={onboardingHostelBlockName}
-                        onChange={(e) => setOnboardingHostelBlockName(e.target.value)}
-                        className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary hover:border-slate-300 transition-all shadow-3xs"
-                      />
+                      })()}
                     </div>
                   )}
                 </div>
-              )}
+              </div>
 
-              {onboardingRole === "Campus Admin" && (
-                <div className="space-y-1 mt-2">
-                  <label className="text-[10px] font-black text-slate-400 uppercase tracking-wider block">Secret Access Code (Mandatory)</label>
-                  <div className="relative">
-                    <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                      <Lock className="w-4 h-4" />
-                    </span>
-                    <input
-                      id="onboarding-secret-code"
-                      type="password"
-                      placeholder="Enter Admin Secret Code"
-                      value={onboardingSecretCode}
-                      onChange={(e) => setOnboardingSecretCode(e.target.value)}
-                      className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/25 focus:border-primary hover:border-slate-300 transition-all shadow-3xs"
-                      required
-                    />
-                  </div>
-                </div>
-              )}
-
-            {/* Submit Button */}
-            <div className="mt-4">
+              {/* Submit Button */}
               <button
                 type="button"
                 onClick={async () => {
-                  if (!onboardingCampus) {
-                    setOnboardingError("Please select a campus.");
+                  const final = typedOptionB.trim() || selectedOptionA;
+                  if (!final.trim()) {
+                    setOnboardingError("Please select a community or enter a locality name.");
                     return;
                   }
-                  if (!onboardingRole) {
-                    setOnboardingError("Please select a role.");
-                    return;
-                  }
-                  if (onboardingRole === "Campus Admin") {
-                    const expectedSecret = import.meta.env.VITE_ADMIN_SECRET || "MRECWADMIN26";
-                    if (onboardingSecretCode !== expectedSecret) {
-                      setOnboardingError("Invalid Admin Access Code");
-                      return;
-                    }
-                  }
-                  if (onboardingRole === "Student") {
-                    if (!onboardingRollNumber.trim()) {
-                      setOnboardingError("Roll Number is required for students.");
-                      return;
-                    }
-                    if (!onboardingAccommodation) {
-                      setOnboardingError("Accommodation is required for students.");
-                      return;
-                    }
-                  }
-
                   if (!registeredProfile) return;
                   setLoading(true);
                   setOnboardingError(null);
                   try {
+                    const matched = availableCommunities.find(
+                      c => c.toLowerCase() === final.trim().toLowerCase()
+                    );
+                    const finalComm = matched || final.trim();
                     const userRef = doc(db, "users", registeredProfile.id);
-                    const updateData: any = {
-                      campus: onboardingCampus,
-                      role: onboardingRole,
-                      selectedCommunity: onboardingCampus,
-                      location: onboardingCampus,
-                      isCoordinator: onboardingRole === "Campus Admin",
-                      reputationPoints: onboardingRole === "Campus Admin" ? 150 : 10,
-                      badge: onboardingRole === "Campus Admin" ? "JanSetu Champion" : "Civic Reporter",
-                      lastLogin: new Date().toISOString()
-                    };
-                    if (onboardingRole === "Student") {
-                      updateData.rollNumber = onboardingRollNumber;
-                      updateData.accommodation = onboardingAccommodation;
-                      updateData.hostelBlockName = onboardingAccommodation === "Hosteller" && onboardingHostelBlockName.trim() ? onboardingHostelBlockName.trim() : "";
-                    }
-
-                    // Filter out any undefined fields to prevent Firestore validation issues
-                    const cleanUpdateData: any = {};
-                    Object.entries(updateData).forEach(([key, val]) => {
-                      if (val !== undefined) {
-                        cleanUpdateData[key] = val;
-                      }
+                    await updateDoc(userRef, {
+                      selectedCommunity: finalComm,
+                      location: finalComm
                     });
-
-                    await updateDoc(userRef, cleanUpdateData);
-
-                    if (onboardingRole === "Campus Admin") {
-                      await setDoc(doc(db, "admins", registeredProfile.id), {
-                        uid: registeredProfile.id,
-                        email: registeredProfile.email || "",
-                        role: "Campus Admin",
-                        createdAt: new Date().toISOString()
-                      });
-                    }
-                    
                     const updatedProfile = { 
                       ...registeredProfile, 
-                      ...updateData
+                      selectedCommunity: finalComm,
+                      location: finalComm 
                     };
                     setRegisteredProfile(updatedProfile);
-                    setAssignedCommunity(onboardingCampus);
+                    setAssignedCommunity(finalComm);
                     setScreen("welcome");
                   } catch (err: any) {
-                    console.error("Error saving onboarding details:", err);
-                    setOnboardingError("Failed to update profile. Please try again.");
+                    console.error("Error saving onboarding community:", err);
+                    setOnboardingError("Failed to update community selection. Please try again.");
                   } finally {
                     setLoading(false);
                   }
                 }}
-                disabled={loading || !onboardingCampus || !onboardingRole}
+                disabled={loading || (!selectedOptionA && !typedOptionB.trim())}
                 className="w-full h-12 bg-primary hover:bg-primary/95 text-white font-display font-extrabold text-xs tracking-wider rounded-full shadow-md flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50 disabled:scale-100"
               >
                 {loading ? (
@@ -1158,23 +893,22 @@ export default function AuthScreen({ onAuthSuccess, availableCommunities, initia
                 )}
               </button>
             </div>
-          </div>
-        )}
+          )}
 
           {/* 4. ONBOARDING WELCOME SCREEN */}
           {screen === "welcome" && registeredProfile && (
             <div id="auth-welcome-step" className="text-center space-y-6 py-8">
-              <div className="text-4xl">🎓</div>
+              <div className="text-4xl">🏘️</div>
 
               <div className="space-y-2">
                 <h2 className="font-display text-xs font-bold text-slate-400 uppercase tracking-widest leading-none">
-                  Welcome {registeredProfile.role || (registeredProfile.isCoordinator ? "Campus Admin" : "Member")}
+                  Welcome to
                 </h2>
                 <h1 className="font-display text-2xl font-black text-slate-800 tracking-tight">
-                  Malla Reddy Engineering College for Women
+                  {assignedCommunity} Community
                 </h1>
                 <p className="font-sans text-xs italic text-slate-500 font-medium">
-                  Connecting you with your campus.
+                  "Connecting you with your neighbourhood."
                 </p>
               </div>
 

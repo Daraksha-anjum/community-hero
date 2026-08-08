@@ -9,8 +9,7 @@ import {
   MessageSquare, 
   Users, 
   Sparkles,
-  ArrowDown,
-  Trash2
+  ArrowDown
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { db } from "../lib/firebase";
@@ -26,8 +25,7 @@ import {
   getDocs,
   arrayUnion,
   arrayRemove,
-  serverTimestamp,
-  deleteDoc
+  serverTimestamp
 } from "firebase/firestore";
 import { DISCUSSION_SEEDS } from "../data/discussionSeeds";
 import { DiscussionMessage, UserProfile } from "../types";
@@ -51,7 +49,6 @@ export default function CommunityDiscussionSheet({
   const [isAnnouncement, setIsAnnouncement] = useState(false);
   const [loading, setLoading] = useState(true);
   const [onlineCount, setOnlineCount] = useState(24);
-  const [deleteConfirmMsgId, setDeleteConfirmMsgId] = useState<string | null>(null);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const feedContainerRef = useRef<HTMLDivElement>(null);
@@ -230,15 +227,6 @@ export default function CommunityDiscussionSheet({
     }
   };
 
-  const handleDeleteMessage = async (msgId: string) => {
-    try {
-      const msgRef = doc(db, "communityDiscussions", communityName, "messages", msgId);
-      await deleteDoc(msgRef);
-    } catch (err) {
-      console.error("Failed to delete message:", err);
-    }
-  };
-
   return (
     <AnimatePresence>
       {isOpen && (
@@ -275,11 +263,11 @@ export default function CommunityDiscussionSheet({
                 </div>
                 <div>
                   <h2 className="text-sm font-extrabold text-slate-800 leading-none">
-                    Campus Discussion
+                    {communityName} Discussion
                   </h2>
                   <div className="flex items-center gap-1.5 mt-1 text-[11px] text-slate-500 font-medium">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>{onlineCount} members online</span>
+                    <span>{onlineCount} residents online</span>
                   </div>
                 </div>
               </div>
@@ -386,7 +374,7 @@ export default function CommunityDiscussionSheet({
                               ? "bg-blue-50/80 text-blue-600 border-blue-100" 
                               : "bg-slate-100 text-slate-500 border-slate-200/50"
                           }`}>
-                            {isCoordinator ? "Campus Admin" : "Member"}
+                            {isCoordinator ? "Coordinator" : "Citizen"}
                           </span>
 
                           <span className="text-[10px] text-slate-400 font-mono ml-auto pr-4">
@@ -401,7 +389,7 @@ export default function CommunityDiscussionSheet({
                           {msg.message}
                         </p>
 
-                        {/* Actions bar (Like, Reply, Pin, Delete) */}
+                        {/* Actions bar (Like, Reply, Pin) */}
                         <div className="mt-2.5 pt-2 border-t border-slate-100/50 flex items-center gap-3 text-slate-400 text-xs">
                           {/* Like button */}
                           <button 
@@ -425,13 +413,11 @@ export default function CommunityDiscussionSheet({
                             <span className="font-bold text-[11px]">Reply</span>
                           </button>
 
-                          <div className="flex-grow flex-1" />
-
                           {/* Pin Toggle for Coordinators */}
                           {currentUser.isCoordinator && (
                             <button 
                               onClick={() => handleTogglePin(msg.id, msg.isPinned)}
-                              className={`flex items-center gap-1 px-1.5 py-0.5 rounded-md transition-colors cursor-pointer opacity-70 group-hover:opacity-100 ${
+                              className={`flex items-center gap-1 px-1.5 py-0.5 rounded-md transition-colors cursor-pointer ml-auto opacity-70 group-hover:opacity-100 ${
                                 msg.isPinned 
                                   ? "text-amber-600 bg-amber-50" 
                                   : "hover:text-amber-600 hover:bg-slate-50"
@@ -441,17 +427,6 @@ export default function CommunityDiscussionSheet({
                               <span className="font-bold text-[11px]">
                                 {msg.isPinned ? "Unpin" : "Pin"}
                               </span>
-                            </button>
-                          )}
-
-                          {/* Delete option */}
-                          {(isMe || currentUser.isCoordinator) && (
-                            <button
-                              onClick={() => setDeleteConfirmMsgId(msg.id)}
-                              className="flex items-center gap-1 px-1.5 py-0.5 rounded-md text-rose-500 hover:bg-rose-50 hover:text-rose-600 transition-colors cursor-pointer opacity-70 group-hover:opacity-100 font-bold"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                              <span className="text-[11px]">Delete</span>
                             </button>
                           )}
                         </div>
@@ -532,59 +507,6 @@ export default function CommunityDiscussionSheet({
                 )}
               </form>
             </div>
-
-            {/* Delete Confirmation Modal Overlay */}
-            {deleteConfirmMsgId && (
-              <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center z-55 p-4 animate-fade-in">
-                <div 
-                  className="bg-white w-full max-w-sm rounded-3xl p-5 border border-slate-100 shadow-2xl flex flex-col gap-4 relative animate-scale-up"
-                  style={{ animation: "scale-up 0.25s cubic-bezier(0.16, 1, 0.3, 1)" }}
-                >
-                  <button 
-                    type="button"
-                    onClick={() => setDeleteConfirmMsgId(null)}
-                    className="absolute top-4 right-4 p-1 text-slate-400 hover:text-slate-600 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg cursor-pointer transition-colors"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-
-                  <div className="text-center mt-2">
-                    <div className="w-12 h-12 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto text-xl shadow-xs select-none">
-                      ⚠️
-                    </div>
-                    <h3 className="text-sm font-black text-slate-800 tracking-tight font-display mt-3">
-                      Delete Message?
-                    </h3>
-                    <p className="text-[10px] text-slate-400 font-medium leading-relaxed mt-1">
-                      Are you sure you want to delete this message? This action is permanent and cannot be undone.
-                    </p>
-                  </div>
-
-                  <div className="flex gap-2 mt-2">
-                    <button
-                      type="button"
-                      onClick={() => setDeleteConfirmMsgId(null)}
-                      className="flex-1 py-3 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-500 font-bold text-xs rounded-full transition-colors cursor-pointer text-center"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (deleteConfirmMsgId) {
-                          handleDeleteMessage(deleteConfirmMsgId);
-                          setDeleteConfirmMsgId(null);
-                        }
-                      }}
-                      className="flex-1 py-3 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs rounded-full transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      <span>Delete</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
           </motion.div>
         </>
       )}
